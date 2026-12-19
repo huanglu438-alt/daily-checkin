@@ -504,6 +504,17 @@ function vocabulary(){
    const d=document.createElement('p');d.textContent=stamp(r)+(r.samePhoto?tr(' · same photo',' · 同图重复'):'');el.append(d);
    if(r.media)action(el,tr('Source photo','来源照片'),async()=>{if(!d.querySelector('img'))await showFile(r.media,d)})
   }
+  if(x.example){const example=document.createElement('p');example.textContent=x.example;el.append(example)}
+  action(el,tr('Edit card','编辑词卡'),()=>{
+   const next={};
+   for(const k of ['topic','pos','notes','example']){
+    const v=prompt(({topic:'Word · 英文',pos:'POS · 词性',notes:'Meaning · 释义',example:'Example · 例句'})[k],x[k]||'');
+    if(v===null)return;next[k]=v.trim()
+   }
+   if(!next.topic||!next.notes||rows().some(y=>y!==x&&y.module==='Words'&&wordKey(y)===wordKey(next)))return alert('Missing or duplicate word · 内容缺失或已有相同词条');
+   (x.edits??=[]).push({date:studyDay(),topic:x.topic,pos:x.pos,notes:x.notes,example:x.example});Object.assign(x,next);save();study()
+  });
+  archiveControl(x,el);
   for(const r of log){const d=document.createElement('p');d.textContent=stamp(r)+' · '+r.rating;el.append(d)}
  }
 }
@@ -800,7 +811,7 @@ function scanner(root){
  const label=document.createElement('label'),enabled=document.createElement('input');enabled.type='checkbox';
  if(choices.length){
  const hint=document.createElement('small');hint.textContent=tr('Candidates · check the photo','候选词 · 请对照原图');card.append(hint);
- for(const choice of choices)action(card,choice,()=>{fields[0].value=choice;fields[0].dispatchEvent(new Event("change"));enabled.checked=false;update()})
+ for(const choice of choices)action(card,choice,()=>{fields[0].value=choice;fields[0].dispatchEvent(new Event("input"));enabled.checked=false;update()})
  }
  if(pic){
  const result=document.createElement('p');
@@ -809,7 +820,7 @@ function scanner(root){
  try{
  const raw=await secondOpinion(pic),candidate=parsePOS(raw.replace(/\.$/,'').trim())[0];
  result.textContent=raw?'TrOCR · '+raw:'Unrecognized';
- if(validWord(candidate))action(result,candidate,()=>{fields[0].value=candidate;fields[0].dispatchEvent(new Event("change"));enabled.checked=false;update()})
+ if(validWord(candidate))action(result,candidate,()=>{fields[0].value=candidate;fields[0].dispatchEvent(new Event("input"));enabled.checked=false;update()})
  }catch{result.textContent=tr('Model unavailable. Check the photo.','模型不可用，请对照原图。')}
  });card.append(result)
  }
@@ -1029,7 +1040,11 @@ try{
     document.body.prepend(a);locked=true;warnStorage();
    }else if(raw===read.result&&raw!==null)state.textContent='IndexedDB ✓';
    else if(!read.result)mirror(raw);
-   else state.textContent='IndexedDB · check backup / 请核对备份';
+   else if(raw===localStorage.getItem(KEY)&&!locked){
+    const tx=db.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots');
+    store.put(read.result,'before-sync');store.put(raw,'current');
+    tx.oncomplete=()=>state.textContent='IndexedDB ✓';tx.onabort=()=>state.textContent='IndexedDB · check backup / 请核对备份'
+   }
   };
  };
 }catch{state.textContent='IndexedDB unavailable · 请导出备份'}

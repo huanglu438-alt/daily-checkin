@@ -390,14 +390,19 @@ function dictionaryControl(fields,card,enabled,update){
  status.textContent='KyleBing · IELTS …';
  try{
  const x=(await (dictionary??=wordData())).get(word);
- if(enabled.checked||fields[0].value.trim().toLowerCase()!==word)return;
+ if(enabled.checked||!card.isConnected||fields[0].value.trim().toLowerCase()!==word)return;
  status.replaceChildren();
  if(!x){status.textContent=tr('No match · edit manually','词典未收录 · 请手动补充');return}
  const sentence=x.sentences?.[0],example=[sentence?.sentence,sentence?.translation].filter(Boolean).join(' ');
- const fill=(t,overwrite)=>{[t.type,t.translation,example].forEach((v,i)=>{if(v&&(overwrite||!fields[i+1].value))fields[i+1].value=v});enabled.checked=false;update()};
- if(x.translations?.length)fill(x.translations[0],false);
+ const fill=(t,overwrite)=>{[t.type,t.translation,example].forEach((v,i)=>{if(v&&(overwrite||!fields[i+1].value)){fields[i+1].value=v.trim();auto[i]=fields[i+1].value}});enabled.checked=false;update()};
+ if(x.translations?.length&&!fields[2].value)fill(x.translations[0],false);
  for(const t of x.translations||[])action(status,(t.type||'')+' '+t.translation,()=>fill(t,true))
  }catch{dictionary=null;status.textContent=tr('Dictionary offline','词典不可用，请手填')}
  }
- fields[0].onchange=lookup;action(card,tr('Dictionary','查词'),lookup);if(fields[0].value&&!fields[2].value)lookup()
+ let timer;const auto=[];
+ function changed(){
+ clearTimeout(timer);auto.forEach((v,i)=>{if(fields[i+1].value===v)fields[i+1].value=''});auto.length=0;
+ status.replaceChildren();enabled.checked=false;update();timer=setTimeout(lookup,350)
+ }
+ fields[0].oninput=changed;fields[0].onchange=()=>{clearTimeout(timer);lookup()};action(card,tr('Dictionary','查词'),lookup);if(fields[0].value)lookup()
 }
