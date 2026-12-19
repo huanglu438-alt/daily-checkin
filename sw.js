@@ -1,4 +1,5 @@
-const CACHE='daily-checkin-v6';
+const CACHE='daily-checkin-v7';
+const awaitCacheMatch=request=>caches.open(CACHE).then(cache=>cache.match(request));
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
@@ -27,18 +28,18 @@ self.addEventListener('fetch',event=>{
     event.respondWith(
       fetch(event.request)
         .then(response=>{
-          if(!response.ok)return response;
+          if(!response.ok||response.redirected)return response;
           const copy=response.clone();
           caches.open(CACHE).then(cache=>cache.put(event.request,copy));
           return response;
         })
-        .catch(()=>caches.match(event.request).then(cached=>cached||caches.match('./index.html')))
+        .catch(()=>awaitCacheMatch(event.request).then(cached=>cached||awaitCacheMatch('./index.html')))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then(cached=>{
+    awaitCacheMatch(event.request).then(cached=>{
       const fresh=fetch(event.request).then(response=>{
         if(response&&response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
         return response;
