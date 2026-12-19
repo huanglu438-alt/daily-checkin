@@ -58,7 +58,7 @@ body[data-tab="home"] #learnPanel,body[data-tab="home"] #mePanel{display:none}
 [hidden]{display:none!important}.date.done .dot{background:#468067}.date.done:not(.selected){background:#dceee2}.date.empty .dot{background:#c14e4a}
 .pct{width:72px;height:72px;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 79%,transparent 81%),conic-gradient(#dc795e var(--arc),#f7ebe4 0);font-size:16px;border-radius:50%}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tiles strong{display:block;font-size:24px;color:#ad553f}
-.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}.vocabStats{background:#fff4eb;border-radius:18px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.scanPick{display:flex;gap:10px}.scanPick label{flex:1;position:relative;overflow:hidden;text-align:center;padding:14px 0;border-radius:16px;background:#fce0cf;color:#693821;font-weight:600}.scanPick input{position:absolute;inset:0;opacity:0;margin:0;height:100%}.studio .candidate{background:#fff9f4;padding:12px;border-radius:14px;margin:10px 0}.candidate b{color:#a4412e;display:block}.studio .candidate input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:4px;vertical-align:middle}.studio #previews img{max-height:340px;object-fit:contain}.studio summary{min-height:44px}.studio #dailyWords .btn{min-height:44px}#scanBox p{line-height:1.5;font-size:14px}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
+.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}.vocabStats{background:#fff4eb;border-radius:18px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.scanPick{display:flex;gap:10px}.scanPick label{flex:1;position:relative;overflow:hidden;text-align:center;padding:14px 0;border-radius:16px;background:#fce0cf;color:#693821;font-weight:600}.scanPick input{position:absolute;inset:0;opacity:0;margin:0;height:100%}.studio .candidate{background:#fff9f4;padding:12px;border-radius:14px;margin:10px 0}.candidate b{color:#a4412e;display:block}.studio .candidate input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:4px;vertical-align:middle}.studio #previews img{max-height:340px;object-fit:contain}.studio summary{min-height:44px}.studio #dailyWords .btn{min-height:44px}#scanBox p{line-height:1.5;font-size:14px}.candidate.uncertain{border:2px solid #ba3846}.uncertain strong{color:#a31629}.candidate label{display:block;padding:8px 0}.candidate small{display:block}.photoFrame{max-height:360px;overflow:auto}.photoFrame img{display:block}#scanState{overflow-wrap:anywhere}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
 <section class="card"><div class="calhead"><b class="month" id="month"></b><div class="arrows"><button id="prev">‹</button><button id="next">›</button></div></div><div class="grid" id="weekdays"></div><div class="grid" id="days"></div><div class="legend"><span><i style="background:#61947B"></i>全部完成</span><span><i style="background:#E9AD62"></i>部分完成</span><span><i style="background:#D98A91"></i>还没开始</span></div></section>
 <section class="card"><div class="taskhead"><div><div class="taskdate" id="dayTitle"></div><div class="sub" id="dayMeta"></div></div><div class="pct" id="pct">0%</div></div><div class="track"><div class="fill" id="fill" style="width:0"></div></div><div class="bloom"><div class="bloom-emoji" id="bloomEmoji">🌱</div><div><b id="bloomLabel">Today’s progress</b><span id="bloomText">完成一项任务，让小花长大一点。</span></div></div><div id="list"></div><div class="actions"><button class="btn" id="toggleAdd">＋ 添加任务</button><button class="btn" id="export">导出备份</button></div><div class="addrow hidden" id="addrow"><input id="newtask" placeholder="输入当天任务"><button id="add">添加</button></div></section>
 <section class="summary"><div class="sumtitle" id="sumTitle">Weekly Summary</div><div class="sub" id="range"></div><div class="stats"><div class="stat"><b id="daysdone">0/7</b><span data-stat="fullDays">Fully completed days</span></div><div class="stat"><b id="tasksdone">0</b><span data-stat="completedTasks">Tasks completed</span></div><div class="stat"><b id="total">0</b><span data-stat="totalTasks">Total tasks</span></div><div class="stat"><b id="rate">0%</b><span data-stat="completion">Completion rate</span></div></div><div class="weekflowers" id="weekflowers"></div></section><div class="foot" id="footNote">Check-in data is stored in this browser · Export backups regularly</div></main><nav class="bottom-nav" aria-label="主导航">
@@ -391,94 +391,274 @@ function vocabulary(){
   for(const r of log){const d=document.createElement('p');d.textContent=stamp(r)+' · '+r.rating;el.append(d)}
  }
 }
+function paper(w,h){
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c
+}
+function preparePhoto(img,rotation,crop,divider){
+ const turned=rotation%180!==0;
+ const w=turned?img.naturalHeight:img.naturalWidth,h=turned?img.naturalWidth:img.naturalHeight;
+ const scale=Math.min(2,2600/Math.max(w,h)),c=paper(w*scale,h*scale),ctx=c.getContext('2d');
+ ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.translate(c.width/2,c.height/2);ctx.rotate(rotation*Math.PI/180);
+ ctx.drawImage(img,-img.naturalWidth*scale/2,-img.naturalHeight*scale/2,img.naturalWidth*scale,img.naturalHeight*scale);
+ const [left,top,right,bottom]=crop;
+ const page=paper(c.width*(100-left-right)/100,c.height*(100-top-bottom)/100);
+ const g=page.getContext('2d');g.drawImage(c,-left*c.width/100,-top*c.height/100);
+ c.width=c.height=1;
+ const W=page.width,H=page.height,im=g.getImageData(0,0,W,H),d=im.data;
+ const gray=new Uint8Array(W*H),hist=new Uint32Array(256);
+ for(let i=0;i<gray.length;i++){gray[i]=(d[4*i]*3+d[4*i+1]*6+d[4*i+2])/10;hist[gray[i]]++}
+ function quantile(p){let n=gray.length*p;for(let i=0;i<256;i++){n-=hist[i];if(n<=0)return i}return 255}
+ const white=quantile(.86),black=quantile(.018),threshold=white-Math.max(24,(white-black)*.34);
+ const ink=new Uint8Array(W*H),count=new Uint32Array(H);
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+ const i=y*W+x;
+ if(gray[i]<threshold&&Math.min(gray[i-1],gray[i+1],gray[i-W],gray[i+W])<threshold){ink[i]=1;count[y]++}
+ }
+ const samples=[];
+ for(let y=0;y<H;y++){
+ if(count[y]>W*.65)ink.fill(0,y*W,(y+1)*W);
+ else for(let x=0;x<W;x+=4)if(ink[y*W+x])samples.push(x,y)
+ }
+ let slope=0,best=0;
+ for(let n=-16;n<=16;n++){
+ const m=Math.tan(n*Math.PI/360),bins=new Uint32Array(H+W),step=2*Math.max(1,Math.floor(samples.length/160000));
+ let score=0;
+ for(let i=0;i<samples.length;i+=step)score+=bins[Math.round(samples[i+1]-(samples[i]-W/2)*m+W/2)]++;
+ if(score>best*1.003){best=score;slope=m}
+ }
+ const lines=[],out=new Uint8Array(W*H),row=new Uint32Array(H);
+ for(let x=0;x<W;x++){
+ const delta=Math.round((x-W/2)*slope);
+ for(let y=0;y<H;y++){
+ const i=y*W+x,j=i+delta*W,b=ink[j]||0;
+ out[i]=b;row[y]+=b;
+ const v=b?Math.min(150,Math.max(0,140*(gray[j]-black)/Math.max(1,threshold-black))):255;
+ d[i*4]=d[i*4+1]=d[i*4+2]=v
+ }}
+ g.putImageData(im,0,0);
+ const bands=[];
+ for(let y=0;y<H;y++)if(row[y]>=Math.max(3,W*.002)){
+ const last=bands.at(-1);
+ if(last&&y-last.end<=Math.max(5,Math.round(W/230)))last.end=y;
+ else bands.push({start:y,end:y})
+ }
+ for(const {start,end} of bands){
+ const height=end-start+1;if(height<Math.max(7,H*.003))continue;
+ const cols=new Uint32Array(W);
+ for(let y=start;y<=end;y++)for(let x=0;x<W;x++)cols[x]+=out[y*W+x];
+ const a=cols.findIndex(x=>x>0),z=cols.findLastIndex(x=>x>0);
+ if(z-a<height*.5)continue;
+ let split=divider?Math.round(W*divider/100):z+1,gap=height*.22,prev=a;
+ if(!divider)for(let x=a+1;x<=z;x++)if(cols[x]){
+ if(x-prev>gap&&prev-a>height*.45&&z-x>height*.38){gap=x-prev;split=Math.round((prev+x)/2)}
+ prev=x
+ }
+ function piece(x,right){
+ while(x<right&&!cols[x])x++;while(right>x&&!cols[right-1])right--;
+ const width=right-x;if(width<3)return null;
+ const k=Math.min(3,64/height,1700/width),canvas=paper(width*k+32,height*k+24);
+ const t=canvas.getContext('2d');t.fillStyle='white';t.fillRect(0,0,canvas.width,canvas.height);
+ t.drawImage(page,x,start,width,height,16,12,width*k,height*k);return canvas
+ }
+ lines.push({en:piece(a,Math.min(z+1,split)),zh:piece(Math.max(split,a),z+1),clip:piece(a,z+1)})
+ }
+ page.width=page.height=1;
+ return lines
+}
 function splitLine(s){
  const cleaned=s.trim().replace(/^[\d.、()\-•\s]+/,'');
  const pos=cleaned.match(/\s+(adj|adv|vt|vi|prep|pron|conj|n|v)\s*\./i);
  const split=pos?pos.index:cleaned.search(/[\u3400-\u9fff：:–—\t]/);
  return [split<0?cleaned:cleaned.slice(0,split).trim().replace(/[-,，]+$/,''),pos?.[1]||'',split<0?'':cleaned.slice(split+(pos?.[0].length||0)).replace(/^[:：\s–—]+/,'').replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1')]
 }
-async function startOCR(onerror){
+async function startOCR(lang,onerror){
  if(!window.Tesseract)await new Promise((ok,fail)=>{
  const s=document.createElement('script');
  s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
  s.integrity='sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F';s.crossOrigin='anonymous';
  s.onload=ok;s.onerror=fail;document.head.append(s)
  });
- const worker=await Tesseract.createWorker(['eng','chi_sim'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',errorHandler:onerror});
- await worker.setParameters({tessedit_pageseg_mode:'6'});return worker
+ const worker=await Tesseract.createWorker(lang,1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',errorHandler:onerror});
+ await worker.setParameters({tessedit_pageseg_mode:'7'});return worker
 }
+
 function scanner(root){
  const status=$('scanState'),previews=$('previews'),camera=$('camera'),album=$('album');
- const saveBtn=document.createElement('button');saveBtn.className='btn';root.append(saveBtn);
+ const saveBtn=document.createElement('button');saveBtn.className='btn';saveBtn.id='confirmWords';root.append(saveBtn);
  const records=[],history=new Set(book().map(g=>wordKey(g.x)));
  let scanning=false;
+ const validWord=s=>/^[a-zA-Z]+(?:[ '’.-][a-zA-Z]+)*$/.test(s);
  function update(){
  const seen=new Map();let count=0;
  for(const r of records){
- const k=wordKey(r.read());
- if(!r.enabled.checked){r.flag.textContent='';continue}
- const flags=[];
+ const x=r.read(),k=wordKey(x),flags=[];
  if(history.has(k))flags.push('Repeated Word');
  if(seen.has(k))flags.push(seen.get(k)===r.file?tr('Same photo','同图重复'):tr('Repeated in batch','本批重复'));
- r.flag.textContent=flags.join(' · ');seen.set(k,r.file);count++
+ r.flag.textContent=flags.join(' · ');seen.set(k,r.file);
+ r.enabled.disabled=!validWord(x.topic)||!x.notes||scanning;
+ if(r.enabled.disabled&&!scanning)r.enabled.checked=false;
+ if(r.enabled.checked)count++
  }
- saveBtn.hidden=!count;saveBtn.disabled=scanning||locked;saveBtn.textContent=tr('Confirm import','确认导入')+' · '+count
+ saveBtn.disabled=!count||scanning||locked;saveBtn.textContent=tr('Import verified','导入已核对')+' · '+count+' / '+records.length
  }
- function line(parent,file,s,confidence){
+ function line(parent,file,word='',pos='',meaning='',confidence=null,choices=[],clip=null,alternatives=[]){
  const card=document.createElement('div');card.className='candidate';
- card.innerHTML='<label><input type="checkbox" checked> '+tr('Keep','保留')+' · '+(Number.isFinite(confidence)?Math.round(confidence)+'%':tr('Unknown confidence','置信度未知'))+'</label><b></b>';
- const enabled=card.querySelector('input'),flag=card.querySelector('b');
- const fields=splitLine(s).map((v,i)=>{const f=document.createElement('input');f.value=v;f.placeholder=['Word','Part of speech · 词性','Chinese meaning · 中文释义'][i];f.setAttribute('aria-label',f.placeholder);card.append(f);return f});
- parent.append(card);records.push({enabled,file,flag,confidence,fields,read:()=>({topic:fields[0].value.trim(),pos:fields[1].value.trim(),notes:fields[2].value.trim()})});card.oninput=update;update()
+ const uncertain=!word||confidence==null||confidence<85;
+ if(uncertain)card.classList.add('uncertain');
+ const score=document.createElement('strong');
+ if(uncertain&&!word){
+ const raw=choices[0]?.toLowerCase();
+ if(raw&&raw.length>=4){
+ const near=new Set();
+ for(const x of rows()){
+ if(x.module!=='Words'||!validWord(x.topic))continue;
+ const t=x.topic.toLowerCase();if(Math.abs(t.length-raw.length)>1||t===raw)continue;
+ let i=0;while(i<Math.min(t.length,raw.length)&&t[i]===raw[i])i++;
+ if(t.slice(i+(t.length>=raw.length?1:0))===raw.slice(i+(raw.length>=t.length?1:0)))near.add(x.topic);
+ if(near.size===3)break
+ }
+ choices=[...new Set([...choices,...near])]
+ }
+ }
+ score.textContent=(uncertain?'Unrecognized · ':'English · ')+(confidence==null?'—':Math.round(confidence)+'/100');
+ card.append(score);
+ if(clip){clip.style.width='100%';clip.style.display='block';card.append(clip)}
+ const fields=[word,pos,meaning].map((v,i)=>{const f=document.createElement('input');f.value=v;f.placeholder=['Word','Part of speech · 词性','Chinese meaning · 中文释义'][i];f.setAttribute('aria-label',f.placeholder);f.autocapitalize='none';f.autocomplete='off';f.setAttribute('autocorrect','off');card.append(f);return f});
+ const flag=document.createElement('b');card.append(flag);
+ const label=document.createElement('label'),enabled=document.createElement('input');enabled.type='checkbox';
+ if(choices.length){
+ const hint=document.createElement('small');hint.textContent=tr('Candidates · check the photo','候选词 · 请对照原图');card.append(hint);
+ for(const choice of choices)action(card,choice,()=>{fields[0].value=choice;enabled.checked=false;update()})
+ }
+ for(const meaning of alternatives)action(card,meaning,()=>{fields[2].value=meaning;enabled.checked=false;update()});
+ label.append(enabled,tr('I checked the spelling and meaning','已核对拼写和释义'));card.append(label);
+ parent.append(card);records.push({enabled,file,flag,confidence,fields,card,original:word,ocr:!!clip,read:()=>({topic:fields[0].value.trim(),pos:fields[1].value.trim(),notes:fields[2].value.trim()})});
+ card.oninput=e=>{if(e.target!==enabled)enabled.checked=false;update()};update()
+ }
+ async function recognize(file,img,items,rotation,crop,divider){
+ if(scanning)return;
+ scanning=camera.disabled=album.disabled=true;update();
+ let worker,fail;
+ const failure=new Promise((_,reject)=>{fail=reject});
+ async function limit(p){
+ let timer;try{return await Promise.race([p,failure,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('OCR timeout')),60000))])}finally{clearTimeout(timer)}
+ }
+ const runs=[];
+ try{
+ status.textContent=tr('Preparing image…','正在处理图片…');
+ await img.decode();
+ const lines=preparePhoto(img,rotation,crop,divider);
+ if(!lines.length||lines.length>80)throw Error('Crop a smaller section / 请裁剪到清晰的几行');
+ const results=lines.map(l=>({...l,word:'',meaning:'',choices:[],confidence:null}));
+ runs.push(...results);
+ worker=await limit(startOCR('eng',fail));
+ for(const [i,r] of results.entries()){
+ if(!root.isConnected)return;
+ status.textContent='English · '+(i+1)+' / '+lines.length;
+ if(!r.en)continue;
+ const outputs=[];
+ for(const mode of ['7','8']){
+ await worker.setParameters({tessedit_pageseg_mode:mode});
+ const data=(await limit(worker.recognize(r.en))).data;
+ const text=data.text.trim();
+ const token=data.words?.length===1?data.words[0]:null;
+ const score=token&&Number.isFinite(token.confidence)?token.confidence:null;
+ outputs.push({text,score});
+ if(validWord(text)&&!r.choices.includes(text))r.choices.push(text)
+ }
+ const [a,b]=outputs;
+ r.confidence=a.score;
+ if(a.score>=85&&b.score>=60&&validWord(a.text)&&a.text.toLowerCase()===b.text.toLowerCase())r.word=a.text;
+ r.en.width=r.en.height=1
+ }
+ await worker.terminate();worker=null;
+ if(results.some(r=>r.zh)){
+ worker=await limit(startOCR('chi_sim',fail));
+ for(const [i,r] of results.entries()){
+ if(!root.isConnected)return;
+ if(!r.zh)continue;
+ status.textContent='中文 · '+(i+1)+' / '+lines.length;
+ await worker.setParameters({tessedit_pageseg_mode:'7'});
+ const text=(await limit(worker.recognize(r.zh))).data.text;
+ if(/[\u3400-\u9fff]/.test(text))r.meaning=text.trim().replace(/\s+/g,'');
+ await worker.setParameters({tessedit_pageseg_mode:'8'});
+ const alt=(await limit(worker.recognize(r.zh))).data.text.replace(/\s+/g,'');
+ if(alt!==r.meaning&&/[\u3400-\u9fff]/.test(alt)){
+ r.alternatives=[r.meaning,alt].filter(Boolean);r.meaning=''
+ }
+ r.zh.width=r.zh.height=1
+ }}
+ status.textContent=tr('Check every row. Missing line? Add it below.','请逐行核对，漏行可在下方补录。')
+ }catch(err){status.textContent=tr('Scan incomplete · ','识别不完整 · ')+String(err.message||err).slice(0,100)}
+ finally{
+ worker?.terminate();
+ if(runs.length){
+ for(let j=records.length-1;j>=0;j--)if(items.contains(records[j].card))records.splice(j,1);
+ items.replaceChildren();
+ for(const r of runs)line(items,file,r.word,'',r.meaning,r.confidence,r.choices,r.clip,r.alternatives)
+ }
+ scanning=camera.disabled=album.disabled=false;update()
+ }
  }
  async function scan(e){
  const files=Array.from(e.target.files);if(!files.length||scanning)return;e.target.value='';
- scanning=camera.disabled=album.disabled=true;update();
- let worker,miss=0,fail;
- const failure=new Promise((_,reject)=>{fail=reject});
- async function limit(p){
- let timer;try{return await Promise.race([p,failure,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('OCR timeout')),90000))])}finally{clearTimeout(timer)}
- }
- try{
- for(const [i,file] of files.entries()){
- if(!root.isConnected)break;
- status.textContent=tr('Recognizing','识别中')+' '+(i+1)+' / '+files.length;
+ for(const file of files){
+ if(!root.isConnected)return;
  const group=document.createElement('section'),img=document.createElement('img'),items=document.createElement('div');
- img.src=URL.createObjectURL(file);group.append(img,items);previews.append(group);
- action(group,tr('Add missing line','补一行'),()=>line(items,file,''));
- action(group,tr('Paste Live Text','粘贴实况文本'),()=>{const t=prompt('Paste lines / 粘贴识别文字');if(t)t.split(/\n/).filter(Boolean).forEach(s=>line(items,file,s))});
- try{
- await img.decode();
- const c=document.createElement('canvas'),scale=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));
- c.width=img.naturalWidth*scale;c.height=img.naturalHeight*scale;
- const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
- if(!worker)worker=await limit(startOCR(fail));
- const result=await limit(worker.recognize(c));c.width=c.height=1;
- const lines=result.data.lines.filter(l=>l.text.trim());
- if(!lines.length)throw Error('No lines');
- lines.forEach(l=>line(items,file,l.text,l.confidence))
- }catch(err){miss++;const p=document.createElement('p');p.textContent=tr('Check image or network. Paste Live Text below.','请检查图片或网络，可粘贴实况文本。');items.append(p)}
- finally{URL.revokeObjectURL(img.src)}
+ img.src=URL.createObjectURL(file);img.onload=()=>URL.revokeObjectURL(img.src);
+ const frame=document.createElement('div');frame.className='photoFrame';frame.append(img);
+ group.append(frame);previews.append(group);
+ let rotation=0,zoom=1;
+ action(group,tr('Zoom original','放大原图'),()=>{zoom=zoom===4?1:zoom*2;img.style.width=zoom*100+'%';img.style.maxWidth='none';img.style.maxHeight='none'});
+ const settings=document.createElement('details');settings.innerHTML='<summary>'+tr('Rotate, crop & split','旋转、裁剪与分栏')+'</summary>';
+ group.append(settings);
+ const values=[tr('Left','左'),tr('Top','上'),tr('Right','右'),tr('Bottom','下'),tr('English ends at % · 0 auto','英文栏截止 % · 0 自动')].map((name,i)=>{
+ const label=document.createElement('label'),f=document.createElement('input');f.type='number';f.min='0';f.max='95';f.value='0';label.append(name+(i===4?'':' %'),f);settings.append(label);return f
+ });
+ const rerun=async turn=>{
+ if(scanning)return;
+ const crop=values.map(f=>Number(f.value));
+ if(values.some(f=>!f.checkValidity())||crop[0]+crop[2]>=98||crop[1]+crop[3]>=98)return alert('Invalid crop / 裁剪范围无效');
+ if(items.children.length&&!confirm(tr('Replace this photo’s draft?','重新识别将替换本图草稿，继续吗？')))return;
+ rotation=(rotation+turn)%360;
+ await recognize(file,img,items,rotation,crop,crop[4])
+ };
+ action(settings,'↻ 90°',()=>rerun(90));action(settings,tr('Scan crop','重新识别'),()=>rerun(0));
+ group.append(items);
+ const report=document.createElement('p');group.append(report);
+ action(group,tr('Compare checked rows','对比已核对行'),()=>{
+ const checked=records.filter(r=>r.file===file&&r.enabled.checked);
+ if(!checked.length){report.textContent=tr('Verify lines first','请先逐行核对');return}
+ const total=checked.length,missing=checked.filter(r=>!r.original).length;
+ const exact=checked.filter(r=>r.original&&r.original===r.read().topic).length;
+ const low=checked.filter(r=>r.ocr&&r.confidence!=null&&r.confidence<85).length;
+ const measured=checked.filter(r=>r.ocr&&r.confidence!=null).length;
+ report.textContent=tr('Checked rows only. Add missed rows first.','仅统计已核对行，请先补齐漏行。')+' '+total+' · '+tr('Exact','正确')+' '+exact+' · '+tr('Misspelled','错拼')+' '+(total-missing-exact)+' · Unrecognized '+missing+' · '+tr('Accuracy','准确率')+' '+(100*exact/total).toFixed(1)+'% · '+tr('Low / scored','低分 / 有分数')+' '+low+'/'+measured+(measured?' ('+(100*low/measured).toFixed(1)+'%)':'')
+ });
+ group.oninput=()=>{report.textContent=''};
+ action(group,tr('Add missing line','补一行'),()=>line(items,file));
+ action(group,tr('Paste Live Text','粘贴实况文本'),()=>{const t=prompt('Paste lines / 粘贴识别文字');if(t)t.split(/\n/).filter(Boolean).forEach(s=>line(items,file,...splitLine(s)))});
+ await rerun(0)
  }
- }finally{worker?.terminate();scanning=camera.disabled=album.disabled=false;status.textContent=miss?tr('Some photos need help','部分照片需要手动核对'):tr('Check each line before confirming','核对后再确认');update()}
  }
  camera.onchange=album.onchange=scan;
  saveBtn.onclick=async()=>{
- const selected=records.filter(r=>r.enabled.checked);
+ const selected=records.filter(r=>r.enabled.checked&&!r.enabled.disabled);if(!selected.length||locked||scanning)return;
  for(const r of selected)if(!r.read().topic||!r.read().notes){r.fields[r.read().topic?2:0].focus();status.textContent=tr('Complete or uncheck this line','请补齐或取消勾选');return}
- saveBtn.disabled=true;
+ if(!confirm(tr('Import only the verified rows? Other drafts will close.','仅导入已核对行？其余草稿将关闭。')))return;
+ const values=selected.map(r=>r.read());root.inert=true;saveBtn.disabled=true;
  try{
  const files=new Map(),batch=[];
  for(const r of selected){
  if(!files.has(r.file))files.set(r.file,await storeFile(r.file));
- const media=files.get(r.file),x=r.read();
- batch.push({...x,media,module:'Words',date:bj.format(new Date()),at:new Date().toISOString(),confidence:r.confidence??null,samePhoto:batch.some(y=>y.media===media&&wordKey(x)===wordKey(y))})
+ const media=files.get(r.file),x=values[batch.length];
+ batch.push({...x,media,module:'Words',date:bj.format(new Date()),at:new Date().toISOString(),verified:true,confidence:r.confidence??null,samePhoto:batch.some(y=>y.media===media&&wordKey(x)===wordKey(y))})
  }
  if(!root.isConnected||locked||raw!==localStorage.getItem(KEY))throw Error('Reload first');
  const before=data.study;data.study=[...batch.reverse(),...(before||[])];save();
  if(locked){data.study=before;throw Error('Storage unavailable')}
  study()
- }catch(err){status.textContent=tr('Not imported · ','未导入 · ')+err.message;update()}
+ }catch(err){root.inert=false;status.textContent=tr('Not imported · ','未导入 · ')+err.message;update()}
  };
  update()
 }
