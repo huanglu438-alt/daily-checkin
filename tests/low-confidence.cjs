@@ -5,7 +5,7 @@ const server=require('http').createServer((req,res)=>{
 let name=req.url.split('/').pop()||'index.html'
 if(!['index.html','sw.js','icon.svg','manifest.webmanifest'].includes(name))return res.writeHead(404).end()
 res.setHeader('Content-Type',name==='sw.js'?'application/javascript':name==='index.html'?'text/html; charset=utf-8':name==='icon.svg'?'image/svg+xml':'application/manifest+json')
-res.end(fs.readFileSync(path.join(__dirname,'..',name),'utf8').replaceAll('daily-checkin-v10',old?'daily-checkin-v9':'daily-checkin-v10'))
+res.end(fs.readFileSync(path.join(__dirname,'..',name),'utf8').replaceAll('daily-checkin-v12',old?'daily-checkin-v11':'daily-checkin-v12'))
 })
 server.listen(0,'127.0.0.1',async()=>{
 let b
@@ -21,11 +21,11 @@ await p.goto(url)
 await p.evaluate(async()=>{await navigator.serviceWorker.ready;await caches.open('other-app')})
 old=false
 await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready;await r.update()})
-await p.waitForFunction(async()=>!(await caches.has('daily-checkin-v9'))&&await caches.has('daily-checkin-v10'))
+await p.waitForFunction(async()=>!(await caches.has('daily-checkin-v11'))&&await caches.has('daily-checkin-v12'))
 assert(await p.evaluate(()=>caches.has('other-app')))
 await ctx.setOffline(true);await p.reload()
 assert(await p.locator('.date').count()>=28)
-console.log('PASS v9 to v10, unrelated cache, offline reload')
+console.log('PASS v11 to v12, unrelated cache, offline reload')
 await ctx.setOffline(false)
 const tap=s=>p.tap(s),fill=(s,v)=>p.fill(s,v)
 const month=await p.innerText('#month')
@@ -52,7 +52,7 @@ await tap('#entry button')
 await p.waitForSelector('#entries details')
 await tap('#entries summary')
 if(m==='Words'){
-await tap('#dailyWords summary');await tap('#dailyWords button:nth-of-type(3)')
+await tap('#dailyWords summary');await tap('#dailyWords details button:nth-of-type(3)')
 assert.equal(await p.locator('#dailyWords details').count(),0)
 const encoded=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=850;c.height=160;const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,850,160);g.fillStyle='black';g.font='48px Arial';g.fillText('abandon   放弃',50,60);g.fillText('garden   花园',50,125);return c.toDataURL().split(',')[1]})
 const file={name:'ocr.png',mimeType:'image/png',buffer:Buffer.from(encoded,'base64')}
