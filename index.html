@@ -58,7 +58,7 @@ body[data-tab="home"] #learnPanel,body[data-tab="home"] #mePanel{display:none}
 [hidden]{display:none!important}.date.done .dot{background:#468067}.date.done:not(.selected){background:#dceee2}.date.empty .dot{background:#c14e4a}
 .pct{width:72px;height:72px;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 79%,transparent 81%),conic-gradient(#dc795e var(--arc),#f7ebe4 0);font-size:16px;border-radius:50%}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tiles strong{display:block;font-size:24px;color:#ad553f}
-.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
+.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}.vocabStats{background:#fff4eb;border-radius:18px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.scanPick{display:flex;gap:10px}.scanPick label{flex:1;position:relative;overflow:hidden;text-align:center;padding:14px 0;border-radius:16px;background:#fce0cf;color:#693821;font-weight:600}.scanPick input{position:absolute;inset:0;opacity:0;margin:0;height:100%}.studio .candidate{background:#fff9f4;padding:12px;border-radius:14px;margin:10px 0}.candidate b{color:#a4412e;display:block}.studio .candidate input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:4px;vertical-align:middle}.studio #previews img{max-height:340px;object-fit:contain}.studio summary{min-height:44px}.studio #dailyWords .btn{min-height:44px}#scanBox p{line-height:1.5;font-size:14px}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
 <section class="card"><div class="calhead"><b class="month" id="month"></b><div class="arrows"><button id="prev">‹</button><button id="next">›</button></div></div><div class="grid" id="weekdays"></div><div class="grid" id="days"></div><div class="legend"><span><i style="background:#61947B"></i>全部完成</span><span><i style="background:#E9AD62"></i>部分完成</span><span><i style="background:#D98A91"></i>还没开始</span></div></section>
 <section class="card"><div class="taskhead"><div><div class="taskdate" id="dayTitle"></div><div class="sub" id="dayMeta"></div></div><div class="pct" id="pct">0%</div></div><div class="track"><div class="fill" id="fill" style="width:0"></div></div><div class="bloom"><div class="bloom-emoji" id="bloomEmoji">🌱</div><div><b id="bloomLabel">Today’s progress</b><span id="bloomText">完成一项任务，让小花长大一点。</span></div></div><div id="list"></div><div class="actions"><button class="btn" id="toggleAdd">＋ 添加任务</button><button class="btn" id="export">导出备份</button></div><div class="addrow hidden" id="addrow"><input id="newtask" placeholder="输入当天任务"><button id="add">添加</button></div></section>
 <section class="summary"><div class="sumtitle" id="sumTitle">Weekly Summary</div><div class="sub" id="range"></div><div class="stats"><div class="stat"><b id="daysdone">0/7</b><span data-stat="fullDays">Fully completed days</span></div><div class="stat"><b id="tasksdone">0</b><span data-stat="completedTasks">Tasks completed</span></div><div class="stat"><b id="total">0</b><span data-stat="totalTasks">Total tasks</span></div><div class="stat"><b id="rate">0%</b><span data-stat="completion">Completion rate</span></div></div><div class="weekflowers" id="weekflowers"></div></section><div class="foot" id="footNote">Check-in data is stored in this browser · Export backups regularly</div></main><nav class="bottom-nav" aria-label="主导航">
@@ -243,7 +243,7 @@ const btn=(id,t)=>'<button type="button" class="btn" id="'+id+'">'+t+'</button>'
 function action(el,t,fn){
  const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=t;b.onclick=fn;el.append(b)
 }
-function addRow(x){(data.study??=[]).unshift({id:crypto.randomUUID(),...x})}
+function addRow(x){(data.study??=[]).unshift({id:crypto.randomUUID(),at:new Date().toISOString(),...x})}
 function study(){
  const grid=document.querySelector('.learn-grid');
  grid.hidden=active>=0;panel.hidden=active<0;
@@ -298,25 +298,16 @@ function study(){
  };
  const box=$('entries');
  if(result)box.innerHTML=chart(m,list);
- const key=x=>JSON.stringify([x.topic.toLowerCase(),x.pos||'',x.notes]);
- const seen=new Set();
+ if(m==='Words'){vocabulary();return}
  if(m==='Speaking'){
  action(box,tr('New story','新增素材'),()=>{const name=prompt('Story');if(name?.trim()){(data.stories??=[]).push({id:crypto.randomUUID(),name});save();study()}});
  }
  function display(x,parent){
  const el=document.createElement('details');parent.append(el);
- const group=m==='Words'?list.filter(y=>key(x)===key(y)):[x];
  const summary=document.createElement('summary');
- summary.textContent=[x.date,x.kind,x.part,x.topic,x.total?x.correct+'/'+x.total:'',group.length>1?'Repeated ×'+group.length:''].filter(Boolean).join(' · ');el.append(summary);
+ summary.textContent=[x.date,x.kind,x.part,x.topic,x.total?x.correct+'/'+x.total:'',''].filter(Boolean).join(' · ');el.append(summary);
  const p=document.createElement('p');p.textContent=[x.pos,x.notes,x.revision&&'Revision · '+x.revision,x.errors,x.words,x.band&&'Band '+x.band,x.minutes&&x.minutes+' min',x.timed,x.seasons?.join(' / ')].filter(Boolean).join('\n');el.append(p);
  if(x.media)showFile(x.media,el);
- if(m==='Words'){
- const latest=group[0];p.textContent+='\n'+group.map(y=>y.date).sort().join(' · ')+'\nReview · '+(latest.due||TODAY);
- ['Again','Hard','Good','Easy'].forEach((t,i)=>action(el,t,()=>{
- const log=latest.reviews??=[];log.push({date:TODAY,rating:t});
- latest.due=shift(TODAY,Math.ceil([0,1,3,7][i]*Math.min(5,log.length)/group.length));save();study()
- }))
- }
  if(m==='Writing')action(el,tr('New revision','新增修改稿'),()=>{const text=prompt('Revision',x.revision||x.notes);if(text){(x.versions??=[]).push({date:TODAY,text});x.revision=text;save();study()}});
  for(const item of x.versions||[]){const v=document.createElement('p');v.textContent=item.date+' · '+item.text;el.append(v)}
  if(m==='Speaking'){
@@ -336,7 +327,160 @@ function study(){
  }
  list.filter(x=>(x.story||'')===story.id).forEach(x=>display(x,box))
  }
- }else for(const x of list){if(m==='Words'&&seen.has(key(x)))continue;seen.add(key(x));display(x,box)}
+ }else for(const x of list)display(x,box)
+}
+function wordKey(x){
+ return JSON.stringify([x.topic,x.pos||'',x.notes].map(t=>String(t).normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')))
+}
+function book(){
+ const index=new Map();
+ for(const x of rows().filter(x=>x.module==='Words')){
+  const k=wordKey(x);
+  if(!index.has(k))index.set(k,[]);
+  index.get(k).push(x)
+ }
+ const time=x=>x.at||x.date;
+ return [...index.values()].map(entries=>{
+  const x=entries[0],log=entries.flatMap(r=>r.reviews||[]).sort((a,b)=>time(a).localeCompare(time(b)));
+  const last=log.at(-1),due=x.due||TODAY;
+  const priority=entries.length*2+(last?.rating==='Again'?6:last?.rating==='Hard'?3:0);
+  return {x,entries,log,due,priority,mastered:due>TODAY&&last?.rating==='Easy'&&log.filter(a=>['Good','Easy'].includes(a.rating)).length>=2}
+ }).sort((a,b)=>Number(b.due<=TODAY)-Number(a.due<=TODAY)||b.priority-a.priority||a.due.localeCompare(b.due))
+}
+function vocabulary(){
+ const groups=book(),due=groups.filter(g=>g.due<=TODAY),logs=groups.flatMap(g=>g.log);
+ const h=panel.querySelector('h2');
+ const top=document.createElement('div');h.after(top);
+ const stats=[[groups.length,tr('Total words','总词数')],[groups.filter(g=>week(g.entries.map(x=>x.date).sort()[0])===week(TODAY)).length,tr('New this week','本周新增')],[groups.filter(g=>g.entries.length>1).length,tr('Repeated','重复词')],[groups.filter(g=>g.mastered).length,tr('Mastered','已掌握')],[due.length,tr('Due today','今日待复习')],[logs.length?Math.round(logs.filter(r=>['Good','Easy'].includes(r.rating)).length*100/logs.length)+'%':'—',tr('Good + Easy','自评正确率')]];
+ top.innerHTML='<div class="tiles vocabStats">'+stats.map(([n,k])=>'<div><strong>'+n+'</strong>'+k+'</div>').join('')+'</div><div id="dailyWords"></div><div id="scanBox"></div>';
+ const manual=document.createElement('details');manual.innerHTML='<summary>'+tr('Type or paste words','手动输入或粘贴')+'</summary>';
+ $('entry').before(manual);manual.append($('entry'));
+ const box=$('entries');
+ const draft=document.createElement('div');
+ draft.innerHTML='<h3>'+tr('Scan notebook','识别手写词本')+'</h3><p>'+tr('Photos stay here. First scan downloads language files. Check handwriting before saving.','照片留在本机。首次识别需联网下载语言包，手写内容请核对。')+'</p><div class="scanPick"><label>'+tr('Camera','拍照')+'<input id="camera" type="file" accept="image/*" capture="environment"></label><label>'+tr('Photos','相册多选')+'<input id="album" type="file" accept="image/*" multiple></label></div><p role="status" id="scanState"></p><div id="previews"></div>';
+ $('scanBox').append(draft);
+ scanner(draft);
+ function review(g,el){
+  const {x,entries,log}=g;
+  const reveal=document.createElement('details');
+  reveal.innerHTML='<summary>'+esc(x.topic)+' · '+esc(x.pos||'')+' '+(entries.length>1?'×'+entries.length:'')+'</summary><p>'+esc(x.notes||'—')+'</p>';
+  el.append(reveal);
+  for(const [i,label] of ['Again','Hard','Good','Easy'].entries())action(reveal,label,()=>{
+   if(locked)return;
+   const streak=log.slice().reverse().findIndex(a=>a.rating==='Again');
+   const growth=Math.min(5,1+(streak===-1?log.length:streak));
+   const interval=i<2?i:Math.max(1,Math.ceil([0,1,3,7][i]*growth/entries.length));
+   (x.reviews??=[]).push({rating:label,date:TODAY,at:new Date().toISOString()});
+   x.due=shift(TODAY,interval);save();study()
+  })
+ }
+ const daily=$('dailyWords');daily.innerHTML='<h3>'+tr('Daily review','今日复习')+' · '+due.length+'</h3>';
+ due.forEach(g=>review(g,daily));
+ box.innerHTML='<h3>'+tr('Word history','词汇档案')+'</h3>';
+ for(const g of groups){
+  const {x,entries,log}=g,el=document.createElement('details');
+  const summary=document.createElement('summary');summary.textContent=x.topic+' · '+(x.pos||'')+' '+x.notes+(entries.length>1?' · Repeated Word ×'+entries.length:'');
+  el.append(summary);box.append(el);
+  const events=entries.slice().sort((a,b)=>a.date.localeCompare(b.date)||String(a.at||'').localeCompare(String(b.at||'')));
+  const p=document.createElement('p');p.textContent=tr('First','首次')+' '+events[0].date+' · '+tr('Latest','最近')+' '+events.at(-1).date+'\n'+tr('Priority','优先级')+' '+g.priority+' · '+tr('Review','复习')+' '+g.due;el.append(p);
+  const stamp=r=>r.at&&Number.isFinite(Date.parse(r.at))?new Date(r.at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):r.date;
+  for(const r of events){
+   const d=document.createElement('p');d.textContent=stamp(r)+(r.samePhoto?tr(' · same photo',' · 同图重复'):'');el.append(d);
+   if(r.media)action(el,tr('Source photo','来源照片'),async()=>{if(!d.querySelector('img'))await showFile(r.media,d)})
+  }
+  for(const r of log){const d=document.createElement('p');d.textContent=stamp(r)+' · '+r.rating;el.append(d)}
+ }
+}
+function splitLine(s){
+ const cleaned=s.trim().replace(/^[\d.、()\-•\s]+/,'');
+ const pos=cleaned.match(/\s+(adj|adv|vt|vi|prep|pron|conj|n|v)\s*\./i);
+ const split=pos?pos.index:cleaned.search(/[\u3400-\u9fff：:–—\t]/);
+ return [split<0?cleaned:cleaned.slice(0,split).trim().replace(/[-,，]+$/,''),pos?.[1]||'',split<0?'':cleaned.slice(split+(pos?.[0].length||0)).replace(/^[:：\s–—]+/,'').replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1')]
+}
+async function startOCR(onerror){
+ if(!window.Tesseract)await new Promise((ok,fail)=>{
+ const s=document.createElement('script');
+ s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+ s.integrity='sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F';s.crossOrigin='anonymous';
+ s.onload=ok;s.onerror=fail;document.head.append(s)
+ });
+ const worker=await Tesseract.createWorker(['eng','chi_sim'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',errorHandler:onerror});
+ await worker.setParameters({tessedit_pageseg_mode:'6'});return worker
+}
+function scanner(root){
+ const status=$('scanState'),previews=$('previews'),camera=$('camera'),album=$('album');
+ const saveBtn=document.createElement('button');saveBtn.className='btn';root.append(saveBtn);
+ const records=[],history=new Set(book().map(g=>wordKey(g.x)));
+ let scanning=false;
+ function update(){
+ const seen=new Map();let count=0;
+ for(const r of records){
+ const k=wordKey(r.read());
+ if(!r.enabled.checked){r.flag.textContent='';continue}
+ const flags=[];
+ if(history.has(k))flags.push('Repeated Word');
+ if(seen.has(k))flags.push(seen.get(k)===r.file?tr('Same photo','同图重复'):tr('Repeated in batch','本批重复'));
+ r.flag.textContent=flags.join(' · ');seen.set(k,r.file);count++
+ }
+ saveBtn.hidden=!count;saveBtn.disabled=scanning||locked;saveBtn.textContent=tr('Confirm import','确认导入')+' · '+count
+ }
+ function line(parent,file,s,confidence){
+ const card=document.createElement('div');card.className='candidate';
+ card.innerHTML='<label><input type="checkbox" checked> '+tr('Keep','保留')+' · '+(Number.isFinite(confidence)?Math.round(confidence)+'%':tr('Unknown confidence','置信度未知'))+'</label><b></b>';
+ const enabled=card.querySelector('input'),flag=card.querySelector('b');
+ const fields=splitLine(s).map((v,i)=>{const f=document.createElement('input');f.value=v;f.placeholder=['Word','Part of speech · 词性','Chinese meaning · 中文释义'][i];f.setAttribute('aria-label',f.placeholder);card.append(f);return f});
+ parent.append(card);records.push({enabled,file,flag,confidence,fields,read:()=>({topic:fields[0].value.trim(),pos:fields[1].value.trim(),notes:fields[2].value.trim()})});card.oninput=update;update()
+ }
+ async function scan(e){
+ const files=Array.from(e.target.files);if(!files.length||scanning)return;e.target.value='';
+ scanning=camera.disabled=album.disabled=true;update();
+ let worker,miss=0,fail;
+ const failure=new Promise((_,reject)=>{fail=reject});
+ async function limit(p){
+ let timer;try{return await Promise.race([p,failure,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('OCR timeout')),90000))])}finally{clearTimeout(timer)}
+ }
+ try{
+ for(const [i,file] of files.entries()){
+ if(!root.isConnected)break;
+ status.textContent=tr('Recognizing','识别中')+' '+(i+1)+' / '+files.length;
+ const group=document.createElement('section'),img=document.createElement('img'),items=document.createElement('div');
+ img.src=URL.createObjectURL(file);group.append(img,items);previews.append(group);
+ action(group,tr('Add missing line','补一行'),()=>line(items,file,''));
+ action(group,tr('Paste Live Text','粘贴实况文本'),()=>{const t=prompt('Paste lines / 粘贴识别文字');if(t)t.split(/\n/).filter(Boolean).forEach(s=>line(items,file,s))});
+ try{
+ await img.decode();
+ const c=document.createElement('canvas'),scale=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));
+ c.width=img.naturalWidth*scale;c.height=img.naturalHeight*scale;
+ const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+ if(!worker)worker=await limit(startOCR(fail));
+ const result=await limit(worker.recognize(c));c.width=c.height=1;
+ const lines=result.data.lines.filter(l=>l.text.trim());
+ if(!lines.length)throw Error('No lines');
+ lines.forEach(l=>line(items,file,l.text,l.confidence))
+ }catch(err){miss++;const p=document.createElement('p');p.textContent=tr('Check image or network. Paste Live Text below.','请检查图片或网络，可粘贴实况文本。');items.append(p)}
+ finally{URL.revokeObjectURL(img.src)}
+ }
+ }finally{worker?.terminate();scanning=camera.disabled=album.disabled=false;status.textContent=miss?tr('Some photos need help','部分照片需要手动核对'):tr('Check each line before confirming','核对后再确认');update()}
+ }
+ camera.onchange=album.onchange=scan;
+ saveBtn.onclick=async()=>{
+ const selected=records.filter(r=>r.enabled.checked);
+ for(const r of selected)if(!r.read().topic||!r.read().notes){r.fields[r.read().topic?2:0].focus();status.textContent=tr('Complete or uncheck this line','请补齐或取消勾选');return}
+ saveBtn.disabled=true;
+ try{
+ const files=new Map(),batch=[];
+ for(const r of selected){
+ if(!files.has(r.file))files.set(r.file,await storeFile(r.file));
+ const media=files.get(r.file),x=r.read();
+ batch.push({...x,media,module:'Words',date:bj.format(new Date()),at:new Date().toISOString(),confidence:r.confidence??null,samePhoto:batch.some(y=>y.media===media&&wordKey(x)===wordKey(y))})
+ }
+ if(!root.isConnected||locked||raw!==localStorage.getItem(KEY))throw Error('Reload first');
+ const before=data.study;data.study=[...batch.reverse(),...(before||[])];save();
+ if(locked){data.study=before;throw Error('Storage unavailable')}
+ study()
+ }catch(err){status.textContent=tr('Not imported · ','未导入 · ')+err.message;update()}
+ };
+ update()
 }
 function openStudio(i){active=i;setTab('learn','navLearn');study();scrollTo(0,0)}
 modules.forEach((m,i)=>$('open'+m).onclick=()=>openStudio(i));
@@ -484,7 +628,7 @@ $('backup').onclick=async()=>{
  const current=await mediaOp('readonly',s=>s.get('current'));
  if(current!==raw&&!(current==null&&raw===null))throw Error('Refresh first');
  const copy=JSON.parse(current||JSON.stringify(data)),files={};
- for(const r of copy.study||[])if(r.media)files[r.media]=await dataURL(await mediaOp('readonly',s=>s.get(r.media)));
+ for(const r of copy.study||[])if(r.media&&!files[r.media])files[r.media]=await dataURL(await mediaOp('readonly',s=>s.get(r.media)));
  const stamp=new Date().toISOString(),payload=JSON.stringify({version:1,stamp,lang,data:copy,files});
  const bytes=zip(enc.encode(JSON.stringify({payload,sha:await digest(payload)})));
  await unpack(bytes);
@@ -502,10 +646,12 @@ $('restoreZip').onchange=async e=>{
  if(existing!==raw||locked&&raw===null)throw Error('Refresh first');
  if(!confirm('v1 · '+bj.format(new Date(pack.stamp))+' · '+Object.keys(copy.tasks).length+' days · '+(copy.study||[]).length+' entries · '+Object.keys(pack.files).length+' files. '+L[lang].confirm))return;
  if(existing!==null)localStorage.setItem(KEY+'-before-restore',existing);
- const items=[];
+ const items=[],remap=new Map();
  for(const r of copy.study||[])if(r.media){
+ if(remap.has(r.media)){r.media=remap.get(r.media);continue}
+ const original=r.media;
  const blob=await (await fetch(pack.files[r.media])).blob();
- r.media='media:'+crypto.randomUUID();items.push([r.media,blob])
+ r.media='media:'+crypto.randomUUID();remap.set(original,r.media);items.push([r.media,blob])
  }
  await mediaOp('readwrite',s=>{for(const [id,b] of items)s.put(b,id)});
  if(existing!==localStorage.getItem(KEY))throw Error('Refresh first');
