@@ -167,13 +167,13 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function day(){renderDay();taskActions()}
 function renderDay(){let d=new Date(selected+'T12:00:00'),w=L[lang].days[d.getDay()];$('dayTitle').textContent=lang==='en'?d.toLocaleDateString('en',{month:'short',day:'numeric',weekday:'long'}):(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+w;$('dayMeta').textContent=selected===TODAY?L[lang].today:selected<TODAY?L[lang].history:L[lang].planned;let a=data.tasks[selected]||[],c=data.checked[selected]||[],n=c.filter(Boolean).length,p=a.length?Math.round(n/a.length*100):0;$('pct').textContent=p+'%';$('fill').style.width=p+'%';let bloom=p===100&&a.length?'🌸':p>=60?'🌷':p>=25?'🌼':p>0?'🌱':'🌰';$('bloomEmoji').textContent=bloom;$('bloomText').textContent=!a.length?L[lang].bloom0:p===100?L[lang].bloom3:p>=60?L[lang].bloom2:p>0?L[lang].bloom1:L[lang].bloom4;$('list').innerHTML=a.length?a.map((t,i)=>`<div class="task ${c[i]?'checked':''}"><input type="checkbox" data-i="${i}" ${c[i]?'checked':''}><label>${esc(t)}</label></div>`).join('') :'<div class="empty">'+L[lang].emptyTask+'</div>';$('list').querySelectorAll('input').forEach(x=>x.onchange=()=>{let c=data.checked[selected]||[];c[+x.dataset.i]=x.checked;data.checked[selected]=c;resequence();save();render()})}
 const rows=()=>(data.study||[]).filter(x=>!x.archived);
-const dates=()=>[...new Set([...Object.keys(data.tasks),...rows().map(r=>r.date)])].sort();
+const dates=()=>[...new Set([...Object.keys(data.tasks),...rows().flatMap(r=>[r.date,...(r.practice||[]).map(a=>a.date),...(r.reviews||[]).map(a=>a.date)])])].sort();
 function stats(keys){
  let total=0,done=0,days=0,full=0;
  for(const k of keys){
   const a=data.tasks[k]||[],n=a.filter((_,i)=>data.checked[k]?.[i]).length;
   done+=n;total+=a.length;
-  if(n||rows().some(x=>x.date===k&&x.module!=='Speaking'||x.date===k&&x.notes))days++;
+  if(n||rows().some(x=>x.date===k&&x.module!=='Speaking'||x.date===k&&x.notes||x.practice?.some(a=>a.date===k)))days++;
   if(n&&n===a.length)full++;
  }
  return {total,done,days,full,rate:total?Math.round(done*100/total)+'%':'—'};
@@ -206,12 +206,12 @@ function chart(m,list){
 function insights(){
  const all=dates().filter(k=>k<=TODAY),s=stats(all),w=stats(all.filter(k=>week(k)===week(TODAY))),mo=stats(all.filter(k=>k.startsWith(TODAY.slice(0,7))));
  const list=rows().filter(x=>x.date<=TODAY);
- const count=(a,m)=>a.filter(x=>x.module===m&&(m!=='Speaking'||x.notes)).length;
+ const count=(a,m)=>m==='Speaking'?a.filter(x=>x.module===m).reduce((n,x)=>n+(x.practice?.length||Number(!!x.notes)),0):a.filter(x=>x.module===m).length;
  const history=key=>[...new Set(all.map(key))].reverse().map(k=>{
  const group=all.filter(d=>key(d)===k),g=stats(group),a=list.filter(x=>group.includes(x.date));
  return '<details><summary>'+k+' · '+g.days+tr(' days',' 天')+' · '+g.done+'/'+g.total+' · '+g.rate+'</summary>'+['Words','Speaking','Reading','Writing','Listening'].map(m=>m+' '+count(a,m)).join(' · ')+'<p>'+group.map(d=>d+'<br>'+(data.tasks[d]||[]).map((t,i)=>(data.checked[d]?.[i]?'✓ ':'○ ')+esc(t)).join('<br>')).join('<br>')+'</p></details>'
  }).join('')||'—';
- $('analytics').innerHTML='<h1>Insights</h1><div class="card tiles">'+[[s.days,tr('Study days','学习天数')],[streak(),tr('Streak','连续学习')],[s.done,tr('Completed','完成任务')],[s.rate,tr('Overall','完成率')],[w.rate,tr('This week','本周')],[mo.rate,tr('This month','本月')]].map(([v,k])=>'<div><strong>'+v+'</strong>'+k+'</div>').join('')+'</div>'+['Listening','Reading'].map(m=>'<div class="card"><b>'+m+' · '+tr('Accuracy','正确率')+'</b>'+chart(m,list)+'</div>').join('')+'<div class="card">'+['Writing','Speaking'].map(m=>'<details><summary>'+m+' · '+count(list,m)+'</summary>'+list.filter(x=>x.module===m&&x.notes).map(x=>x.date+' · '+esc(x.topic)).join('<br>')+'</details>').join('')+'</div>'+[[week,tr('Weeks · Friday start','周报 · 周五起')],[k=>k.slice(0,7),tr('Months','月报')],[k=>k,tr('Daily history','每日历史')]].map(([f,t])=>'<div class="card"><b>'+t+'</b>'+history(f)+'</div>').join('');
+ $('analytics').innerHTML='<h1>Insights</h1><div class="card tiles">'+[[s.days,tr('Study days','学习天数')],[streak(),tr('Streak','连续学习')],[s.done,tr('Completed','完成任务')],[s.rate,tr('Overall','完成率')],[w.rate,tr('This week','本周')],[mo.rate,tr('This month','本月')]].map(([v,k])=>'<div><strong>'+v+'</strong>'+k+'</div>').join('')+'</div>'+['Listening','Reading'].map(m=>'<div class="card"><b>'+m+' · '+tr('Accuracy','正确率')+'</b>'+chart(m,list)+'</div>').join('')+'<div class="card">'+['Writing','Speaking'].map(m=>'<details><summary>'+m+' · '+count(list,m)+'</summary>'+list.filter(x=>x.module===m&&(x.notes||x.practice?.length)).map(x=>x.date+' · '+esc(x.topic)).join('<br>')+'</details>').join('')+'</div>'+[[week,tr('Weeks · Friday start','周报 · 周五起')],[k=>k.slice(0,7),tr('Months','月报')],[k=>k,tr('Daily history','每日历史')]].map(([f,t])=>'<div class="card"><b>'+t+'</b>'+history(f)+'</div>').join('');
  moreInsights()
 }
 function refreshDate(){
@@ -474,7 +474,7 @@ function vocabulary(){
  draft.innerHTML='<h3>'+tr('Scan notebook','识别手写词本')+'</h3><p>'+tr('Photos stay here. First scan downloads language files. Check handwriting before saving.','照片留在本机。首次识别需联网下载语言包，手写内容请核对。')+'</p><div class="scanPick"><label>'+tr('Camera','拍照')+'<input id="camera" type="file" accept="image/*" capture="environment"></label><label>'+tr('Photos','相册多选')+'<input id="album" type="file" accept="image/*" multiple></label></div><p role="status" id="scanState"></p><div id="previews"></div>';
  draft.querySelector('.scanPick').insertAdjacentHTML('beforebegin','<label class="two"><input type="checkbox" id="twoColumns"> '+tr('Two lists side by side','左右两组词表')+'</label>');
  draft.querySelector('.scanPick').insertAdjacentHTML('beforebegin','<label class="two"><input type="checkbox" id="autoBook" checked> '+tr('Auto · English left, meaning right','自动分栏 · 左英文右释义')+'</label>');
- draft.querySelector('.scanPick').insertAdjacentHTML('beforebegin','<label class="two"><input type="checkbox" id="deepRead"> '+tr('Cross-check uncertain rows · large model','交叉复核不确定行 · 首次下载较大')+'</label>');
+ draft.querySelector('.scanPick').insertAdjacentHTML('beforebegin','<label class="two"><input type="checkbox" id="readChinese"> '+tr('Also read handwritten Chinese','同时识别手写中文')+'</label><label class="two"><input type="checkbox" id="deepRead"> '+tr('Cross-check uncertain rows · large model','交叉复核不确定行 · 首次下载较大')+'</label>');
  $('scanBox').append(draft);
  scanner(draft);
  function review(g,el){
@@ -716,7 +716,7 @@ async function notebookOCR(lines,status,limit){
  if((first.known||(!dict&&first.n>=4&&first.score>=94))&&(first.n>=2&&first.score>=85||first.n===1&&first.score>=95&&list.filter(v=>v.known).length===1)&&!(list[1]?.known&&list[1].n===first.n))r.word=first.key;
  }
  }finally{await en.close()}
- const cn=await limit(paddle(true));
+ if($('readChinese')?.checked){const cn=await limit(paddle(true));
  try{
  for(const [i,r] of lines.entries()){
  status.textContent='中文 · '+(i+1)+' / '+lines.length;
@@ -731,7 +731,7 @@ async function notebookOCR(lines,status,limit){
  const chosen=values.find(v=>v.score>=85&&values.filter(z=>z.term===v.term).length>=2);
  if(chosen)r.meaning=chosen.term;
  }
- }finally{await cn.close()}
+ }finally{await cn.close()}}
 if(document.getElementById('deepRead')?.checked){
  let checker;
  try{
@@ -745,7 +745,7 @@ if(document.getElementById('deepRead')?.checked){
  const tro=normalize(await limit(secondOpinion(r.pic)));
  const valid=x=>/^[a-z]+(?:[ '-][a-z]+)*$/.test(x);
  const agree=tess===tro||r.choices.includes(tro);
- if(valid(tro)&&agree&&dict?.has(tro)){
+ if(valid(tro)&&agree&&tro.split(' ').every(t=>dict?.has(t))){
  r.word=tro;r.confidence=null;r.agreed=true
  }
  r.choices=[...new Set([...r.choices,...[tess,tro].filter(valid)])]
@@ -800,7 +800,7 @@ function scanner(root){
  const label=document.createElement('label'),enabled=document.createElement('input');enabled.type='checkbox';
  if(choices.length){
  const hint=document.createElement('small');hint.textContent=tr('Candidates · check the photo','候选词 · 请对照原图');card.append(hint);
- for(const choice of choices)action(card,choice,()=>{fields[0].value=choice;enabled.checked=false;update()})
+ for(const choice of choices)action(card,choice,()=>{fields[0].value=choice;fields[0].dispatchEvent(new Event("change"));enabled.checked=false;update()})
  }
  if(pic){
  const result=document.createElement('p');
@@ -809,7 +809,7 @@ function scanner(root){
  try{
  const raw=await secondOpinion(pic),candidate=parsePOS(raw.replace(/\.$/,'').trim())[0];
  result.textContent=raw?'TrOCR · '+raw:'Unrecognized';
- if(validWord(candidate))action(result,candidate,()=>{fields[0].value=candidate;enabled.checked=false;update()})
+ if(validWord(candidate))action(result,candidate,()=>{fields[0].value=candidate;fields[0].dispatchEvent(new Event("change"));enabled.checked=false;update()})
  }catch{result.textContent=tr('Model unavailable. Check the photo.','模型不可用，请对照原图。')}
  });card.append(result)
  }
@@ -870,7 +870,7 @@ let handled=false;
  r.pic=r.en.toDataURL();r.en.width=r.en.height=1
  }
  await worker.terminate();worker=null;
- if(results.some(r=>r.zh)){
+ if($('readChinese')?.checked&&results.some(r=>r.zh)){
  worker=await limit(startOCR('chi_sim',fail));
  for(const [i,r] of results.entries()){
  if(!root.isConnected)return;
@@ -1076,7 +1076,8 @@ function journal(){
 }
 function verifyExtra(x){
  const array=(v,test)=>v===undefined||Array.isArray(v)&&v.every(test);
- return array(x?.stories,s=>s&&typeof s.id==='string'&&typeof s.name==='string')&&array(x?.study,r=>r&&
+ if(!x||x.planMeta&&Object.entries(x.planMeta).some(([k,a])=>!validDate(k)||!Array.isArray(a)||a.some(m=>!m||typeof m.id!=='string')))return false;
+ return array(x.sessions,t=>t&&validDate(t.date)&&Number.isFinite(t.minutes)&&t.minutes>=0)&&array(x.skipped,id=>typeof id==='string')&&array(x?.stories,s=>s&&typeof s.id==='string'&&typeof s.name==='string')&&array(x?.study,r=>r&&
  (!r.media||/^media:[a-f0-9-]{36}$/.test(r.media))&&array(r.seasons,t=>typeof t==='string')&&
  array(r.occurrences,t=>t&&validDate(t.date)&&(!t.media||/^media:[a-f0-9-]{36}$/.test(t.media)))&&
  array(r.versions,t=>t&&validDate(t.date))&&array(r.practice,t=>t&&validDate(t.date)&&(!t.media||/^media:[a-f0-9-]{36}$/.test(t.media))&&array(t.segments,s=>s&&Number.isFinite(s.time)))&&array(r.reviews,t=>t&&validDate(t.date))&&
@@ -1101,7 +1102,8 @@ function zip(bytes){
  return buf
 }
 async function digest(str){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(str)))).map(b=>b.toString(16).padStart(2,'0')).join('')}
-async function unpack(bytes){
+async function unpack(bytes,base){
+ if(bytes[0]===123)bytes=zip(bytes);
  const size=new DataView(bytes.buffer).getUint32(18,true),body=bytes.slice(41,41+size);
  const check=zip(body);
  if(check.length!==bytes.length||!bytes.every((x,i)=>check[i]===x))throw Error('ZIP');
@@ -1109,16 +1111,27 @@ async function unpack(bytes){
  if(await digest(payload)!==sha)throw Error('Checksum');
  const pack=JSON.parse(payload);
  if(pack.version!==1||!validBackup(pack.data))throw Error('Version');
+ if(pack.base){
+ if(!base||pack.base!==await digest(JSON.stringify(base)))throw Error('Select matching full backup first · 请先选对应完整备份');
+ pack.files={...base.files,...pack.files}
+ }
  for(const r of attachmentRows(pack.data))if(r.media&&!/^data:(?:image|audio)\/[a-z0-9.+-]+;base64,/i.test(pack.files[r.media]))throw Error('Attachment');
  return pack
 }
 function dataURL(blob){return new Promise((ok,fail)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=fail;f.readAsDataURL(blob)})}
 const toolsBox=document.createElement('div');toolsBox.className='card studio';
 $('mePanel').append(toolsBox);
-toolsBox.innerHTML='<h3>Data & Backup</h3>'+btn('backup','Back up to iCloud')+'<p id="backupInfo"></p><div id="deliver"></div><small>Save to Files → iCloud Drive → Replace · 选择同一目录并替换</small><label>Restore Backup<input type="file" id="restoreZip" accept=".zip"></label>'+btn('language','EN / 中文');
+toolsBox.innerHTML='<h3>Data & Backup</h3>'+btn('backup','Back up to iCloud')+'<p id="backupInfo"></p><div id="deliver"></div><small>Save to Files → iCloud Drive → Replace · 选择同一目录并替换</small><label>Restore Backup<input type="file" id="restoreZip" accept=".zip,.json"></label>'+btn('language','EN / 中文');
 action(toolsBox,'Restore archived · 恢复已删除记录',()=>{for(const x of (data.study||[]).filter(x=>x.archived))if(confirm(x.date+' · '+x.topic))delete x.archived;save();study()});
 $('language').onclick=()=>$('langSwitch').click();
-$('backup').onclick=async()=>{
+toolsBox.insertAdjacentHTML('beforeend','<label>Base ZIP for changes · 增量备份与恢复请先选原始完整包<input id="baseZip" type="file" accept=".zip,.json"></label>');
+async function backupBase(){
+ const file=$('baseZip').files[0];return file?unpack(new Uint8Array(await file.arrayBuffer())):null
+}
+action(toolsBox,'Full JSON · 完整导出',()=>exportPack('json'));
+action(toolsBox,'Save changes · 导出增量',()=>exportPack('delta'));
+$('backup').onclick=()=>exportPack('zip');
+async function exportPack(mode){
  const info=$('backupInfo');$('deliver').replaceChildren();
  try{
  if(locked||!db)throw Error('Storage unavailable');
@@ -1126,19 +1139,26 @@ $('backup').onclick=async()=>{
  if(current!==raw&&!(current==null&&raw===null))throw Error('Refresh first');
  const copy=JSON.parse(current||JSON.stringify(data)),files={};
  for(const r of attachmentRows(copy))if(r.media&&!files[r.media])files[r.media]=await dataURL(await mediaOp('readonly',s=>s.get(r.media)));
- const stamp=new Date().toISOString(),payload=JSON.stringify({version:1,stamp,lang,data:copy,files});
- const bytes=zip(enc.encode(JSON.stringify({payload,sha:await digest(payload)})));
- await unpack(bytes);
- const file=new File([bytes],nameZip,{type:'application/zip'});
+ const stamp=new Date().toISOString(),pack={version:1,stamp,lang,data:copy,files};
+ const base=mode==='delta'?await backupBase():null;
+ if(mode==='delta'){
+ if(!base)throw Error('Choose a full backup · 请先选择完整备份');
+ pack.base=await digest(JSON.stringify(base));
+ for(const id in files)if(files[id]===base.files[id])delete files[id]
+ }
+ const payload=JSON.stringify(pack),json=enc.encode(JSON.stringify({payload,sha:await digest(payload)}));
+ const bytes=mode==='json'?json:zip(json);await unpack(bytes,base);
+ const name=mode==='json'?'IELTS_Full.json':mode==='delta'?'IELTS_Changes.zip':nameZip;
+ const file=new File([bytes],name,{type:mode==='json'?'application/json':'application/zip'});
  info.textContent='Pending Save · v1 · '+file.size+' B · '+bj.format(new Date(stamp));
- const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download=nameZip;link.textContent=nameZip;$('deliver').append(link);
+ const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download=name;link.textContent=name;$('deliver').append(link);
  if(navigator.canShare?.({files:[file]}))action($('deliver'),'Save to Files',async()=>{try{await navigator.share({files:[file]})}catch(e){info.textContent+=' · '+e.name}})
  }catch(e){info.textContent='Backup failed · '+e.message}
 };
 $('restoreZip').onchange=async e=>{
  try{
  const file=e.target.files[0];if(!file)return;
- const pack=await unpack(new Uint8Array(await file.arrayBuffer()));
+ const pack=await unpack(new Uint8Array(await file.arrayBuffer()),await backupBase());
  const copy=pack.data,existing=localStorage.getItem(KEY);
  if(existing!==raw||locked&&raw===null)throw Error('Refresh first');
  if(!confirm('v1 · '+bj.format(new Date(pack.stamp))+' · '+Object.keys(copy.tasks).length+' days · '+(copy.study||[]).length+' entries · '+Object.keys(pack.files).length+' files. '+L[lang].confirm))return;

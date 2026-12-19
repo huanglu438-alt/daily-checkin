@@ -36,7 +36,7 @@ function planToday(){
  for(let i=m.length-1;i>=0;i--){
  const x=m[i];
  if(!x||already.has(x.id)||finished.has(x.id)||x.sequence!==undefined||x.daily)continue;
- if(x.full&&Object.keys(data.tasks).some(k=>week(k)===week(TODAY)&&planMeta(k).some(v=>v.full)))continue;
+ if(x.full&&(rows().some(r=>r.kind==='Cambridge'&&week(r.date)===week(TODAY))||Object.keys(data.tasks).some(k=>k>=TODAY&&week(k)===week(TODAY)&&planMeta(k).some(v=>v.full))))continue;
  insertTask(TODAY,data.tasks[d][i],{...x,from:d,origin:x.origin||d},true);already.add(x.id)
  }}
  const start=week(TODAY),n=nextPart();
@@ -58,6 +58,7 @@ function planToday(){
  if([1,3].includes(i))add('阅读 · 老师的方法、段意总结与生词','Reading');
  if([1,3,5].includes(i))add('情景英语 · 老师材料 '+((i+1)/2),'Speaking');
  if(i===5&&!Object.keys(data.tasks).some(k=>week(k)===start&&planMeta(k).some(v=>v.full))&&!rows().some(x=>x.kind==='Cambridge'&&week(x.date)===start))add('Cambridge · 完整听力一套','Listening',{full:true});
+ if(i===3)add('机经 · 完整听力一套','Listening',{mock:true});
  if(i===6)add('复习上周单词书与错题词汇','Vocabulary')
  }
  data.planned=TODAY;resequence();save()
@@ -98,7 +99,7 @@ function recordDone(row){
  const day=row.date,subject=row.module;
  if(!data.tasks[day])return;
  const m=planMeta(day),i=m.findIndex((x,j)=>!data.checked[day]?.[j]&&x.subject===subject&&(
- subject==='Listening'?(row.kind==='Intensive'?row.finished&&x.sequence===row.sequence:row.kind==='Cambridge'&&x.full):
+ subject==='Listening'?(row.kind==='Intensive'?row.finished&&x.sequence===row.sequence:row.kind==='Cambridge'?x.full:x.mock):
  subject==='Writing'?row.kind==='Task 1':subject==='Reading'||subject==='Speaking'));
  if(i>=0){(data.checked[day]??=[])[i]=true;m[i].record=row.id;resequence()}
 }
@@ -222,7 +223,7 @@ function speakingDetail(x,el){
  action(el,tr('Record answer','录制回答'),()=>recordAnswer(x));
  const upload=document.createElement('input');upload.type='file';upload.accept='audio/*';upload.onchange=()=>{if(upload.files[0])addAudio(x,upload.files[0]).catch(e=>alert(e.message))};el.append(upload);
  const attempts=x.practice||[];
- for(const a of attempts.slice().reverse()){
+ for(const a of attempts.filter(a=>!a.archived).reverse()){
  const entry=document.createElement('details'),title=document.createElement('summary');
  title.textContent=a.date+' · '+(a.media?'Audio':'Text')+' · '+(a.feedback?.band??'—');entry.append(title);el.append(entry);
  const player=document.createElement('audio');player.controls=true;
@@ -245,7 +246,7 @@ function speakingDetail(x,el){
  action(entry,tr('Save transcript','保存转写'),()=>{a.answer=answer.value;save();gotoQuestion(x)});
  for(const seg of a.segments||[])action(entry,seg.time+'s · '+seg.text,()=>{player.currentTime=Number(seg.time);player.play()});
  feedbackUI(a,entry,player,()=>gotoQuestion(x),true);
- action(entry,tr('Delete attempt','删除练习'),()=>{if(confirm('Delete this attempt?')){x.practice=attempts.filter(p=>p!==a);save();gotoQuestion(x)}})
+ action(entry,tr('Delete attempt','删除练习'),()=>{if(confirm('Delete this attempt?')){a.archived=true;save();gotoQuestion(x)}})
  }
 }
 let localWhisper;
@@ -356,7 +357,7 @@ function trend(list){
 }
 function moreInsights(){
  const box=document.createElement('div');box.className='card studio';$('analytics').prepend(box);
- const all=rows(),speaking=speakingEntries().flatMap(x=>x.practice||[]),reviews=all.flatMap(x=>x.reviews||[]);
+ const all=rows(),speaking=speakingEntries().flatMap(x=>x.practice||[]).filter(a=>!a.archived),reviews=all.flatMap(x=>x.reviews||[]);
  const tally={},add=(d,n)=>tally[d]=(tally[d]||0)+Number(n);
  for(const r of all)if(r.minutes)add(r.date,r.minutes);
  for(const s of data.sessions||[])add(s.date,s.minutes);
