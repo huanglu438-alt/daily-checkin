@@ -58,7 +58,7 @@ body[data-tab="home"] #learnPanel,body[data-tab="home"] #mePanel{display:none}
 [hidden]{display:none!important}.date.done .dot{background:#468067}.date.done:not(.selected){background:#dceee2}.date.empty .dot{background:#c14e4a}
 .pct{width:72px;height:72px;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 79%,transparent 81%),conic-gradient(#dc795e var(--arc),#f7ebe4 0);font-size:16px;border-radius:50%}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tiles strong{display:block;font-size:24px;color:#ad553f}
-.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}.vocabStats{background:#fff4eb;border-radius:18px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.scanPick{display:flex;gap:10px}.scanPick label{flex:1;position:relative;overflow:hidden;text-align:center;padding:14px 0;border-radius:16px;background:#fce0cf;color:#693821;font-weight:600}.scanPick input{position:absolute;inset:0;opacity:0;margin:0;height:100%}.studio .candidate{background:#fff9f4;padding:12px;border-radius:14px;margin:10px 0}.candidate b{color:#a4412e;display:block}.studio .candidate input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:4px;vertical-align:middle}.studio #previews img{max-height:340px;object-fit:contain}.studio summary{min-height:44px}.studio #dailyWords .btn{min-height:44px}#scanBox p{line-height:1.5;font-size:14px}.candidate.uncertain{border:2px solid #ba3846}.uncertain strong{color:#a31629}.candidate label{display:block;padding:8px 0}.candidate small{display:block}.photoFrame{max-height:360px;overflow:auto}.photoFrame img{display:block}#scanState{overflow-wrap:anywhere}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
+.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}.vocabStats{background:#fff4eb;border-radius:18px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.scanPick{display:flex;gap:10px}.scanPick label{flex:1;position:relative;overflow:hidden;text-align:center;padding:14px 0;border-radius:16px;background:#fce0cf;color:#693821;font-weight:600}.scanPick input{position:absolute;inset:0;opacity:0;margin:0;height:100%}.studio .candidate{background:#fff9f4;padding:12px;border-radius:14px;margin:10px 0}.candidate b{color:#a4412e;display:block}.studio .candidate input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:4px;vertical-align:middle}.studio #previews img{max-height:340px;object-fit:contain}.studio summary{min-height:44px}.studio #dailyWords .btn{min-height:44px}#scanBox p{line-height:1.5;font-size:14px}.candidate.uncertain{border:2px solid #ba3846}.uncertain strong{color:#a31629}.candidate label{display:block;padding:8px 0}.candidate small{display:block}.photoFrame{max-height:360px;overflow:auto}.photoFrame img{display:block}#scanState{overflow-wrap:anywhere}.reviewDeck .flip{display:block;width:100%;min-height:220px;font:600 22px/1.6 system-ui;border:none;border-radius:22px;color:#563d34;background:#fff1df;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;margin:14px auto}.reviewDeck .ratings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.reviewDeck .btn{width:auto;text-align:center}.reviewDeck small{font-size:15px}.studio .two input{display:inline;width:20px;height:20px;vertical-align:middle}.studio .candidate button{max-width:100%;overflow-wrap:anywhere}#startReview{display:block;width:100%;background:#aa513b;color:white}#startReview:disabled{opacity:.5}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
 <section class="card"><div class="calhead"><b class="month" id="month"></b><div class="arrows"><button id="prev">‹</button><button id="next">›</button></div></div><div class="grid" id="weekdays"></div><div class="grid" id="days"></div><div class="legend"><span><i style="background:#61947B"></i>全部完成</span><span><i style="background:#E9AD62"></i>部分完成</span><span><i style="background:#D98A91"></i>还没开始</span></div></section>
 <section class="card"><div class="taskhead"><div><div class="taskdate" id="dayTitle"></div><div class="sub" id="dayMeta"></div></div><div class="pct" id="pct">0%</div></div><div class="track"><div class="fill" id="fill" style="width:0"></div></div><div class="bloom"><div class="bloom-emoji" id="bloomEmoji">🌱</div><div><b id="bloomLabel">Today’s progress</b><span id="bloomText">完成一项任务，让小花长大一点。</span></div></div><div id="list"></div><div class="actions"><button class="btn" id="toggleAdd">＋ 添加任务</button><button class="btn" id="export">导出备份</button></div><div class="addrow hidden" id="addrow"><input id="newtask" placeholder="输入当天任务"><button id="add">添加</button></div></section>
 <section class="summary"><div class="sumtitle" id="sumTitle">Weekly Summary</div><div class="sub" id="range"></div><div class="stats"><div class="stat"><b id="daysdone">0/7</b><span data-stat="fullDays">Fully completed days</span></div><div class="stat"><b id="tasksdone">0</b><span data-stat="completedTasks">Tasks completed</span></div><div class="stat"><b id="total">0</b><span data-stat="totalTasks">Total tasks</span></div><div class="stat"><b id="rate">0%</b><span data-stat="completion">Completion rate</span></div></div><div class="weekflowers" id="weekflowers"></div></section><div class="foot" id="footNote">Check-in data is stored in this browser · Export backups regularly</div></main><nav class="bottom-nav" aria-label="主导航">
@@ -271,8 +271,8 @@ function study(){
  const date=v('date'),topic=v('topic'),notes=v('notes'),kind=v('kind');
  const row={module:m,date,topic,notes,kind};
  const words=text=>text.split(/\n/).filter(x=>x.trim()).forEach(line=>{
- const [word,...rest]=line.trim().split(/\s+/);
- addRow({module:'Words',date,topic:word,notes:rest.join(' '),pos:v('pos')})
+ const [parsed,tag,meaning]=splitLine(line),[word,...rest]=line.trim().split(/\s+/);
+ addOccurrence({module:'Words',date,topic:meaning?parsed:word,notes:meaning||rest.join(' '),pos:v('pos')||tag})
  });
  if(m==='Words')words(topic);
  if(m==='Speaking'){
@@ -329,6 +329,83 @@ function study(){
  }
  }else for(const x of list)display(x,box)
 }
+function addOccurrence(row){
+ const key=wordKey(row),existing=rows().find(x=>x.module==='Words'&&wordKey(x)===key);
+ const at=row.at||new Date().toISOString();
+ if(!existing){addRow({...row,at});return}
+ const {date,media,confidence,samePhoto,verified,example}=row;
+ const next={...existing,occurrences:[...(existing.occurrences||[]),{date,at,media,confidence,samePhoto,verified,example}],due:bj.format(new Date())};
+ data.study[data.study.indexOf(existing)]=next
+}
+function attachmentRows(source){
+ return (source.study||[]).flatMap(x=>[x,...(x.occurrences||[])])
+}
+function rateWord(g,i){
+ if(locked)return false;
+ const {x,log,entries}=g,day=bj.format(new Date());
+ const streak=log.slice().reverse().findIndex(a=>a.rating==='Again');
+ const growth=Math.min(5,1+(streak===-1?log.length:streak));
+ const interval=i<2?i:Math.max(1,Math.ceil([0,1,3,7][i]*growth/entries.length));
+ const due=shift(day,interval);
+ (x.reviews??=[]).push({rating:['Again','Hard','Good','Easy'][i],date:day,at:new Date().toISOString(),due});
+ x.due=due;save();return !locked
+}
+function startReview(){
+ const queue=book().filter(g=>g.due<=bj.format(new Date()));
+ if(!queue.length||locked)return;
+ const dialog=document.createElement('dialog');
+ dialog.className='reviewDeck';document.body.append(dialog);
+ const total=queue.length;
+ dialog.onclose=()=>{dialog.remove();if(active===0)study()};
+ function draw(){
+ dialog.replaceChildren();
+ const current=queue[0];
+ if(!current){
+ const p=document.createElement('p');p.textContent=tr('Session complete · ','本轮结束 · ')+book().filter(g=>g.due<=bj.format(new Date())).length+tr(' still due',' 个待再练');dialog.append(p);
+ action(dialog,tr('Done','完成'),()=>dialog.close());return
+ }
+ const {x,entries}=current;
+ const count=document.createElement('small');count.textContent=(total-queue.length+1)+' / '+total;dialog.append(count);
+ const flip=document.createElement('button');flip.className='flip';flip.id='flipWord';
+ flip.textContent=x.topic;
+ const hint=document.createElement('p');hint.textContent=tr('Tap to reveal','点击翻面');
+ dialog.append(flip,hint);
+ const ratings=document.createElement('div');ratings.className='ratings';ratings.hidden=true;dialog.append(ratings);
+ flip.onclick=()=>{
+ const front=!ratings.hidden;
+ ratings.hidden=front;hint.hidden=!front;
+ const example=x.example||entries.find(e=>e.example)?.example;
+ flip.textContent=front?x.topic:[x.topic,x.pos,x.notes,example].filter(Boolean).join('\n');
+ };
+ for(const [i,label] of ['Again','Hard','Good','Easy'].entries())action(ratings,label,()=>{
+ if(!rateWord(current,i)){dialog.close();return}
+ queue.shift();draw()
+ });
+ action(dialog,tr('Edit example','编辑例句'),()=>{
+ const example=prompt(tr('Example sentence','例句'),x.example||'');
+ if(example!==null&&!locked){x.example=example.trim();save();draw()}
+ });
+ action(dialog,tr('End session','结束本轮'),()=>dialog.close())
+ }
+ draw();dialog.showModal()
+}
+let handwrittenModel;
+async function secondOpinion(pic){
+ if(!handwrittenModel){
+ const t=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js');
+ t.env.allowLocalModels=false;t.env.backends.onnx.wasm.numThreads=1;
+ handwrittenModel=t.pipeline('image-to-text','Xenova/trocr-small-handwritten')
+ }
+ try{
+ const pipe=await handwrittenModel;
+ const result=await pipe(pic,{max_new_tokens:40});
+ return result[0]?.generated_text?.trim()||''
+ }catch(e){handwrittenModel=null;throw e}
+}
+function parsePOS(t){
+ const pos=t.match(/(?:^|\s|\()((?:adj|adv|n|v|vt|vi|prep|pron|conj|phr))\s*[.)](?=\s|$|[\u3400-\u9fff])/i);
+ return pos?[t.replace(pos[0],' ').trim(),pos[1].toLowerCase()]:[t.trim(),'']
+}
 function wordKey(x){
  return JSON.stringify([x.topic,x.pos||'',x.notes].map(t=>String(t).normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')))
 }
@@ -337,7 +414,7 @@ function book(){
  for(const x of rows().filter(x=>x.module==='Words')){
   const k=wordKey(x);
   if(!index.has(k))index.set(k,[]);
-  index.get(k).push(x)
+  index.get(k).push(x,...(x.occurrences||[]))
  }
  const time=x=>x.at||x.date;
  return [...index.values()].map(entries=>{
@@ -351,13 +428,14 @@ function vocabulary(){
  const groups=book(),due=groups.filter(g=>g.due<=TODAY),logs=groups.flatMap(g=>g.log);
  const h=panel.querySelector('h2');
  const top=document.createElement('div');h.after(top);
- const stats=[[groups.length,tr('Total words','总词数')],[groups.filter(g=>week(g.entries.map(x=>x.date).sort()[0])===week(TODAY)).length,tr('New this week','本周新增')],[groups.filter(g=>g.entries.length>1).length,tr('Repeated','重复词')],[groups.filter(g=>g.mastered).length,tr('Mastered','已掌握')],[due.length,tr('Due today','今日待复习')],[logs.length?Math.round(logs.filter(r=>['Good','Easy'].includes(r.rating)).length*100/logs.length)+'%':'—',tr('Good + Easy','自评正确率')]];
+ const stats=[[groups.length,tr('Total Words','总词数')],[groups.filter(g=>week(g.entries.map(x=>x.date).sort()[0])===week(TODAY)).length,tr('New Words · Week','本周新增')],[groups.filter(g=>g.entries.length>1).length,tr('Repeated Words','重复词')],[groups.filter(g=>g.mastered).length,tr('Mastered Words','已掌握')],[due.length,tr('Due Today','今日待复习')],[logs.length?Math.round(logs.filter(r=>['Good','Easy'].includes(r.rating)).length*100/logs.length)+'%':'—',tr('Good + Easy','自评正确率')]];
  top.innerHTML='<div class="tiles vocabStats">'+stats.map(([n,k])=>'<div><strong>'+n+'</strong>'+k+'</div>').join('')+'</div><div id="dailyWords"></div><div id="scanBox"></div>';
  const manual=document.createElement('details');manual.innerHTML='<summary>'+tr('Type or paste words','手动输入或粘贴')+'</summary>';
  $('entry').before(manual);manual.append($('entry'));
  const box=$('entries');
  const draft=document.createElement('div');
  draft.innerHTML='<h3>'+tr('Scan notebook','识别手写词本')+'</h3><p>'+tr('Photos stay here. First scan downloads language files. Check handwriting before saving.','照片留在本机。首次识别需联网下载语言包，手写内容请核对。')+'</p><div class="scanPick"><label>'+tr('Camera','拍照')+'<input id="camera" type="file" accept="image/*" capture="environment"></label><label>'+tr('Photos','相册多选')+'<input id="album" type="file" accept="image/*" multiple></label></div><p role="status" id="scanState"></p><div id="previews"></div>';
+ draft.querySelector('.scanPick').insertAdjacentHTML('beforebegin','<label class="two"><input type="checkbox" id="twoColumns"> '+tr('Two lists side by side','左右两组词表')+'</label>');
  $('scanBox').append(draft);
  scanner(draft);
  function review(g,el){
@@ -366,15 +444,12 @@ function vocabulary(){
   reveal.innerHTML='<summary>'+esc(x.topic)+' · '+esc(x.pos||'')+' '+(entries.length>1?'×'+entries.length:'')+'</summary><p>'+esc(x.notes||'—')+'</p>';
   el.append(reveal);
   for(const [i,label] of ['Again','Hard','Good','Easy'].entries())action(reveal,label,()=>{
-   if(locked)return;
-   const streak=log.slice().reverse().findIndex(a=>a.rating==='Again');
-   const growth=Math.min(5,1+(streak===-1?log.length:streak));
-   const interval=i<2?i:Math.max(1,Math.ceil([0,1,3,7][i]*growth/entries.length));
-   (x.reviews??=[]).push({rating:label,date:TODAY,at:new Date().toISOString()});
-   x.due=shift(TODAY,interval);save();study()
+   if(rateWord(g,i))study()
   })
  }
- const daily=$('dailyWords');daily.innerHTML='<h3>'+tr('Daily review','今日复习')+' · '+due.length+'</h3>';
+ const daily=$('dailyWords');daily.innerHTML='<h3>'+tr("Today's Review",'今日复习')+' · '+due.length+'</h3>';
+ action(daily,tr('Start Review','开始复习'),startReview);
+ daily.lastChild.id='startReview';daily.lastChild.disabled=locked||!due.length;
  due.forEach(g=>review(g,daily));
  box.innerHTML='<h3>'+tr('Word history','词汇档案')+'</h3>';
  for(const g of groups){
@@ -501,7 +576,7 @@ function scanner(root){
  }
  saveBtn.disabled=!count||scanning||locked;saveBtn.textContent=tr('Import verified','导入已核对')+' · '+count+' / '+records.length
  }
- function line(parent,file,word='',pos='',meaning='',confidence=null,choices=[],clip=null,alternatives=[]){
+ function line(parent,file,word='',pos='',meaning='',confidence=null,choices=[],clip=null,alternatives=[],pic=null){
  const card=document.createElement('div');card.className='candidate';
  const uncertain=!word||confidence==null||confidence<85;
  if(uncertain)card.classList.add('uncertain');
@@ -523,16 +598,27 @@ function scanner(root){
  score.textContent=(uncertain?'Unrecognized · ':'English · ')+(confidence==null?'—':Math.round(confidence)+'/100');
  card.append(score);
  if(clip){clip.style.width='100%';clip.style.display='block';card.append(clip)}
- const fields=[word,pos,meaning].map((v,i)=>{const f=document.createElement('input');f.value=v;f.placeholder=['Word','Part of speech · 词性','Chinese meaning · 中文释义'][i];f.setAttribute('aria-label',f.placeholder);f.autocapitalize='none';f.autocomplete='off';f.setAttribute('autocorrect','off');card.append(f);return f});
+ const fields=[word,pos,meaning,''].map((v,i)=>{const f=document.createElement('input');f.value=v;f.placeholder=['Word','Part of speech · 词性','Chinese meaning · 中文释义','Example · 例句'][i];f.setAttribute('aria-label',f.placeholder);f.autocapitalize='none';f.autocomplete='off';f.setAttribute('autocorrect','off');card.append(f);return f});
  const flag=document.createElement('b');card.append(flag);
  const label=document.createElement('label'),enabled=document.createElement('input');enabled.type='checkbox';
  if(choices.length){
  const hint=document.createElement('small');hint.textContent=tr('Candidates · check the photo','候选词 · 请对照原图');card.append(hint);
  for(const choice of choices)action(card,choice,()=>{fields[0].value=choice;enabled.checked=false;update()})
  }
+ if(pic){
+ const result=document.createElement('p');
+ action(card,tr('Check with TrOCR · large download','TrOCR 复核 · 首次下载较大'),async()=>{
+ result.textContent=tr('Reading locally…','正在本地识别…');
+ try{
+ const raw=await secondOpinion(pic),candidate=parsePOS(raw.replace(/\.$/,'').trim())[0];
+ result.textContent=raw?'TrOCR · '+raw:'Unrecognized';
+ if(validWord(candidate))action(result,candidate,()=>{fields[0].value=candidate;enabled.checked=false;update()})
+ }catch{result.textContent=tr('Model unavailable. Check the photo.','模型不可用，请对照原图。')}
+ });card.append(result)
+ }
  for(const meaning of alternatives)action(card,meaning,()=>{fields[2].value=meaning;enabled.checked=false;update()});
  label.append(enabled,tr('I checked the spelling and meaning','已核对拼写和释义'));card.append(label);
- parent.append(card);records.push({enabled,file,flag,confidence,fields,card,original:word,ocr:!!clip,read:()=>({topic:fields[0].value.trim(),pos:fields[1].value.trim(),notes:fields[2].value.trim()})});
+ parent.append(card);records.push({enabled,file,flag,confidence,fields,card,original:clip?word:'',originalMeaning:clip?meaning:'',ocr:!!clip,read:()=>({topic:fields[0].value.trim(),pos:fields[1].value.trim(),notes:fields[2].value.trim(),example:fields[3].value.trim()})});
  card.oninput=e=>{if(e.target!==enabled)enabled.checked=false;update()};update()
  }
  async function recognize(file,img,items,rotation,crop,divider){
@@ -547,7 +633,12 @@ function scanner(root){
  try{
  status.textContent=tr('Preparing image…','正在处理图片…');
  await img.decode();
- const lines=preparePhoto(img,rotation,crop,divider);
+ let lines=preparePhoto(img,rotation,crop,divider);
+ if(!lines.length&&rotation===0)lines=preparePhoto(img,90,crop,divider);
+ if(root.querySelector('#twoColumns').checked){
+ const [l,t,r,b]=crop,mid=(100+l-r)/2;
+ lines=[...preparePhoto(img,rotation,[l,t,100-mid,b],divider),...preparePhoto(img,rotation,[mid,t,r,b],divider)]
+ }
  if(!lines.length||lines.length>80)throw Error('Crop a smaller section / 请裁剪到清晰的几行');
  const results=lines.map(l=>({...l,word:'',meaning:'',choices:[],confidence:null}));
  runs.push(...results);
@@ -560,8 +651,8 @@ function scanner(root){
  for(const mode of ['7','8']){
  await worker.setParameters({tessedit_pageseg_mode:mode});
  const data=(await limit(worker.recognize(r.en))).data;
- const text=data.text.trim();
- const token=data.words?.length===1?data.words[0]:null;
+ const [text,tag]=parsePOS(data.text);if(tag)r.pos=tag;
+ const token=data.words?.length?data.words.reduce((a,b)=>a.confidence<=b.confidence?a:b):null;
  const score=token&&Number.isFinite(token.confidence)?token.confidence:null;
  outputs.push({text,score});
  if(validWord(text)&&!r.choices.includes(text))r.choices.push(text)
@@ -569,7 +660,7 @@ function scanner(root){
  const [a,b]=outputs;
  r.confidence=a.score;
  if(a.score>=85&&b.score>=60&&validWord(a.text)&&a.text.toLowerCase()===b.text.toLowerCase())r.word=a.text;
- r.en.width=r.en.height=1
+ r.pic=r.en.toDataURL();r.en.width=r.en.height=1
  }
  await worker.terminate();worker=null;
  if(results.some(r=>r.zh)){
@@ -579,7 +670,7 @@ function scanner(root){
  if(!r.zh)continue;
  status.textContent='中文 · '+(i+1)+' / '+lines.length;
  await worker.setParameters({tessedit_pageseg_mode:'7'});
- const text=(await limit(worker.recognize(r.zh))).data.text;
+ const [text,pos]=parsePOS((await limit(worker.recognize(r.zh))).data.text);if(pos)r.pos=pos;
  if(/[\u3400-\u9fff]/.test(text))r.meaning=text.trim().replace(/\s+/g,'');
  await worker.setParameters({tessedit_pageseg_mode:'8'});
  const alt=(await limit(worker.recognize(r.zh))).data.text.replace(/\s+/g,'');
@@ -595,7 +686,7 @@ function scanner(root){
  if(runs.length){
  for(let j=records.length-1;j>=0;j--)if(items.contains(records[j].card))records.splice(j,1);
  items.replaceChildren();
- for(const r of runs)line(items,file,r.word,'',r.meaning,r.confidence,r.choices,r.clip,r.alternatives)
+ for(const r of runs)line(items,file,r.word,r.pos||'',r.meaning,r.confidence,r.choices,r.clip,r.alternatives,r.pic)
  }
  scanning=camera.disabled=album.disabled=false;update()
  }
@@ -633,7 +724,9 @@ function scanner(root){
  const exact=checked.filter(r=>r.original&&r.original===r.read().topic).length;
  const low=checked.filter(r=>r.ocr&&r.confidence!=null&&r.confidence<85).length;
  const measured=checked.filter(r=>r.ocr&&r.confidence!=null).length;
- report.textContent=tr('Checked rows only. Add missed rows first.','仅统计已核对行，请先补齐漏行。')+' '+total+' · '+tr('Exact','正确')+' '+exact+' · '+tr('Misspelled','错拼')+' '+(total-missing-exact)+' · Unrecognized '+missing+' · '+tr('Accuracy','准确率')+' '+(100*exact/total).toFixed(1)+'% · '+tr('Low / scored','低分 / 有分数')+' '+low+'/'+measured+(measured?' ('+(100*low/measured).toFixed(1)+'%)':'')
+ const paired=checked.filter(r=>r.originalMeaning&&r.originalMeaning===r.read().notes).length;
+ const complete=checked.filter(r=>r.original===r.read().topic&&r.originalMeaning===r.read().notes).length;
+ report.textContent=tr('Checked rows only. Add missed rows first.','仅统计已核对行，请先补齐漏行。')+' '+total+' · '+tr('Exact','正确')+' '+exact+' · '+tr('Misspelled','错拼')+' '+(total-missing-exact)+' · Unrecognized '+missing+' · '+tr('Accuracy','准确率')+' '+(100*exact/total).toFixed(1)+'% · '+tr('Chinese exact','中文完全一致')+' '+paired+'/'+total+' · '+tr('Both exact','中英均一致')+' '+complete+'/'+total+' · '+tr('Low / scored','低分 / 有分数')+' '+low+'/'+measured+(measured?' ('+(100*low/measured).toFixed(1)+'%)':'')
  });
  group.oninput=()=>{report.textContent=''};
  action(group,tr('Add missing line','补一行'),()=>line(items,file));
@@ -655,7 +748,7 @@ function scanner(root){
  batch.push({...x,media,module:'Words',date:bj.format(new Date()),at:new Date().toISOString(),verified:true,confidence:r.confidence??null,samePhoto:batch.some(y=>y.media===media&&wordKey(x)===wordKey(y))})
  }
  if(!root.isConnected||locked||raw!==localStorage.getItem(KEY))throw Error('Reload first');
- const before=data.study;data.study=[...batch.reverse(),...(before||[])];save();
+ const before=data.study;data.study=[...(before||[])];batch.forEach(addOccurrence);save();
  if(locked){data.study=before;throw Error('Storage unavailable')}
  study()
  }catch(err){root.inert=false;status.textContent=tr('Not imported · ','未导入 · ')+err.message;update()}
@@ -763,6 +856,7 @@ function verifyExtra(x){
  const array=(v,test)=>v===undefined||Array.isArray(v)&&v.every(test);
  return array(x?.stories,s=>s&&typeof s.id==='string'&&typeof s.name==='string')&&array(x?.study,r=>r&&
  (!r.media||/^media:[a-f0-9-]{36}$/.test(r.media))&&array(r.seasons,t=>typeof t==='string')&&
+ array(r.occurrences,t=>t&&validDate(t.date)&&(!t.media||/^media:[a-f0-9-]{36}$/.test(t.media)))&&
  array(r.versions,t=>t&&validDate(t.date))&&array(r.practice,t=>t&&validDate(t.date))&&array(r.reviews,t=>t&&validDate(t.date))&&
  (r.total===undefined||Number.isInteger(r.total)&&Number.isInteger(r.correct)&&r.total>0&&r.correct>=0&&r.correct<=r.total))
 }
@@ -793,7 +887,7 @@ async function unpack(bytes){
  if(await digest(payload)!==sha)throw Error('Checksum');
  const pack=JSON.parse(payload);
  if(pack.version!==1||!validBackup(pack.data))throw Error('Version');
- for(const r of pack.data.study||[])if(r.media&&!/^data:image\/[a-z0-9.+-]+;base64,/i.test(pack.files[r.media]))throw Error('Attachment');
+ for(const r of attachmentRows(pack.data))if(r.media&&!/^data:image\/[a-z0-9.+-]+;base64,/i.test(pack.files[r.media]))throw Error('Attachment');
  return pack
 }
 function dataURL(blob){return new Promise((ok,fail)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=fail;f.readAsDataURL(blob)})}
@@ -808,7 +902,7 @@ $('backup').onclick=async()=>{
  const current=await mediaOp('readonly',s=>s.get('current'));
  if(current!==raw&&!(current==null&&raw===null))throw Error('Refresh first');
  const copy=JSON.parse(current||JSON.stringify(data)),files={};
- for(const r of copy.study||[])if(r.media&&!files[r.media])files[r.media]=await dataURL(await mediaOp('readonly',s=>s.get(r.media)));
+ for(const r of attachmentRows(copy))if(r.media&&!files[r.media])files[r.media]=await dataURL(await mediaOp('readonly',s=>s.get(r.media)));
  const stamp=new Date().toISOString(),payload=JSON.stringify({version:1,stamp,lang,data:copy,files});
  const bytes=zip(enc.encode(JSON.stringify({payload,sha:await digest(payload)})));
  await unpack(bytes);
@@ -827,7 +921,7 @@ $('restoreZip').onchange=async e=>{
  if(!confirm('v1 · '+bj.format(new Date(pack.stamp))+' · '+Object.keys(copy.tasks).length+' days · '+(copy.study||[]).length+' entries · '+Object.keys(pack.files).length+' files. '+L[lang].confirm))return;
  if(existing!==null)localStorage.setItem(KEY+'-before-restore',existing);
  const items=[],remap=new Map();
- for(const r of copy.study||[])if(r.media){
+ for(const r of attachmentRows(copy))if(r.media){
  if(remap.has(r.media)){r.media=remap.get(r.media);continue}
  const original=r.media;
  const blob=await (await fetch(pack.files[r.media])).blob();

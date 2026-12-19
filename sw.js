@@ -1,4 +1,4 @@
-const CACHE='daily-checkin-v10';
+const CACHE='daily-checkin-v11';
 const awaitCacheMatch=request=>caches.open(CACHE).then(cache=>cache.match(request));
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
