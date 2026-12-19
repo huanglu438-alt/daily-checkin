@@ -1,5 +1,5 @@
-# Private IELTS Studio connection probe
+# IELTS Studio 13.2 read-only test
 
-Run `cd connection && node build.cjs` with Node 24 to validate the worker and the five web assets. The build is for local verification. For private Sites hosting, retain the managed project identity, omit the static setting and declare the mcp capability. Use only behind Sites' authenticated ingress. The test deployment strips the original seed schedule and preserves the test banner.
+From connection run node verify.mjs and node build.cjs with Node 24. Only deploy to an isolated private Sites origin with managed identity, D1 DB and MCP. Never trust client-supplied identity on a standalone host. Keep the Sites project ID in managed hosting metadata.
 
-Only authenticated connection status and a non-persistent numeric preview are implemented. No user content, tokens, storage or mutation endpoints. Mock identity in local verification is not a live account test.
+Pair in Profile for five minutes, redeem via link_device in the private plugin, then explicitly share a text snapshot. Access expires after seven days. Refresh manually to share changes. Disconnect removes the server copy. Expiry denies access but does not itself erase the snapshot. Maximum snapshot 1.7 MB. No media access or learning mutations. Page with offset and limit (1–25). The new origin cannot see other origins' IndexedDB. Use a local backup restore on a clean test device if needed.
