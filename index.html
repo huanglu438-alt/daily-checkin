@@ -144,7 +144,13 @@ const $=x=>document.getElementById(x),pad=x=>String(x).padStart(2,'0');
 function save(){
   data.selected=selected;
   if(locked)return;
-  try { localStorage.setItem(KEY,JSON.stringify(data)) }
+  try {
+    const current=localStorage.getItem(KEY);
+    if(current!==raw){raw=current;throw Error('Storage changed in another window')}
+    const next=JSON.stringify(data);
+    localStorage.setItem(KEY,next);
+    raw=next;
+  }
   catch {locked=true;warnStorage()}
 }
 function status(k){let a=data.tasks[k]||[],c=data.checked[k]||[],n=c.filter(Boolean).length;return !a.length?'none':!n?'empty':n===a.length?'done':'partial'}
@@ -162,8 +168,10 @@ $('profileExport').onclick=()=>$('export').click();
 $('profileImport').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let imported=JSON.parse(await file.text());if(!validBackup(imported))throw Error('文件格式不正确');if(confirm(L[lang].confirm)){const previous=localStorage.getItem(KEY);
 if(previous!==null)localStorage.setItem(KEY+'-before-restore',previous);
-localStorage.setItem(KEY,JSON.stringify(imported));
-locked=false;$('storageWarning')?.remove();data=imported;selected=data.selected||TODAY;month=selected.slice(0,7);save();render();setTab('home','navHome')}}catch(err){alert(L[lang].badFile)}e.target.value=''};
+const restored=JSON.stringify(imported);
+localStorage.setItem(KEY,restored);
+raw=restored;
+locked=false;$('storageWarning')?.remove();data=imported;selected=data.selected||TODAY;month=selected.slice(0,7);render();setTab('home','navHome')}}catch(err){alert(L[lang].badFile)}e.target.value=''};
 $('openWords').onclick=()=>alert(L[lang].wordsAlert);
 $('openSpeaking').onclick=()=>alert(L[lang].speakingAlert);
 $('openReading').onclick=()=>alert(L[lang].readingAlert);
