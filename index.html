@@ -54,7 +54,7 @@ body[data-tab="home"] #learnPanel,body[data-tab="home"] #mePanel{display:none}
 .bottom-nav>.nav-add strong{font-size:27px!important;line-height:1!important}
 .bottom-nav>.nav-add span{font-size:9px!important;color:#fff!important;line-height:1!important}
 @media(max-width:360px){.bottom-nav{width:calc(100% - 16px)!important;gap:1px!important;padding:6px 4px!important}.bottom-nav>.nav-add{flex-basis:50px!important;width:50px!important;height:50px!important;max-width:50px!important}.bottom-nav>button span{font-size:9px!important}}
-</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
+#entry input,#entry textarea{display:block;width:100%;font:inherit;font-size:16px;border:1px solid #e8dcd4;padding:11px;border-radius:12px;margin-bottom:10px}#entries p{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #eee;padding:12px 0}.task button{background:#fff4ee;color:#833f2b;border:0;border-radius:12px;min-width:36px;height:44px;font-size:20px}.task label{flex:1;min-width:0;overflow-wrap:anywhere}.task{gap:5px}.task input{flex-shrink:0}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
 <section class="card"><div class="calhead"><b class="month" id="month"></b><div class="arrows"><button id="prev">‹</button><button id="next">›</button></div></div><div class="grid" id="weekdays"></div><div class="grid" id="days"></div><div class="legend"><span><i style="background:#D98770"></i>全部完成</span><span><i style="background:#E9AD62"></i>部分完成</span><span><i style="background:#D98A91"></i>还没开始</span></div></section>
 <section class="card"><div class="taskhead"><div><div class="taskdate" id="dayTitle"></div><div class="sub" id="dayMeta"></div></div><div class="pct" id="pct">0%</div></div><div class="track"><div class="fill" id="fill" style="width:0"></div></div><div class="bloom"><div class="bloom-emoji" id="bloomEmoji">🌱</div><div><b id="bloomLabel">Today’s progress</b><span id="bloomText">完成一项任务，让小花长大一点。</span></div></div><div id="list"></div><div class="actions"><button class="btn" id="toggleAdd">＋ 添加任务</button><button class="btn" id="export">导出备份</button></div><div class="addrow hidden" id="addrow"><input id="newtask" placeholder="输入当天任务"><button id="add">添加</button></div></section>
 <section class="summary"><div class="sumtitle" id="sumTitle">Weekly Summary</div><div class="sub" id="range"></div><div class="stats"><div class="stat"><b id="daysdone">0/7</b><span data-stat="fullDays">Fully completed days</span></div><div class="stat"><b id="tasksdone">0</b><span data-stat="completedTasks">Tasks completed</span></div><div class="stat"><b id="total">0</b><span data-stat="totalTasks">Total tasks</span></div><div class="stat"><b id="rate">0%</b><span data-stat="completion">Completion rate</span></div></div><div class="weekflowers" id="weekflowers"></div></section><div class="foot" id="footNote">Check-in data is stored in this browser · Export backups regularly</div></main><nav class="bottom-nav" aria-label="主导航">
@@ -99,7 +99,7 @@ function applyLanguage(){
  const tiles=[['words','wordsSub'],['speaking','speakingSub'],['reading','readingSub'],['listening','listeningSub']];tiles.forEach((a,i)=>{let el=document.querySelectorAll('.learn-tile')[i];el.querySelector('b').textContent=t[a[0]];el.querySelector('small').textContent=t[a[1]]});
  $('weekdays').innerHTML=t.weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('');
  $('langSwitch').setAttribute('aria-label',lang==='en'?'Switch language':'切换语言');
- cal();day();summary();
+ cal();day();summary();study();
 }
 
 const TODAY='2026-12-19',KEY='daily-checkin-v1',START='2026-12-18',initial={'2026-12-18':['精听：剑雅11 Test 1 Part 1','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第1页','复习上周单词书和自记错题词汇'],'2026-12-19':['精听：剑雅11 Test 1 Part 2','记录不会的单词','背诵不会的单词','阅读1篇（老师的方法及段意总结）','整理阅读不会的单词','情景英语①（老师提供材料）'],'2026-12-20':['精听：剑雅11 Test 1 Part 3','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第2页','复习自记生词'],'2026-12-21':['精听：剑雅11 Test 1 Part 4','记录不会的单词','背诵不会的单词','阅读1篇（老师的方法及段意总结）','整理阅读不会的单词','情景英语②（老师提供材料）','单词书：第3页'],'2026-12-22':['精听：剑雅8 Test 1 Part 1','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第4页'],'2026-12-23':['精听：剑雅8 Test 1 Part 2','记录不会的单词','背诵不会的单词','剑雅完整听力真题1套（本轮唯一一套）','情景英语③（老师提供材料）','单词书：第5页','复习上周词汇'],'2026-12-24':['精听：剑雅8 Test 1 Part 3','记录不会的单词','背诵不会的单词','复习本轮阅读和听力生词','本轮总结与下轮计划']};
@@ -111,7 +111,7 @@ function validMap(map,type){
       list.every(v=>typeof v===type || (type==='boolean' && v===null)));
 }
 function validBackup(value){
-  return validMap(value?.tasks,'string') && validMap(value.checked,'boolean') &&
+  return (value?.study===undefined || (Array.isArray(value.study)&&value.study.every(x=>x&&['Words','Reading','Listening','Speaking'].includes(x.module)&&validDate(x.date)&&typeof x.topic==='string'&&typeof x.notes==='string'))) && validMap(value?.tasks,'string') && validMap(value.checked,'boolean') &&
     (value.selected==null || validDate(value.selected));
 }
 function warnStorage(){
@@ -149,16 +149,17 @@ function save(){
     if(current!==raw){raw=current;throw Error('Storage changed in another window')}
     const next=JSON.stringify(data);
     localStorage.setItem(KEY,next);
-    raw=next;
+    raw=next;mirror(raw);
   }
   catch {locked=true;warnStorage()}
 }
 function status(k){let a=data.tasks[k]||[],c=data.checked[k]||[],n=c.filter(Boolean).length;return !a.length?'none':!n?'empty':n===a.length?'done':'partial'}
 function cal(){let [y,m]=month.split('-').map(Number);$('month').textContent=L[lang].monthFmt(y,m);$('weekdays').innerHTML=L[lang].weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('');let first=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate(),html='';for(let i=0;i<first;i++)html+='<span aria-hidden="true"></span>';for(let d=1;d<=n;d++){let k=y+'-'+pad(m)+'-'+pad(d),st=status(k);html+=`<button class="date ${k===selected?'selected':''} ${k===TODAY?'today':''} ${k>TODAY?'future':''} ${st!=='none'&&k<=TODAY?st:''}" data-k="${k}"><span class="num">${d}</span><i class="dot"></i></button>`}$('days').innerHTML=html;$('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.k;month=selected.slice(0,7);save();render()})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function day(){let d=new Date(selected+'T12:00:00'),w=L[lang].days[d.getDay()];$('dayTitle').textContent=lang==='en'?d.toLocaleDateString('en',{month:'short',day:'numeric',weekday:'long'}):(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+w;$('dayMeta').textContent=selected===TODAY?L[lang].today:selected<TODAY?L[lang].history:L[lang].planned;let a=data.tasks[selected]||[],c=data.checked[selected]||[],n=c.filter(Boolean).length,p=a.length?Math.round(n/a.length*100):0;$('pct').textContent=p+'%';$('fill').style.width=p+'%';let bloom=p===100&&a.length?'🌸':p>=60?'🌷':p>=25?'🌼':p>0?'🌱':'🌰';$('bloomEmoji').textContent=bloom;$('bloomText').textContent=!a.length?L[lang].bloom0:p===100?L[lang].bloom3:p>=60?L[lang].bloom2:p>0?L[lang].bloom1:L[lang].bloom4;$('list').innerHTML=a.length?a.map((t,i)=>`<div class="task ${c[i]?'checked':''}"><input type="checkbox" data-i="${i}" ${c[i]?'checked':''}><label>${esc(t)}</label></div>`).join('') :'<div class="empty">'+L[lang].emptyTask+'</div>';$('list').querySelectorAll('input').forEach(x=>x.onchange=()=>{let c=data.checked[selected]||[];c[+x.dataset.i]=x.checked;data.checked[selected]=c;save();render()})}
+function day(){renderDay();taskActions()}
+function renderDay(){let d=new Date(selected+'T12:00:00'),w=L[lang].days[d.getDay()];$('dayTitle').textContent=lang==='en'?d.toLocaleDateString('en',{month:'short',day:'numeric',weekday:'long'}):(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+w;$('dayMeta').textContent=selected===TODAY?L[lang].today:selected<TODAY?L[lang].history:L[lang].planned;let a=data.tasks[selected]||[],c=data.checked[selected]||[],n=c.filter(Boolean).length,p=a.length?Math.round(n/a.length*100):0;$('pct').textContent=p+'%';$('fill').style.width=p+'%';let bloom=p===100&&a.length?'🌸':p>=60?'🌷':p>=25?'🌼':p>0?'🌱':'🌰';$('bloomEmoji').textContent=bloom;$('bloomText').textContent=!a.length?L[lang].bloom0:p===100?L[lang].bloom3:p>=60?L[lang].bloom2:p>0?L[lang].bloom1:L[lang].bloom4;$('list').innerHTML=a.length?a.map((t,i)=>`<div class="task ${c[i]?'checked':''}"><input type="checkbox" data-i="${i}" ${c[i]?'checked':''}><label>${esc(t)}</label></div>`).join('') :'<div class="empty">'+L[lang].emptyTask+'</div>';$('list').querySelectorAll('input').forEach(x=>x.onchange=()=>{let c=data.checked[selected]||[];c[+x.dataset.i]=x.checked;data.checked[selected]=c;save();render()})}
 function summary(){let keys=[];for(let i=0;i<7;i++){let d=new Date(START+'T12:00:00');d.setDate(d.getDate()+i);keys.push(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()))}let total=0,done=0,dd=0;keys.forEach(k=>{let a=data.tasks[k]||[],c=data.checked[k]||[],n=c.filter(Boolean).length;total+=a.length;done+=n;if(a.length&&n===a.length)dd++});$('range').textContent=lang==='en'?'Dec 18 — Dec 24':'12月18日 — 12月24日';$('daysdone').textContent=dd+'/7';$('tasksdone').textContent=done;$('total').textContent=total;$('rate').textContent=(total?Math.round(done/total*100):0)+'%';$('weekflowers').innerHTML=keys.map((k,i)=>{let a=data.tasks[k]||[],c=data.checked[k]||[],n=c.filter(Boolean).length,icon=a.length&&n===a.length?'✿':n>0?'·':'○';return '<div class="weekflower"><i>'+icon+'</i>'+L[lang].flowers[i]+'</div>'}).join('')}
-function render(){cal();day();summary()}$('prev').onclick=()=>{let[y,m]=month.split('-').map(Number);m--;if(!m){m=12;y--}month=y+'-'+pad(m);cal()};$('next').onclick=()=>{let[y,m]=month.split('-').map(Number);m++;if(m===13){m=1;y++}month=y+'-'+pad(m);cal()};$('toggleAdd').onclick=()=>$('addrow').classList.toggle('hidden');$('add').onclick=()=>{let v=$('newtask').value.trim();if(!v)return;(data.tasks[selected]||(data.tasks[selected]=[])).push(v);$('newtask').value='';save();render()};$('export').onclick=()=>{let a=document.createElement('a'),b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='每日打卡备份.json';a.click();URL.revokeObjectURL(a.href)};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));$('langSwitch').onclick=()=>{lang=lang==='en'?'zh':'en';try{localStorage.setItem('daily-checkin-language',lang)}catch{};applyLanguage()};function setTab(tab,id){document.body.dataset.tab=tab;document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.id===id));if(tab==='me'){let done=0,total=0,full=0,keys=Object.keys(data.tasks||{});keys.forEach(k=>{let a=data.tasks[k]||[],n=(data.checked[k]||[]).filter(Boolean).length;total+=a.length;done+=n;if(a.length&&n===a.length)full++});$('profileDays').textContent=full;$('profileTasks').textContent=done;$('profileRate').textContent=(total?Math.round(done/total*100):0)+'%';$('profileStreak').textContent=full}}
+function render(){cal();day();summary()}$('prev').onclick=()=>{let[y,m]=month.split('-').map(Number);m--;if(!m){m=12;y--}month=y+'-'+pad(m);cal()};$('next').onclick=()=>{let[y,m]=month.split('-').map(Number);m++;if(m===13){m=1;y++}month=y+'-'+pad(m);cal()};$('toggleAdd').onclick=()=>$('addrow').classList.toggle('hidden');$('add').onclick=()=>{let v=$('newtask').value.trim();if(!v)return;(data.tasks[selected]||(data.tasks[selected]=[])).push(v);$('newtask').value='';save();render()};$('export').onclick=()=>{let a=document.createElement('a'),b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='每日打卡备份.json';a.click();URL.revokeObjectURL(a.href)};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(e=>{state.textContent+=' · Offline unavailable / 离线不可用';console.error(e)}));$('langSwitch').onclick=()=>{lang=lang==='en'?'zh':'en';try{localStorage.setItem('daily-checkin-language',lang)}catch{};applyLanguage()};function setTab(tab,id){document.body.dataset.tab=tab;document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.id===id));if(tab==='me'){let done=0,total=0,full=0,keys=Object.keys(data.tasks||{});keys.forEach(k=>{let a=data.tasks[k]||[],n=(data.checked[k]||[]).filter(Boolean).length;total+=a.length;done+=n;if(a.length&&n===a.length)full++});$('profileDays').textContent=full;$('profileTasks').textContent=done;$('profileRate').textContent=(total?Math.round(done/total*100):0)+'%';$('profileStreak').textContent=full}}
 $('navHome').onclick=()=>setTab('home','navHome');
 $('navCalendar').onclick=()=>setTab('calendar','navCalendar');
 $('navAdd').onclick=()=>{setTab('home','navHome');$('addrow').classList.remove('hidden');$('newtask').focus()};
@@ -167,14 +168,106 @@ $('navMe').onclick=()=>setTab('me','navMe');
 $('profileExport').onclick=()=>$('export').click();
 $('profileImport').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let imported=JSON.parse(await file.text());if(!validBackup(imported))throw Error('文件格式不正确');if(confirm(L[lang].confirm)){const previous=localStorage.getItem(KEY);
+if(previous!==raw){alert('Data changed · 请刷新后再恢复');return}
 if(previous!==null)localStorage.setItem(KEY+'-before-restore',previous);
 const restored=JSON.stringify(imported);
 localStorage.setItem(KEY,restored);
 raw=restored;
-locked=false;$('storageWarning')?.remove();data=imported;selected=data.selected||TODAY;month=selected.slice(0,7);render();setTab('home','navHome')}}catch(err){alert(L[lang].badFile)}e.target.value=''};
-$('openWords').onclick=()=>alert(L[lang].wordsAlert);
-$('openSpeaking').onclick=()=>alert(L[lang].speakingAlert);
-$('openReading').onclick=()=>alert(L[lang].readingAlert);
-$('openListening').onclick=()=>alert(L[lang].listeningAlert);
+locked=false;mirror(raw);$('storageWarning')?.remove();data=imported;selected=data.selected||TODAY;month=selected.slice(0,7);render();study();setTab('home','navHome')}}catch(err){alert(L[lang].badFile)}e.target.value=''};
+const tr=(en,zh)=>lang==='zh'?zh:en;
+const modules=['Words','Speaking','Reading','Listening'];
+const fields=[
+ [['Word','单词'],['Meaning','释义']],
+ [['Part · Question','Part · 口语题目'],['Story or answer','素材或回答']],
+ [['Reading test or writing topic','阅读卷号或作文题目'],['Score, errors or essay','分数、错因或作文']],
+ [['Test · Part','卷号 · Part'],['Score or dictation notes','分数或精听笔记']]
+];
+const panel=document.createElement('article');
+panel.className='card';
+document.querySelector('.learn-grid').after(panel);
+let active=-1;
+function study(){
+ const later=tr('Later: OCR, review scheduling, audio, AI and charts','后续开发：OCR、复习排程、录音、AI 和曲线');
+ $('learningPlan').textContent=later;
+ modules.forEach((m,i)=>$('open'+m).querySelector('small').textContent=fields[i].map(f=>tr(...f)).join(' · '));
+ panel.hidden=active<0;
+ if(active<0)return;
+ const m=modules[active], labels=fields[active];
+ panel.innerHTML='<h3></h3><form id="entry"><input required maxlength="200" id="topic"><textarea required maxlength="6000" id="notes"></textarea><button class="btn" type="submit"></button></form><div id="entries"></div>';
+ panel.querySelector('h3').textContent=$('open'+m).querySelector('b').textContent;
+ $('topic').placeholder=tr(...labels[0]);
+ $('notes').placeholder=tr(...labels[1]);
+ panel.querySelector('button').textContent=tr('Save entry','保存记录');
+ $('entry').onsubmit=e=>{
+  e.preventDefault();
+  const topic=$('topic').value.trim(),notes=$('notes').value.trim();
+  if(!topic||!notes||locked)return;
+  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+  (data.study??=[]).unshift({module:m,topic,notes,date});
+  save();study();
+ };
+ const rows=(data.study||[]).filter(x=>x.module===m);
+ for(const x of rows){
+  const row=document.createElement('p');
+  const count=m==='Words'?rows.filter(y=>y.topic.toLowerCase()===x.topic.toLowerCase()).length:1;
+  row.textContent=x.date+(count>1?' · '+tr('Repeated word','重复词')+' ×'+count:'')+'\n'+x.topic+'\n'+x.notes;
+  $('entries').append(row);
+ }
+}
+modules.forEach((m,i)=>$('open'+m).onclick=()=>{active=i;study();panel.scrollIntoView({block:'nearest'})});
+function taskActions(){
+ document.querySelectorAll('#list .task').forEach((row,i)=>{
+  for(const edit of [true,false]){
+   const btn=document.createElement('button');
+   btn.textContent=edit?'✎':'×';
+   btn.setAttribute('aria-label',edit?tr('Edit','修改'):tr('Delete','删除'));
+   btn.onclick=()=>{
+    if(locked)return;
+    const tasks=data.tasks[selected];
+    if(edit){
+     const value=prompt(tr('Edit task','修改任务'),tasks[i])?.trim();
+     if(!value)return;
+     tasks[i]=value;
+    }else{
+     if(!confirm(tr('Delete this task?','删除这项任务？')))return;
+     tasks.splice(i,1);data.checked[selected]?.splice(i,1);
+    }
+    save();render();
+   };
+   row.append(btn);
+  }
+ });
+}
+const state=document.createElement('p');
+$('profileImport').parentElement.after(state);
+let db;
+function mirror(value){
+ if(!db||locked||value===null)return;
+ try{
+  const tx=db.transaction('snapshots','readwrite');
+  tx.objectStore('snapshots').put(value,'current');
+  tx.oncomplete=()=>state.textContent='IndexedDB ✓';
+  tx.onabort=()=>state.textContent='IndexedDB unavailable · 请导出备份';
+ }catch{state.textContent='IndexedDB unavailable · 请导出备份'}
+}
+try{
+ const req=indexedDB.open(KEY+'-mirror',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('snapshots');
+ req.onerror=()=>state.textContent='IndexedDB unavailable · 请导出备份';
+ req.onsuccess=()=>{
+  db=req.result;
+  const read=db.transaction('snapshots').objectStore('snapshots').get('current');
+  read.onsuccess=()=>{
+   if(read.result&&raw===null){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([read.result],{type:'application/json'}));
+    a.download='recovery.json';a.textContent='Recover IndexedDB backup · 下载恢复副本';
+    document.body.prepend(a);locked=true;warnStorage();
+   }else if(raw===read.result&&raw!==null)state.textContent='IndexedDB ✓';
+   else if(!read.result)mirror(raw);
+   else state.textContent='IndexedDB · check backup / 请核对备份';
+  };
+ };
+}catch{state.textContent='IndexedDB unavailable · 请导出备份'}
 applyLanguage();
 </script></body></html>
