@@ -3,9 +3,9 @@ const {chromium}=require('playwright')
 let old=true
 const server=require('http').createServer((req,res)=>{
 let name=req.url.split('/').pop()||'index.html'
-if(!['index.html','sw.js','icon.svg','manifest.webmanifest'].includes(name))return res.writeHead(404).end()
-res.setHeader('Content-Type',name==='sw.js'?'application/javascript':name==='index.html'?'text/html; charset=utf-8':name==='icon.svg'?'image/svg+xml':'application/manifest+json')
-res.end(fs.readFileSync(path.join(__dirname,'..',name),'utf8').replaceAll('daily-checkin-v12',old?'daily-checkin-v11':'daily-checkin-v12'))
+if(!['studio.js','index.html','sw.js','icon.svg','manifest.webmanifest'].includes(name))return res.writeHead(404).end()
+res.setHeader('Content-Type',name.endsWith('.js')?'application/javascript':name==='index.html'?'text/html; charset=utf-8':name==='icon.svg'?'image/svg+xml':'application/manifest+json')
+res.end(fs.readFileSync(path.join(__dirname,'..',name),'utf8').replaceAll('daily-checkin-v13',old?'daily-checkin-v12':'daily-checkin-v13'))
 })
 server.listen(0,'127.0.0.1',async()=>{
 let b
@@ -21,11 +21,11 @@ await p.goto(url)
 await p.evaluate(async()=>{await navigator.serviceWorker.ready;await caches.open('other-app')})
 old=false
 await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready;await r.update()})
-await p.waitForFunction(async()=>!(await caches.has('daily-checkin-v11'))&&await caches.has('daily-checkin-v12'))
+await p.waitForFunction(async()=>!(await caches.has('daily-checkin-v12'))&&await caches.has('daily-checkin-v13'))
 assert(await p.evaluate(()=>caches.has('other-app')))
 await ctx.setOffline(true);await p.reload()
 assert(await p.locator('.date').count()>=28)
-console.log('PASS v11 to v12, unrelated cache, offline reload')
+console.log('PASS v12 to v13, unrelated cache, offline reload')
 await ctx.setOffline(false)
 const tap=s=>p.tap(s),fill=(s,v)=>p.fill(s,v)
 const month=await p.innerText('#month')
