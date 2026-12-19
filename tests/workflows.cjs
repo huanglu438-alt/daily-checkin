@@ -62,8 +62,8 @@ const delta=await download('text=Save changes · 导出增量')
 const full=await download('text=Full JSON · 完整导出')
 for(const bytes of [delta,full]){
  await p.evaluate(()=>{data.tasks[TODAY].push('extra');save()})
- await p.setInputFiles('#restoreZip',payload(bytes));await p.waitForSelector('body[data-tab=home]')
- assert.equal(await p.evaluate(()=>data.tasks[TODAY].at(-1)),'changed')
+ await p.setInputFiles('#restoreZip',payload(bytes));await p.waitForFunction(()=>!document.querySelector('#restoreZip').value)
+ assert(await p.evaluate(()=>data.tasks[TODAY].includes('changed')&&data.tasks[TODAY].includes('extra')&&data.imports.length===1))
  await p.click('#navMe')
 }
 await p.reload();assert.equal(await p.evaluate(()=>rows().length),3)

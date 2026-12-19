@@ -1,7 +1,7 @@
 name: IELTS Studio regression
 on:
   push:
-    branches: [codex/ielts-studio-complete]
+    branches: [codex/ielts-production-rc]
   pull_request:
     branches: [main]
 permissions:
@@ -14,9 +14,11 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/beijing.cjs
       - run: node tests/workflows.cjs
       - run: node tests/speaking.cjs
+      - run: cd connection && node verify.mjs && node build.cjs
+      - run: node tests/approval.mjs
