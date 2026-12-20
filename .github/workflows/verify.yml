@@ -3,7 +3,7 @@ on:
   push:
     branches: [codex/ielts-production-rc]
   pull_request:
-    branches: [main]
+    branches: [main, codex/ielts-direct-connection, codex/ielts-studio-complete]
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,7 @@ jobs:
           node-version: 24
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
+      - run: node tests/upgrade.cjs
       - run: node tests/beijing.cjs
       - run: node tests/workflows.cjs
       - run: node tests/speaking.cjs

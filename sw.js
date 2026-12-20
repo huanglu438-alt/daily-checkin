@@ -1,4 +1,4 @@
-const CACHE='daily-checkin-v140';
+const CACHE='daily-checkin-v1400';
 const awaitCacheMatch=request=>caches.open(CACHE).then(cache=>cache.match(request));
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./studio.js'];
 
@@ -23,7 +23,7 @@ self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
   if(!url.href.startsWith(self.registration.scope)) return;
 
-  const isPage=event.request.mode==='navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/');
+  const isPage=url.pathname.endsWith('/studio.js') || event.request.mode==='navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/');
   if(isPage){
     event.respondWith(
       fetch(event.request)
@@ -33,7 +33,7 @@ self.addEventListener('fetch',event=>{
           caches.open(CACHE).then(cache=>cache.put(event.request,copy));
           return response;
         })
-        .catch(()=>awaitCacheMatch(event.request).then(cached=>cached||awaitCacheMatch('./index.html')))
+        .catch(()=>awaitCacheMatch(event.request).then(cached=>cached||(event.request.mode==='navigate'?awaitCacheMatch('./index.html'):Response.error())))
     );
     return;
   }

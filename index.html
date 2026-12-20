@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f6f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="每日打卡"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg"><title>每日打卡与学习档案</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f6f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="IELTS Studio"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg"><title>IELTS Studio 14.0</title><style>
 :root{--bg:#FFF8F1;--ink:#604B43;--muted:#A99589;--line:#F2E5DA;--green:#61947B;--orange:#E9AD62;--red:#D98A91}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Arial Rounded MT Bold","Nunito","Trebuchet MS","PingFang SC","Hiragino Maru Gothic ProN",sans-serif;padding:env(safe-area-inset-top) 15px calc(24px + env(safe-area-inset-bottom))}.app{width:100%;max-width:390px;margin:0 auto}.head{padding:18px 3px 13px;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:700}.title{font-size:21px;font-weight:750;margin-top:4px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.leaf{width:44px;height:44px;border-radius:16px;background:#FBE8DC;display:grid;place-items:center;font-size:22px}.card{background:#fff;border:1px solid #e7ebe3;border-radius:20px;padding:13px;margin-bottom:12px;box-shadow:0 7px 22px #4655450b}.calhead,.taskhead{display:flex;justify-content:space-between;align-items:center}.month{font-size:17px;font-weight:700}.arrows{display:flex;gap:7px}.arrows button{border:0;background:#FFF0E5;border-radius:11px;width:34px;height:34px;font-size:20px;color:#A86F5D}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.weekday{text-align:center;color:#B9A69B;font-size:10px;padding:9px 0 5px}.date{height:38px;border:0;background:transparent;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink)}.date.selected{background:#FCE9DE;box-shadow:inset 0 0 0 1px #F3D2C2}.date.today .num{font-weight:800;color:#C77860}.date.out{opacity:.22}.date.future{opacity:.65}.dot{width:6px;height:6px;border-radius:50%;background:transparent}.date.done .dot{background:var(--green)}.date.partial .dot{background:var(--orange)}.date.empty .dot{background:var(--red)}.legend{display:flex;justify-content:center;gap:11px;color:#929b94;font-size:9px;margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}.bloom{display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#FFF2E9,#FFF8F0);border:1px solid #F5E5D9;border-radius:15px;padding:10px 12px;margin:7px 0 9px}.bloom-emoji{font-size:25px;line-height:1}.bloom b{display:block;font-size:12px;color:#9B6C5B}.bloom span{display:block;font-size:10px;color:#B39788;margin-top:2px}.weekflowers{display:flex;justify-content:space-between;gap:5px;margin-top:13px;padding:10px 9px;background:#FFFAF5;border:1px solid #F5E6DA;border-radius:14px}.weekflower{flex:1;text-align:center;color:#B39788;font-size:9px}.weekflower i{display:block;width:20px;height:20px;margin:0 auto 4px;border-radius:50%;background:#F7EAE0;color:#C9826C;font-style:normal;line-height:20px;font-size:12px}.taskdate{font-size:18px;font-weight:750}.pct{font-size:19px;font-weight:750;color:var(--green)}.track{height:6px;background:#F7EDE5;border-radius:8px;margin:14px 0 7px;overflow:hidden}.fill{height:100%;background:#61947B;border-radius:8px}.task{display:flex;gap:11px;align-items:center;padding:13px 2px;border-bottom:1px solid #f0f1ed}.task:last-child{border:0}.task input{appearance:none;width:21px;height:21px;border:1.5px solid #d8ded6;border-radius:7px;margin:0;flex:none}.task input:checked{background:#61947B;border-color:#61947B}.task input:checked:after{content:"✓";display:block;color:white;text-align:center;line-height:19px}.task label{flex:1;font-size:14px}.task.checked label{color:#BDA99E;text-decoration:line-through}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:1px solid var(--line);background:#fafbf8;color:#987567;border-radius:12px;padding:9px 12px;font-size:12px}.addrow{display:flex;gap:7px;margin-top:10px}.addrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px}.addrow button{background:#61947B;color:white;border:0;border-radius:11px;padding:0 14px}.summary{position:relative;overflow:hidden;background:linear-gradient(145deg,#FBE5D7 0%,#FFF0D9 52%,#F8E3E5 100%);border:1px solid #F0DED2;border-radius:21px;padding:16px;margin:14px 0 12px;box-shadow:0 8px 22px #4655450a}.sumtitle{font-size:16px;font-weight:750}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}.stat{background:#FFFCF8D9;border:1px solid #FFFFFF;border-radius:13px;padding:11px}.stat b{font-size:21px;color:#C77C65}.stat span{display:block;font-size:11px;color:#A88F82}.foot{font-size:9px;color:#a3aaa2;text-align:center;padding:8px 4px}.empty{text-align:center;color:#BDA99E;padding:25px}.hidden{display:none}
 
 /* Warm, airy habit-app redesign inspired by the user's reference */
@@ -58,7 +58,7 @@ body[data-tab="home"] #learnPanel,body[data-tab="home"] #mePanel{display:none}
 [hidden]{display:none!important}.date.done .dot{background:#468067}.date.done:not(.selected){background:#dceee2}.date.empty .dot{background:#c14e4a}
 .pct{width:72px;height:72px;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 79%,transparent 81%),conic-gradient(#dc795e var(--arc),#f7ebe4 0);font-size:16px;border-radius:50%}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tiles strong{display:block;font-size:24px;color:#ad553f}
-.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}.vocabStats{background:#fff4eb;border-radius:18px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.scanPick{display:flex;gap:10px}.scanPick label{flex:1;position:relative;overflow:hidden;text-align:center;padding:14px 0;border-radius:16px;background:#fce0cf;color:#693821;font-weight:600}.scanPick input{position:absolute;inset:0;opacity:0;margin:0;height:100%}.studio .candidate{background:#fff9f4;padding:12px;border-radius:14px;margin:10px 0}.candidate b{color:#a4412e;display:block}.studio .candidate input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:4px;vertical-align:middle}.studio #previews img{max-height:340px;object-fit:contain}.studio summary{min-height:44px}.studio #dailyWords .btn{min-height:44px}#scanBox p{line-height:1.5;font-size:14px}.candidate.uncertain{border:2px solid #ba3846}.uncertain strong{color:#a31629}.candidate label{display:block;padding:8px 0}.candidate small{display:block}.photoFrame{max-height:360px;overflow:auto}.photoFrame img{display:block}#scanState{overflow-wrap:anywhere}.reviewDeck .flip{display:block;width:100%;min-height:220px;font:600 22px/1.6 system-ui;border:none;border-radius:22px;color:#563d34;background:#fff1df;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;margin:14px auto}.reviewDeck .ratings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.reviewDeck .btn{width:auto;text-align:center}.reviewDeck small{font-size:15px}.studio .two input{display:inline;width:20px;height:20px;vertical-align:middle}.studio .candidate button{max-width:100%;overflow-wrap:anywhere}#startReview{display:block;width:100%;background:#aa513b;color:white}#startReview:disabled{opacity:.5}body{touch-action:manipulation}audio,.studio form,.studio details,.studio label,.studio select{max-width:100%;min-width:0}.studio summary,.studio p,#planner{overflow-wrap:anywhere}.studio p{white-space:pre-line}#planner button,.studio button{min-height:44px;margin:4px 2px}.studio textarea,.studio input,.studio select{font-size:16px}.studio form[hidden]{display:none!important}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
+.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}.vocabStats{background:#fff4eb;border-radius:18px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.scanPick{display:flex;gap:10px}.scanPick label{flex:1;position:relative;overflow:hidden;text-align:center;padding:14px 0;border-radius:16px;background:#fce0cf;color:#693821;font-weight:600}.scanPick input{position:absolute;inset:0;opacity:0;margin:0;height:100%}.studio .candidate{background:#fff9f4;padding:12px;border-radius:14px;margin:10px 0}.candidate b{color:#a4412e;display:block}.studio .candidate input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:4px;vertical-align:middle}.studio #previews img{max-height:340px;object-fit:contain}.studio summary{min-height:44px}.studio #dailyWords .btn{min-height:44px}#scanBox p{line-height:1.5;font-size:14px}.candidate.uncertain{border:2px solid #ba3846}.uncertain strong{color:#a31629}.candidate label{display:block;padding:8px 0}.candidate small{display:block}.photoFrame{max-height:360px;overflow:auto}.photoFrame img{display:block}#scanState{overflow-wrap:anywhere}.reviewDeck .flip{display:block;width:100%;min-height:220px;font:600 22px/1.6 system-ui;border:none;border-radius:22px;color:#563d34;background:#fff1df;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;margin:14px auto}.reviewDeck .ratings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.reviewDeck .btn{width:auto;text-align:center}.reviewDeck small{font-size:15px}.studio .two input{display:inline;width:20px;height:20px;vertical-align:middle}.studio .candidate button{max-width:100%;overflow-wrap:anywhere}#startReview{display:block;width:100%;background:#aa513b;color:white}#startReview:disabled{opacity:.5}body{touch-action:manipulation}audio,.studio form,.studio details,.studio label,.studio select{max-width:100%;min-width:0}.studio summary,.studio p,#planner{overflow-wrap:anywhere}.studio p{white-space:pre-line}#planner button,.studio button{min-height:44px;margin:4px 2px}.studio textarea,.studio input,.studio select{font-size:16px}.studio form[hidden]{display:none!important}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">IELTS STUDIO · 14.0</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
 <section class="card"><div class="calhead"><b class="month" id="month"></b><div class="arrows"><button id="prev">‹</button><button id="next">›</button></div></div><div class="grid" id="weekdays"></div><div class="grid" id="days"></div><div class="legend"><span><i style="background:#61947B"></i>全部完成</span><span><i style="background:#E9AD62"></i>部分完成</span><span><i style="background:#D98A91"></i>还没开始</span></div></section>
 <section class="card"><div class="taskhead"><div><div class="taskdate" id="dayTitle"></div><div class="sub" id="dayMeta"></div></div><div class="pct" id="pct">0%</div></div><div class="track"><div class="fill" id="fill" style="width:0"></div></div><div class="bloom"><div class="bloom-emoji" id="bloomEmoji">🌱</div><div><b id="bloomLabel">Today’s progress</b><span id="bloomText">完成一项任务，让小花长大一点。</span></div></div><div id="list"></div><div class="actions"><button class="btn" id="toggleAdd">＋ 添加任务</button><button class="btn" id="export">导出备份</button></div><div class="addrow hidden" id="addrow"><input id="newtask" placeholder="输入当天任务"><button id="add">添加</button></div></section>
 <section class="summary"><div class="sumtitle" id="sumTitle">Weekly Summary</div><div class="sub" id="range"></div><div class="stats"><div class="stat"><b id="daysdone">0/7</b><span data-stat="fullDays">Fully completed days</span></div><div class="stat"><b id="tasksdone">0</b><span data-stat="completedTasks">Tasks completed</span></div><div class="stat"><b id="total">0</b><span data-stat="totalTasks">Total tasks</span></div><div class="stat"><b id="rate">0%</b><span data-stat="completion">Completion rate</span></div></div><div class="weekflowers" id="weekflowers"></div></section><div class="foot" id="footNote">Check-in data is stored in this browser · Export backups regularly</div></main><nav class="bottom-nav" aria-label="主导航">
@@ -78,7 +78,7 @@ body[data-tab="home"] #learnPanel,body[data-tab="home"] #mePanel{display:none}
 <button class="learn-tile" id="openWriting"><span>✎</span><b>Writing</b><small></small></button></div>
 <div class="card"><b id="learningPlan">More learning tools are on the way. Your check-in records stay safe.</b></div>
 </section>
-<section class="tab-panel hidden" id="mePanel">
+<section class="tab-panel hidden" id="mePanel"><div class="card" id="release14"></div>
 <div class="panel-head"><div><div class="eyebrow">YOUR LEARNING PROFILE</div><div class="title" id="profileTitle">Learning Profile</div><div class="sub" id="profileSubtitle">Every practice session is part of your progress.</div></div><div class="leaf">♡</div></div>
 <div class="card"><div class="sumtitle" id="profileDataTitle">Learning Analytics</div><div class="stats"><div class="stat"><b id="profileDays">0</b><span data-stat="fullDays">Fully completed days</span></div><div class="stat"><b id="profileTasks">0</b><span data-stat="completedTasks">Tasks completed</span></div><div class="stat"><b id="profileRate">0%</b><span data-stat="completion">Completion rate</span></div><div class="stat"><b id="profileStreak">0</b><span data-stat="streak">Current streak</span></div></div></div>
 <div class="card"><div class="sumtitle" id="profileSettingsTitle">Data & Settings</div><div class="profile-actions"><button class="btn" id="profileExport">Export learning backup</button><button class="btn" id="profileImport"><span id="profileRestore">Restore backup</span></button><input type="file" id="importFile" accept="application/json" hidden></div><p class="sub" id="backupNote">Export a backup regularly to protect your records.</p></div>
@@ -92,8 +92,9 @@ en:{app:'Daily Check-in & Learning Journal',tag:'YOUR DAILY RHYTHM',subtitle:'Sm
 zh:{app:'每日打卡与学习档案',tag:'YOUR DAILY RHYTHM',subtitle:'慢慢积累，也是在向前。',home:'首页',calendar:'日历',add:'添加',learn:'学习',me:'我的',legendDone:'全部完成',legendPartial:'部分完成',legendEmpty:'还没开始',garden:'今日小花园',emptyTask:'这一天还没有安排任务。',today:'今天',history:'历史记录',planned:'计划任务',addTask:'＋ 添加任务',export:'导出备份',add:'添加',foot:'打卡数据保存在当前设备 Safari · 请定期导出备份',profileExport:'导出学习备份',week:'每周总结',fullDays:'完整打卡天数',completedTasks:'已完成任务',totalTasks:'本轮任务总数',completion:'任务完成率',studyTitle:'学习空间',studySub:'把每天的积累，变成看得见的进步。',words:'智能单词本',wordsSub:'照片识别 · 重复词追踪 · 滚动复习',speaking:'口语工作室',speakingSub:'季度题库 · 素材库 · 录音与反馈',reading:'阅读与写作',readingSub:'真题记录 · 作文练习 · 错题整理',listening:'听力训练',listeningSub:'精听进度 · 真题成绩',plan:'更多学习工具正在规划中。你的每日打卡记录会继续保留。',profileTitle:'我的学习档案',profileSub:'每一次练习，都是成长的记录。',data:'学习数据分析',streak:'完整打卡天数',settings:'数据与设置',restore:'恢复备份',backupNote:'建议定期导出备份，避免清理浏览器数据时丢失记录。',confirm:'导入备份会替换当前设备上的打卡数据，建议先导出当前数据。确定继续吗？',badFile:'无法读取备份文件，请检查文件是否来自本 App。',wordsAlert:'智能单词本正在规划中，现阶段不会影响你的每日打卡记录。',speakingAlert:'Speaking Studio 正在规划中：季度题库、素材归属、录音历史和逐项评分反馈。',readingAlert:'阅读与写作档案将在后续版本加入。',listeningAlert:'听力训练档案将在后续版本加入。',days:['日','一','二','三','四','五','六'],weekdays:['一','二','三','四','五','六','日'],flowers:['五','六','日','一','二','三','四'],bloom0:'先给这一天安排一点小目标吧。',bloom1:'做得很好，小花正在慢慢长大。',bloom2:'已经完成大半啦，继续保持自己的节奏。',bloom3:'今天的任务全部完成啦，小花开满了！',bloom4:'完成一项任务，让小花长大一点。',monthFmt:(y,m)=>y+'年'+m+'月'}}
 ;
 function applyLanguage(){
- const t=L[lang];document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t.app;
- $('appTitle').textContent=t.app;$('appSubtitle').textContent=t.subtitle;
+ $('release14').innerHTML='<b>IELTS Studio · 14.0</b><p>'+tr('ChatGPT Direct Connection · Pending activation. This version keeps records on your device. Paste prepared vocabulary and questions in Study.','ChatGPT 直连待启用。学习记录保存在本机。可在学习模块粘贴整理好的单词和题目。')+'</p>';
+ const t=L[lang];document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title='IELTS Studio 14.0';
+ $('appTitle').textContent='IELTS Studio';$('appSubtitle').textContent=t.subtitle;
  $('navHome').querySelector('span').textContent=t.home;$('navInsights').querySelector('span').textContent=t.calendar;$('navLearn').querySelector('span').textContent=t.learn;$('navMe').querySelector('span').textContent=t.me;$('navAdd').setAttribute('aria-label',t.add);$('navAddLabel').textContent=t.add;
  $('langSwitch').innerHTML=lang==='en'?'EN <span>·</span> 中文':'EN <span>·</span> 中文';$('langSwitch').classList.toggle('is-zh',lang==='zh');
  document.querySelector('.legend').innerHTML='<span><i style="background:#61947B"></i>'+t.legendDone+'</span><span><i style="background:#E9AD62"></i>'+t.legendPartial+'</span><span><i style="background:#D98A91"></i>'+t.legendEmpty+'</span>';
@@ -110,7 +111,7 @@ const bj=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric
 const shift=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+86400000*n).toISOString().slice(0,10);
 const week=k=>shift(k,-((new Date(k+'T00:00:00Z').getUTCDay()+2)%7));
 let TODAY=studyDay();
-const KEY='daily-checkin-v1',initial={'2026-12-18':['精听：剑雅11 Test 1 Part 1','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第1页','复习上周单词书和自记错题词汇'],'2026-12-19':['精听：剑雅11 Test 1 Part 2','记录不会的单词','背诵不会的单词','阅读1篇（老师的方法及段意总结）','整理阅读不会的单词','情景英语①（老师提供材料）'],'2026-12-20':['精听：剑雅11 Test 1 Part 3','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第2页','复习自记生词'],'2026-12-21':['精听：剑雅11 Test 1 Part 4','记录不会的单词','背诵不会的单词','阅读1篇（老师的方法及段意总结）','整理阅读不会的单词','情景英语②（老师提供材料）','单词书：第3页'],'2026-12-22':['精听：剑雅8 Test 1 Part 1','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第4页'],'2026-12-23':['精听：剑雅8 Test 1 Part 2','记录不会的单词','背诵不会的单词','剑雅完整听力真题1套（本轮唯一一套）','情景英语③（老师提供材料）','单词书：第5页','复习上周词汇'],'2026-12-24':['精听：剑雅8 Test 1 Part 3','记录不会的单词','背诵不会的单词','复习本轮阅读和听力生词','本轮总结与下轮计划']};
+const KEY='daily-checkin-v1',initial={};
 const validDate=k=>typeof k==='string' && /^\d{4}-\d\d-\d\d$/.test(k) &&
   Number.isFinite(Date.parse(k)) && new Date(k).toISOString().slice(0,10)===k;
 function validMap(map,type){
@@ -150,6 +151,7 @@ try {
 let selected=TODAY,month=selected.slice(0,7);
 const $=x=>document.getElementById(x),pad=x=>String(x).padStart(2,'0');
 function save(){
+ if(!ready14)return;
   data.selected=selected;
   if(locked)return;
   try {
@@ -193,7 +195,7 @@ function summary(){
  const dayStats=stats([selected]);
  $('pct').style.setProperty('--arc',dayStats.rate==='—'?'0%':dayStats.rate);
  $('dayMeta').textContent+=' · '+dayStats.done+'/'+dayStats.total;
- $('appTitle').textContent=document.title='IELTS Studio';
+ $('appTitle').textContent='IELTS Studio';document.title='IELTS Studio 14.0';
  $('navInsights').querySelector('span').textContent=tr('Insights','分析');
  $('add').textContent=tr('Add','添加');$('newtask').placeholder=tr('New task','新增任务');
 }
@@ -215,6 +217,7 @@ function insights(){
  moreInsights()
 }
 function refreshDate(){
+ if(!ready14)return;
  const now=studyDay();if(now===TODAY)return;
  if(selected===TODAY){selected=now;month=now.slice(0,7)}
  TODAY=now;planToday();render();if(active===0&&document.body.dataset.tab==='learn'&&!document.querySelector('.reviewDeck')&&!$('previews')?.children.length)study();if(document.body.dataset.tab==='insights')insights()
@@ -447,7 +450,7 @@ function vocabulary(){
  const manual=document.createElement('details');manual.innerHTML='<summary>'+tr('Type or paste words','手动输入或粘贴')+'</summary>';
  $('entry').before(manual);manual.append($('entry'));
  const box=$('entries');
- $('scanBox').textContent=tr('Ask ChatGPT to prepare cards, then review them in Profile.','由 ChatGPT 整理词卡，再到个人资料审批。');
+ $('scanBox').textContent=tr('Paste words and meanings below, one per line. Check before saving.','请将 ChatGPT 整理的单词和释义每行一条粘贴到下方，核对后再保存。');
  function review(g,el){
   const {x,entries,log}=g;
   const reveal=document.createElement('details');
@@ -532,29 +535,67 @@ function mirror(value){
   tx.onabort=()=>state.textContent='IndexedDB unavailable · 请导出备份';
  }catch{state.textContent='IndexedDB unavailable · 请导出备份'}
 }
+const pointKey='upgrade:14.0';
+let ready14=false;
+document.body.inert=true;
+function bootFailure(){
+ locked=true;
+ document.body.inert=false;
+ warnStorage();
+ state.textContent='Upgrade paused · 无法安全建立恢复点，已保留原始数据。请关闭旧标签页后重试。'
+}
+async function boot14(handle){
+ const original=raw;
+ if(locked)throw Error('Invalid local data');
+ const tx=handle.transaction('snapshots','readwrite'),st=tx.objectStore('snapshots');
+ const old=st.get('current'),point=st.get(pointKey);
+ let candidate=null,divergent=false;
+ await new Promise((ok,fail)=>{
+ tx.oncomplete=ok;tx.onabort=()=>fail(tx.error);
+ point.onsuccess=()=>{
+ try{
+ if(original!==localStorage.getItem(KEY))throw Error('Stale window');
+ const mirrorValue=old.result??null;
+ const now=new Date().toISOString();
+ if(!point.result)st.add({local:original,mirror:mirrorValue,language:localStorage.getItem('daily-checkin-language'),at:now},pointKey);
+ if(original===null&&mirrorValue!==null){
+ candidate=JSON.parse(mirrorValue);
+ if(!validBackup(candidate))throw Error('Invalid mirror')
+ }else if(original!==null&&original!==mirrorValue){
+ if(mirrorValue!==null){
+ divergent=true;
+ st.add(mirrorValue,'before-sync:'+crypto.randomUUID())
+ }
+ st.put(original,'current')
+ }
+ }catch{tx.abort()}
+ }
+ });
+ if(original!==localStorage.getItem(KEY))throw Error('Window changed');
+ if(candidate){
+ const checked=JSON.stringify(candidate);
+ localStorage.setItem(KEY,checked);raw=checked;data=candidate
+ }
+ db=handle;ready14=true;
+ try{
+ planToday();applyLanguage();
+ if(locked)throw Error('Persistence unavailable');
+ state.textContent=divergent?'IndexedDB ✓ · Existing mirror preserved / 已另存原镜像':'IndexedDB ✓ · 14.0'
+ }catch(err){
+ if(raw!==original&&raw===localStorage.getItem(KEY)){
+ if(original!==null){localStorage.setItem(KEY,original);await mediaOp('readwrite',s=>s.put(original,'current'));raw=original}
+ else if(candidate){await mediaOp('readwrite',s=>s.put(old.result,'current'));localStorage.setItem(KEY,old.result);raw=old.result}
+ }
+ throw err
+ }finally{document.body.inert=false}
+}
 try{
  const req=indexedDB.open(KEY+'-mirror',1);
  req.onupgradeneeded=()=>req.result.createObjectStore('snapshots');
- req.onerror=()=>state.textContent='IndexedDB unavailable · 请导出备份';
- req.onsuccess=()=>{
-  db=req.result;
-  const read=db.transaction('snapshots').objectStore('snapshots').get('current');
-  read.onsuccess=()=>{
-   if(read.result&&raw===null){
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([read.result],{type:'application/json'}));
-    a.download='recovery.json';a.textContent='Recover IndexedDB backup · 下载恢复副本';
-    document.body.prepend(a);locked=true;warnStorage();
-   }else if(raw===read.result&&raw!==null)state.textContent='IndexedDB ✓';
-   else if(!read.result)mirror(raw);
-   else if(raw===localStorage.getItem(KEY)&&!locked){
-    const tx=db.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots');
-    store.put(read.result,'before-sync');store.put(raw,'current');
-    tx.oncomplete=()=>state.textContent='IndexedDB ✓';tx.onabort=()=>state.textContent='IndexedDB · check backup / 请核对备份'
-   }
-  };
- };
-}catch{state.textContent='IndexedDB unavailable · 请导出备份'}
+ req.onerror=bootFailure;
+ req.onblocked=()=>{state.textContent='Close older tabs · 请关闭其他标签页'};
+ req.onsuccess=()=>boot14(req.result).catch(bootFailure)
+}catch{bootFailure()}
 function mediaOp(mode,fn){
  return new Promise((resolve,reject)=>{
  if(!db)return reject(Error('IndexedDB unavailable'));
@@ -598,6 +639,9 @@ function journal(){
 }
 function verifyExtra(x){
  const array=(v,test)=>v===undefined||Array.isArray(v)&&v.every(test);
+ if(!x||!array(x.imports,v=>typeof v==='string')||!array(x.applied,v=>typeof v==='string'))return false;
+ const score=f=>!f||((f.band==null||Number.isFinite(f.band)&&f.band>=0&&f.band<=9)&&array(f.notes,v=>typeof v==='string')&&array(f.scores,v=>v==null||typeof v==='number'||typeof v==='string'));
+ if(!array(x.study,r=>r&&score(r.feedback)&&array(r.practice,a=>a&&score(a.feedback))&&array(r.links,v=>typeof v==='string')&&(!r.due||validDate(r.due))))return false;
  if(!x||x.planMeta&&Object.entries(x.planMeta).some(([k,a])=>!validDate(k)||!Array.isArray(a)||a.some(m=>!m||typeof m.id!=='string')))return false;
  return array(x.sessions,t=>t&&validDate(t.date)&&Number.isFinite(t.minutes)&&t.minutes>=0)&&array(x.skipped,id=>typeof id==='string')&&array(x?.stories,s=>s&&typeof s.id==='string'&&typeof s.name==='string')&&array(x?.study,r=>r&&
  (!r.media||/^media:[a-f0-9-]{36}$/.test(r.media))&&array(r.seasons,t=>typeof t==='string')&&
@@ -797,5 +841,19 @@ action(toolsBox,'Rollback last merge or approval · 回滚上次合并或审批'
  await persistChange(state,[],previous,'rollback');window.offerShare?.()
  }catch(e){alert(e.message)}
 });
-planToday();applyLanguage();
+action(toolsBox,'Restore pre-upgrade data · 恢复升级前记录',async()=>{
+ try{
+ const previous=raw;
+ const p=await mediaOp('readonly',s=>s.get(pointKey));
+ if(!p||!(p.local||p.mirror))return alert('No earlier records · 升级前无记录');
+ const source=p.local&&p.mirror&&p.local!==p.mirror&&confirm('Use the original IndexedDB copy? Cancel to select localStorage. · 使用升级前数据库镜像？取消则选本地记录。')?p.mirror:p.local||p.mirror;
+ const prior=JSON.parse(source);
+ if(!validBackup(prior))throw Error('Invalid copy');
+ if(!confirm(p.at+' · '+Object.keys(prior.tasks).length+' days · '+(prior.study||[]).length+' entries. Restore? · 恢复此版本？'))return;
+ if(!confirm('A checkpoint of current records will be saved. Confirm restore? · 保留当前恢复点并切换到原版本？'))return;
+ for(const r of attachmentRows(prior))if(r.media&&!await mediaOp('readonly',s=>s.get(r.media)))throw Error('Attachment missing');
+ await persistChange(prior,[],previous,'upgrade recovery')
+ }catch(e){alert(e.message)}
+});
+applyLanguage();
 </script></body></html>
