@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import w from './worker.mjs';
 const db=new DatabaseSync(':memory:');
 db.exec(readFileSync(new URL('./drizzle/0000_links.sql',import.meta.url),'utf8'));
-const env={DB:{prepare:sql=>({bind:(...a)=>({first:()=>db.prepare(sql).get(...a),run:()=>db.prepare(sql).run(...a)})})}};
+db.exec(readFileSync(new URL('./drizzle/0001_proposals.sql',import.meta.url),'utf8'));
+const env={DB:{prepare:sql=>({bind:(...a)=>({all:()=>({results:db.prepare(sql).all(...a)}),first:()=>db.prepare(sql).get(...a),run:()=>db.prepare(sql).run(...a)})})}};
 const url='https://example.test';
 let cookie='',time=Date.now();Date.now=()=>time;
 async function call(path,body,user='one',device=cookie){
@@ -42,6 +43,11 @@ for(const n of names){const x=await rpc(n);assert(x.items.length,n);assert((awai
 assert.equal((await rpc('get_vocabulary',{offset:0,limit:1})).next,1);
 assert((await rpc('prepare_vocabulary_import')).error);
 assert.equal((await rpc('get_connection_status')).writes,false);
+const draft=await rpc('prepare_vocabulary_import',{cards:[{word:'trial',meaning:'试验',example:'',pos:'n'}]});
+assert(draft.id);assert((await rpc('approve_pending_change',{id:draft.id})).requiresDeviceConfirmation);
+assert.equal((await rpc('get_vocabulary')).total,2);
+assert((await rpc('approve_pending_change',{id:draft.id},'two')).error);
+assert.equal((await (await browser('inbox')).json()).items.length,1);
 await browser('revoke');for(const n of names)assert((await rpc(n)).error);
 await rpc('link_device',await start());await browser('sync',s);time+=8*86400000;assert((await rpc('get_vocabulary')).error);
 console.log('PASS anonymous, owner isolation, single use, expiry, empty, pagination, media, no writes, revoke')

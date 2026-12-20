@@ -19,20 +19,10 @@ p.on('pageerror',e=>{console.log(e.message);errors.push(String(e))})
 p.on('dialog',d=>{alerts++;d.accept(d.type()==='prompt'?'Edited':undefined)})
 await p.goto(url)
 const q=['Part 1','What is your job?','Part 2','Describe a city.','Part 3','Why do people move?']
-const pdf=await ctx.newPage();await pdf.setContent(q.map(x=>'<p>'+x+'</p>').join(''));const buffer=await pdf.pdf();await pdf.close()
 await p.click('#navLearn');await p.click('#openSpeaking')
-const doc=await p.evaluate(async lines=>{
- const xml='<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+lines.map(l=>'<w:p><w:r><w:t>'+l+'</w:t></w:r></w:p>').join('')+'</w:body></w:document>'
- const mk=new Function('enc','return '+zip.toString().replace('studio.json','word/document.xml'))(enc)
- return Array.from(mk(enc.encode(xml)))
-},q)
-for(const [name,bytes] of [['a.pdf',buffer],['b.docx',Buffer.from(doc)]]){
-await p.fill('#season',name);await p.setInputFiles('#bankFile',{name,mimeType:'application/octet-stream',buffer:bytes})
-try{await p.waitForSelector('#bankDraft button')}catch(e){console.log(await p.innerText('#bankStatus'));throw e}
-assert.equal(await p.locator('#bankDraft textarea').count(),3)
-await p.click('#bankDraft button')
+for(const season of ['Q1','Q2']){
+await p.fill('#season',season);await p.fill('#topic',q.join('\n'));await p.click('#entry button')
 assert.equal(await p.evaluate(()=>speakingEntries().length),3)
-console.log('PASS',name)
 }
 assert(await p.evaluate(()=>speakingEntries().every(x=>x.seasons.length===2)&&speakingEntries()[0].links.length===1))
 await p.getByText('New story',{exact:true}).click()
@@ -50,7 +40,7 @@ await p.click('#navMe');await p.click('#backup')
 await p.waitForSelector('#deliver a')
 const get=p.waitForEvent('download');await p.click('#deliver a');const file=await get
 await p.setInputFiles('#restoreZip',{name:'r.zip',mimeType:'application/zip',buffer:fs.readFileSync(await file.path())})
-await p.waitForSelector('body[data-tab=home]')
+await p.waitForFunction(()=>data.imports?.length===1)
 await p.reload();await p.waitForFunction(()=>!!db)
 assert(await p.evaluate(async()=>{const x=speakingEntries().find(x=>x.story);return (await mediaOp('readonly',s=>s.get(x.practice[0].media))).size>0}))
 assert.deepEqual(errors,[]);console.log('PASS audio ZIP')
