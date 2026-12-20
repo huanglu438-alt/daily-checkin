@@ -104,40 +104,6 @@ function recordDone(row){
  if(i>=0){(data.checked[day]??=[])[i]=true;m[i].record=row.id;resequence()}
 }
 
-const scripts=new Map();
-function library(url){
- if(!scripts.has(url))scripts.set(url,new Promise((resolve,reject)=>{
- const script=document.createElement('script');script.src=url;
- script.onload=resolve;script.onerror=()=>{scripts.delete(url);reject(Error('Download failed · 请联网重试'))};
- document.head.append(script)
- }));
- return scripts.get(url)
-}
-async function readBank(file){
- const bytes=await file.arrayBuffer();
- if(/\.docx$/i.test(file.name)){
- await library('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js');
- return (await mammoth.extractRawText({arrayBuffer:bytes})).value
- }
- if(!/\.pdf$/i.test(file.name))throw Error('Choose PDF or DOCX · 旧版 DOC 请另存为 DOCX');
- const base='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
- await library(base+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';
- const pdf=await pdfjsLib.getDocument({data:bytes,isEvalSupported:false}).promise;
- try{
- const lines=[];
- for(let i=1;i<=pdf.numPages;i++){
- const page=await pdf.getPage(i),text=await page.getTextContent();
- let y=null,line='';
- for(const token of text.items){
- if(!token.str)continue;
- if(y!==null&&Math.abs(y-token.transform[5])>4){lines.push(line);line=''}
- y=token.transform[5];line+=' '+token.str
- }
- lines.push(line)
- }
- return lines.join('\n')
- }finally{await pdf.destroy()}
-}
 function parseBank(text,part){
  const result=[];
  for(let line of text.split(/\r?\n/)){
@@ -173,28 +139,7 @@ function importQuestions(bank,season,date){
 }
 let seasonFilter='';
 function speakingHeader(){
- const spot=document.createElement('div');$('entry').before(spot);
- spot.innerHTML='<label>'+tr('Question bank · PDF / Word','季度题库 · PDF / Word')+'<input id="bankFile" type="file" accept=".pdf,.docx"></label><p role="status" id="bankStatus"></p><div id="bankDraft"></div>';
- $('bankFile').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- const status=$('bankStatus'),draft=$('bankDraft');draft.replaceChildren();status.textContent=tr('Reading…','解析中…');
- try{
- const parsed=parseBank(await readBank(f),$('part').value);
- if(!parsed.length)throw Error('No text · 扫描版请先识别文字再粘贴');
- const controls=[];
- status.textContent=parsed.length+tr(' drafts · check and enter season',' 条草稿 · 请核对并填写季度');
- for(const row of parsed){
- const select=document.createElement('select'),area=document.createElement('textarea');
- for(const v of ['Part 1','Part 2','Part 3'])select.add(new Option(v,v));
- select.value=row.part;area.value=row.topic;draft.append(select,area);
- controls.push(()=>({part:select.value,topic:area.value}))
- }
- action(draft,tr('Confirm questions','确认导入题库'),()=>{
- if(!$('season').reportValidity()||!$('season').value.trim())return;
- seasonFilter='';importQuestions(controls.map(fn=>fn()),$('season').value,$('date').value)
- })
- }catch(err){status.textContent=err.message}
- };
+ $('topic').placeholder=tr('Paste ChatGPT questions with Part 1 / 2 / 3 headings','粘贴 ChatGPT 整理的题库，保留 Part 1 / 2 / 3 标题');
  const filter=document.createElement('select');filter.id='seasonFilter';filter.add(new Option(tr('All seasons','全部季度'),''));
  for(const season of new Set(speakingEntries().flatMap(x=>x.seasons||[])))filter.add(new Option(season,season));
  filter.value=seasonFilter;filter.onchange=()=>{seasonFilter=filter.value;study()};$('entries').before(filter)
@@ -371,38 +316,4 @@ function moreInsights(){
  else{(data.sessions??=[]).push({...data.timer,minutes:Math.max(0,Date.now()-data.timer.start)/60000});delete data.timer}
  save();insights()
  })
-}
-let dictionary;
-async function wordData(){
- const url=encodeURI('https://cdn.jsdelivr.net/gh/KyleBing/english-vocabulary@731240a848dca14e2cf17510f384312b788863c1/full_line_jsonl/sentence/正序/雅思.jsonl');
- const res=await fetch(url);if(!res.ok)throw Error();
- const map=new Map();
- for(const line of (await res.text()).trim().split('\n')){
- const x=JSON.parse(line);map.set(x.word.toLowerCase(),x);
- for(const p of x.phrases||[])if(p.phrase&&!map.has(p.phrase.toLowerCase()))map.set(p.phrase.toLowerCase(),{translations:[p]})
- }
- return map
-}
-function dictionaryControl(fields,card,enabled,update){
- const status=document.createElement('small');card.append(status);
- async function lookup(){
- const word=fields[0].value.trim().toLowerCase();if(!word)return;
- status.textContent='KyleBing · IELTS …';
- try{
- const x=(await (dictionary??=wordData())).get(word);
- if(enabled.checked||!card.isConnected||fields[0].value.trim().toLowerCase()!==word)return;
- status.replaceChildren();
- if(!x){status.textContent=tr('No match · edit manually','词典未收录 · 请手动补充');return}
- const sentence=x.sentences?.[0],example=[sentence?.sentence,sentence?.translation].filter(Boolean).join(' ');
- const fill=(t,overwrite)=>{[t.type,t.translation,example].forEach((v,i)=>{if(v&&(overwrite||!fields[i+1].value)){fields[i+1].value=v.trim();auto[i]=fields[i+1].value}});enabled.checked=false;update()};
- if(x.translations?.length&&!fields[2].value)fill(x.translations[0],false);
- for(const t of x.translations||[])action(status,(t.type||'')+' '+t.translation,()=>fill(t,true))
- }catch{dictionary=null;status.textContent=tr('Dictionary offline','词典不可用，请手填')}
- }
- let timer;const auto=[];
- function changed(){
- clearTimeout(timer);auto.forEach((v,i)=>{if(fields[i+1].value===v)fields[i+1].value=''});auto.length=0;
- status.replaceChildren();enabled.checked=false;update();timer=setTimeout(lookup,350)
- }
- fields[0].oninput=changed;fields[0].onchange=()=>{clearTimeout(timer);lookup()};action(card,tr('Dictionary','查词'),lookup);if(fields[0].value)lookup()
 }

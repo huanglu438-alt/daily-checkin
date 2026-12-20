@@ -1,6 +1,6 @@
 {
-  "name": "每日打卡与学习档案",
-  "short_name": "每日打卡",
+  "name": "IELTS Studio",
+  "short_name": "IELTS Studio",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f7f6f2",
