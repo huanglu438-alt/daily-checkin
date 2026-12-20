@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f6f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="每日打卡"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg"><title>每日打卡与学习档案</title><style>
-:root{--bg:#FFF8F1;--ink:#604B43;--muted:#A99589;--line:#F2E5DA;--green:#D98770;--orange:#E9AD62;--red:#D98A91}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Arial Rounded MT Bold","Nunito","Trebuchet MS","PingFang SC","Hiragino Maru Gothic ProN",sans-serif;padding:env(safe-area-inset-top) 15px calc(24px + env(safe-area-inset-bottom))}.app{width:100%;max-width:390px;margin:0 auto}.head{padding:18px 3px 13px;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:700}.title{font-size:21px;font-weight:750;margin-top:4px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.leaf{width:44px;height:44px;border-radius:16px;background:#FBE8DC;display:grid;place-items:center;font-size:22px}.card{background:#fff;border:1px solid #e7ebe3;border-radius:20px;padding:13px;margin-bottom:12px;box-shadow:0 7px 22px #4655450b}.calhead,.taskhead{display:flex;justify-content:space-between;align-items:center}.month{font-size:17px;font-weight:700}.arrows{display:flex;gap:7px}.arrows button{border:0;background:#FFF0E5;border-radius:11px;width:34px;height:34px;font-size:20px;color:#A86F5D}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.weekday{text-align:center;color:#B9A69B;font-size:10px;padding:9px 0 5px}.date{height:38px;border:0;background:transparent;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink)}.date.selected{background:#FCE9DE;box-shadow:inset 0 0 0 1px #F3D2C2}.date.today .num{font-weight:800;color:#C77860}.date.out{opacity:.22}.date.future{opacity:.65}.dot{width:6px;height:6px;border-radius:50%;background:transparent}.date.done .dot{background:var(--green)}.date.partial .dot{background:var(--orange)}.date.empty .dot{background:var(--red)}.legend{display:flex;justify-content:center;gap:11px;color:#929b94;font-size:9px;margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}.bloom{display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#FFF2E9,#FFF8F0);border:1px solid #F5E5D9;border-radius:15px;padding:10px 12px;margin:7px 0 9px}.bloom-emoji{font-size:25px;line-height:1}.bloom b{display:block;font-size:12px;color:#9B6C5B}.bloom span{display:block;font-size:10px;color:#B39788;margin-top:2px}.weekflowers{display:flex;justify-content:space-between;gap:5px;margin-top:13px;padding:10px 9px;background:#FFFAF5;border:1px solid #F5E6DA;border-radius:14px}.weekflower{flex:1;text-align:center;color:#B39788;font-size:9px}.weekflower i{display:block;width:20px;height:20px;margin:0 auto 4px;border-radius:50%;background:#F7EAE0;color:#C9826C;font-style:normal;line-height:20px;font-size:12px}.taskdate{font-size:18px;font-weight:750}.pct{font-size:19px;font-weight:750;color:var(--green)}.track{height:6px;background:#F7EDE5;border-radius:8px;margin:14px 0 7px;overflow:hidden}.fill{height:100%;background:#D98770;border-radius:8px}.task{display:flex;gap:11px;align-items:center;padding:13px 2px;border-bottom:1px solid #f0f1ed}.task:last-child{border:0}.task input{appearance:none;width:21px;height:21px;border:1.5px solid #d8ded6;border-radius:7px;margin:0;flex:none}.task input:checked{background:#D98770;border-color:#D98770}.task input:checked:after{content:"✓";display:block;color:white;text-align:center;line-height:19px}.task label{flex:1;font-size:14px}.task.checked label{color:#BDA99E;text-decoration:line-through}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:1px solid var(--line);background:#fafbf8;color:#987567;border-radius:12px;padding:9px 12px;font-size:12px}.addrow{display:flex;gap:7px;margin-top:10px}.addrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px}.addrow button{background:#D98770;color:white;border:0;border-radius:11px;padding:0 14px}.summary{position:relative;overflow:hidden;background:linear-gradient(145deg,#FBE5D7 0%,#FFF0D9 52%,#F8E3E5 100%);border:1px solid #F0DED2;border-radius:21px;padding:16px;margin:14px 0 12px;box-shadow:0 8px 22px #4655450a}.sumtitle{font-size:16px;font-weight:750}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}.stat{background:#FFFCF8D9;border:1px solid #FFFFFF;border-radius:13px;padding:11px}.stat b{font-size:21px;color:#C77C65}.stat span{display:block;font-size:11px;color:#A88F82}.foot{font-size:9px;color:#a3aaa2;text-align:center;padding:8px 4px}.empty{text-align:center;color:#BDA99E;padding:25px}.hidden{display:none}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f6f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="IELTS Studio"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg"><title>IELTS Studio 14.0</title><style>
+:root{--bg:#FFF8F1;--ink:#604B43;--muted:#A99589;--line:#F2E5DA;--green:#61947B;--orange:#E9AD62;--red:#D98A91}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Arial Rounded MT Bold","Nunito","Trebuchet MS","PingFang SC","Hiragino Maru Gothic ProN",sans-serif;padding:env(safe-area-inset-top) 15px calc(24px + env(safe-area-inset-bottom))}.app{width:100%;max-width:390px;margin:0 auto}.head{padding:18px 3px 13px;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:700}.title{font-size:21px;font-weight:750;margin-top:4px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.leaf{width:44px;height:44px;border-radius:16px;background:#FBE8DC;display:grid;place-items:center;font-size:22px}.card{background:#fff;border:1px solid #e7ebe3;border-radius:20px;padding:13px;margin-bottom:12px;box-shadow:0 7px 22px #4655450b}.calhead,.taskhead{display:flex;justify-content:space-between;align-items:center}.month{font-size:17px;font-weight:700}.arrows{display:flex;gap:7px}.arrows button{border:0;background:#FFF0E5;border-radius:11px;width:34px;height:34px;font-size:20px;color:#A86F5D}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.weekday{text-align:center;color:#B9A69B;font-size:10px;padding:9px 0 5px}.date{height:38px;border:0;background:transparent;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink)}.date.selected{background:#FCE9DE;box-shadow:inset 0 0 0 1px #F3D2C2}.date.today .num{font-weight:800;color:#C77860}.date.out{opacity:.22}.date.future{opacity:.65}.dot{width:6px;height:6px;border-radius:50%;background:transparent}.date.done .dot{background:var(--green)}.date.partial .dot{background:var(--orange)}.date.empty .dot{background:var(--red)}.legend{display:flex;justify-content:center;gap:11px;color:#929b94;font-size:9px;margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}.bloom{display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#FFF2E9,#FFF8F0);border:1px solid #F5E5D9;border-radius:15px;padding:10px 12px;margin:7px 0 9px}.bloom-emoji{font-size:25px;line-height:1}.bloom b{display:block;font-size:12px;color:#9B6C5B}.bloom span{display:block;font-size:10px;color:#B39788;margin-top:2px}.weekflowers{display:flex;justify-content:space-between;gap:5px;margin-top:13px;padding:10px 9px;background:#FFFAF5;border:1px solid #F5E6DA;border-radius:14px}.weekflower{flex:1;text-align:center;color:#B39788;font-size:9px}.weekflower i{display:block;width:20px;height:20px;margin:0 auto 4px;border-radius:50%;background:#F7EAE0;color:#C9826C;font-style:normal;line-height:20px;font-size:12px}.taskdate{font-size:18px;font-weight:750}.pct{font-size:19px;font-weight:750;color:var(--green)}.track{height:6px;background:#F7EDE5;border-radius:8px;margin:14px 0 7px;overflow:hidden}.fill{height:100%;background:#61947B;border-radius:8px}.task{display:flex;gap:11px;align-items:center;padding:13px 2px;border-bottom:1px solid #f0f1ed}.task:last-child{border:0}.task input{appearance:none;width:21px;height:21px;border:1.5px solid #d8ded6;border-radius:7px;margin:0;flex:none}.task input:checked{background:#61947B;border-color:#61947B}.task input:checked:after{content:"✓";display:block;color:white;text-align:center;line-height:19px}.task label{flex:1;font-size:14px}.task.checked label{color:#BDA99E;text-decoration:line-through}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:1px solid var(--line);background:#fafbf8;color:#987567;border-radius:12px;padding:9px 12px;font-size:12px}.addrow{display:flex;gap:7px;margin-top:10px}.addrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px}.addrow button{background:#61947B;color:white;border:0;border-radius:11px;padding:0 14px}.summary{position:relative;overflow:hidden;background:linear-gradient(145deg,#FBE5D7 0%,#FFF0D9 52%,#F8E3E5 100%);border:1px solid #F0DED2;border-radius:21px;padding:16px;margin:14px 0 12px;box-shadow:0 8px 22px #4655450a}.sumtitle{font-size:16px;font-weight:750}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}.stat{background:#FFFCF8D9;border:1px solid #FFFFFF;border-radius:13px;padding:11px}.stat b{font-size:21px;color:#C77C65}.stat span{display:block;font-size:11px;color:#A88F82}.foot{font-size:9px;color:#a3aaa2;text-align:center;padding:8px 4px}.empty{text-align:center;color:#BDA99E;padding:25px}.hidden{display:none}
 
 /* Warm, airy habit-app redesign inspired by the user's reference */
 :root{--bg:#F4F3F1;--ink:#292725;--muted:#96918D;--line:#EEEAE6;--green:#E98B70;--orange:#E9AD72;--red:#D98D8B}
@@ -54,12 +54,16 @@ body[data-tab="home"] #learnPanel,body[data-tab="home"] #mePanel{display:none}
 .bottom-nav>.nav-add strong{font-size:27px!important;line-height:1!important}
 .bottom-nav>.nav-add span{font-size:9px!important;color:#fff!important;line-height:1!important}
 @media(max-width:360px){.bottom-nav{width:calc(100% - 16px)!important;gap:1px!important;padding:6px 4px!important}.bottom-nav>.nav-add{flex-basis:50px!important;width:50px!important;height:50px!important;max-width:50px!important}.bottom-nav>button span{font-size:9px!important}}
-</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
-<section class="card"><div class="calhead"><b class="month" id="month"></b><div class="arrows"><button id="prev">‹</button><button id="next">›</button></div></div><div class="grid" id="weekdays"></div><div class="grid" id="days"></div><div class="legend"><span><i style="background:#D98770"></i>全部完成</span><span><i style="background:#E9AD62"></i>部分完成</span><span><i style="background:#D98A91"></i>还没开始</span></div></section>
+#entry input,#entry textarea{display:block;width:100%;font:inherit;font-size:16px;border:1px solid #e8dcd4;padding:11px;border-radius:12px;margin-bottom:10px}#entries p{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #eee;padding:12px 0}.task button{background:#fff4ee;color:#833f2b;border:0;border-radius:12px;min-width:36px;height:44px;font-size:20px}.task label{flex:1;min-width:0;overflow-wrap:anywhere}.task{gap:5px}.task input{flex-shrink:0}html,body,button,input,textarea,select,summary{touch-action:manipulation}input,textarea,select{font-size:16px!important;min-width:0;max-width:100%}body[data-tab=insights] main,body[data-tab=journal] main{display:none}body[data-tab=insights] #analytics,body[data-tab=journal] #journal{display:block}
+[hidden]{display:none!important}.date.done .dot{background:#468067}.date.done:not(.selected){background:#dceee2}.date.empty .dot{background:#c14e4a}
+.pct{width:72px;height:72px;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 79%,transparent 81%),conic-gradient(#dc795e var(--arc),#f7ebe4 0);font-size:16px;border-radius:50%}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tiles strong{display:block;font-size:24px;color:#ad553f}
+.studio input,.studio textarea,.studio select{width:100%;display:block;margin:6px 0 14px;padding:12px;background:#fffaf7;border:1px solid #ead9cb;color:#473831;border-radius:14px}.studio textarea{min-height:110px}.studio img{width:100%;border-radius:16px}summary{padding:14px 0;cursor:pointer}details{border-bottom:1px solid #efdfd5}.studio p{white-space:pre-wrap}.tab-panel{overflow-wrap:anywhere}.studio .btn,dialog .btn{margin:4px;min-height:44px}dialog{border:0;width:min(90%,380px);background:#fffaf6;border-radius:24px}dialog::backdrop{background:#43332866}dialog .btn{display:block;width:95%;text-align:left}.bottom-nav>button span{font-size:11px!important}.learn-tile b{font-size:16px}.tab-panel{padding-bottom:env(safe-area-inset-bottom)}.vocabStats{background:#fff4eb;border-radius:18px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.scanPick{display:flex;gap:10px}.scanPick label{flex:1;position:relative;overflow:hidden;text-align:center;padding:14px 0;border-radius:16px;background:#fce0cf;color:#693821;font-weight:600}.scanPick input{position:absolute;inset:0;opacity:0;margin:0;height:100%}.studio .candidate{background:#fff9f4;padding:12px;border-radius:14px;margin:10px 0}.candidate b{color:#a4412e;display:block}.studio .candidate input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:4px;vertical-align:middle}.studio #previews img{max-height:340px;object-fit:contain}.studio summary{min-height:44px}.studio #dailyWords .btn{min-height:44px}#scanBox p{line-height:1.5;font-size:14px}.candidate.uncertain{border:2px solid #ba3846}.uncertain strong{color:#a31629}.candidate label{display:block;padding:8px 0}.candidate small{display:block}.photoFrame{max-height:360px;overflow:auto}.photoFrame img{display:block}#scanState{overflow-wrap:anywhere}.reviewDeck .flip{display:block;width:100%;min-height:220px;font:600 22px/1.6 system-ui;border:none;border-radius:22px;color:#563d34;background:#fff1df;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;margin:14px auto}.reviewDeck .ratings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.reviewDeck .btn{width:auto;text-align:center}.reviewDeck small{font-size:15px}.studio .two input{display:inline;width:20px;height:20px;vertical-align:middle}.studio .candidate button{max-width:100%;overflow-wrap:anywhere}#startReview{display:block;width:100%;background:#aa513b;color:white}#startReview:disabled{opacity:.5}body{touch-action:manipulation}audio,.studio form,.studio details,.studio label,.studio select{max-width:100%;min-width:0}.studio summary,.studio p,#planner{overflow-wrap:anywhere}.studio p{white-space:pre-line}#planner button,.studio button{min-height:44px;margin:4px 2px}.studio textarea,.studio input,.studio select{font-size:16px}.studio form[hidden]{display:none!important}</style></head><body><main class="app"><header class="head"><div><div class="eyebrow">IELTS STUDIO · 14.0</div><div class="title" id="appTitle">Daily Check-in & Learning Journal</div><div class="sub" id="appSubtitle">Small steps, meaningful progress.</div></div><button class="lang-switch" id="langSwitch" type="button">EN <span>·</span> 中文</button><div class="leaf">🌿</div></header>
+<section class="card"><div class="calhead"><b class="month" id="month"></b><div class="arrows"><button id="prev">‹</button><button id="next">›</button></div></div><div class="grid" id="weekdays"></div><div class="grid" id="days"></div><div class="legend"><span><i style="background:#61947B"></i>全部完成</span><span><i style="background:#E9AD62"></i>部分完成</span><span><i style="background:#D98A91"></i>还没开始</span></div></section>
 <section class="card"><div class="taskhead"><div><div class="taskdate" id="dayTitle"></div><div class="sub" id="dayMeta"></div></div><div class="pct" id="pct">0%</div></div><div class="track"><div class="fill" id="fill" style="width:0"></div></div><div class="bloom"><div class="bloom-emoji" id="bloomEmoji">🌱</div><div><b id="bloomLabel">Today’s progress</b><span id="bloomText">完成一项任务，让小花长大一点。</span></div></div><div id="list"></div><div class="actions"><button class="btn" id="toggleAdd">＋ 添加任务</button><button class="btn" id="export">导出备份</button></div><div class="addrow hidden" id="addrow"><input id="newtask" placeholder="输入当天任务"><button id="add">添加</button></div></section>
 <section class="summary"><div class="sumtitle" id="sumTitle">Weekly Summary</div><div class="sub" id="range"></div><div class="stats"><div class="stat"><b id="daysdone">0/7</b><span data-stat="fullDays">Fully completed days</span></div><div class="stat"><b id="tasksdone">0</b><span data-stat="completedTasks">Tasks completed</span></div><div class="stat"><b id="total">0</b><span data-stat="totalTasks">Total tasks</span></div><div class="stat"><b id="rate">0%</b><span data-stat="completion">Completion rate</span></div></div><div class="weekflowers" id="weekflowers"></div></section><div class="foot" id="footNote">Check-in data is stored in this browser · Export backups regularly</div></main><nav class="bottom-nav" aria-label="主导航">
 <button class="active" id="navHome"><strong>⌂</strong><span>首页</span></button>
-<button id="navCalendar"><strong>▦</strong><span>日历</span></button>
+<button id="navInsights"><strong>▦</strong><span>日历</span></button>
 <button class="nav-add" id="navAdd" aria-label="添加任务"><strong>＋</strong><span id="navAddLabel">Add</span></button>
 <button id="navLearn"><strong>✿</strong><span>学习</span></button>
 <button id="navMe"><strong>♡</strong><span>我的</span></button>
@@ -71,54 +75,785 @@ body[data-tab="home"] #learnPanel,body[data-tab="home"] #mePanel{display:none}
 <button class="learn-tile" id="openSpeaking"><span>🎙️</span><b>Speaking Studio</b><small>季度题库 · 素材库 · 录音与反馈</small></button>
 <button class="learn-tile" id="openReading"><span>📝</span><b>阅读与写作</b><small>真题记录 · 作文练习 · 错题整理</small></button>
 <button class="learn-tile" id="openListening"><span>🎧</span><b>听力训练</b><small>精听进度 · 真题成绩</small></button>
-</div>
+<button class="learn-tile" id="openWriting"><span>✎</span><b>Writing</b><small></small></button></div>
 <div class="card"><b id="learningPlan">More learning tools are on the way. Your check-in records stay safe.</b></div>
 </section>
-<section class="tab-panel hidden" id="mePanel">
+<section class="tab-panel hidden" id="mePanel"><div class="card" id="release14"></div>
 <div class="panel-head"><div><div class="eyebrow">YOUR LEARNING PROFILE</div><div class="title" id="profileTitle">Learning Profile</div><div class="sub" id="profileSubtitle">Every practice session is part of your progress.</div></div><div class="leaf">♡</div></div>
 <div class="card"><div class="sumtitle" id="profileDataTitle">Learning Analytics</div><div class="stats"><div class="stat"><b id="profileDays">0</b><span data-stat="fullDays">Fully completed days</span></div><div class="stat"><b id="profileTasks">0</b><span data-stat="completedTasks">Tasks completed</span></div><div class="stat"><b id="profileRate">0%</b><span data-stat="completion">Completion rate</span></div><div class="stat"><b id="profileStreak">0</b><span data-stat="streak">Current streak</span></div></div></div>
 <div class="card"><div class="sumtitle" id="profileSettingsTitle">Data & Settings</div><div class="profile-actions"><button class="btn" id="profileExport">Export learning backup</button><button class="btn" id="profileImport"><span id="profileRestore">Restore backup</span></button><input type="file" id="importFile" accept="application/json" hidden></div><p class="sub" id="backupNote">Export a backup regularly to protect your records.</p></div>
 </section>
-<script>
+<section class="tab-panel hidden" id="analytics"></section><section class="tab-panel hidden" id="journal"></section><dialog id="quick"></dialog><script src="./studio.js"></script><script>
 
-let lang=localStorage.getItem('daily-checkin-language')||'en';
+let lang='en';
+try { if(localStorage.getItem('daily-checkin-language')==='zh') lang='zh' } catch {}
 const L={
 en:{app:'Daily Check-in & Learning Journal',tag:'YOUR DAILY RHYTHM',subtitle:'Small steps, meaningful progress.',home:'Home',calendar:'Calendar',add:'Add',learn:'Study',me:'Profile',legendDone:'Completed',legendPartial:'In progress',legendEmpty:'Not started',garden:'Today’s progress',emptyTask:'No tasks planned for this day yet.',today:'Today',history:'Past day',planned:'Planned day',addTask:'＋ Add task',export:'Export backup',add:'Add',foot:'Check-in data is stored in this browser · Export backups regularly',profileExport:'Export learning backup',week:'Weekly Summary',fullDays:'Fully completed days',completedTasks:'Tasks completed',totalTasks:'Total tasks',completion:'Completion rate',studyTitle:'Study Space',studySub:'Turn daily practice into visible progress.',words:'Vocabulary',wordsSub:'Photo capture · Repeated-word tracking · Review',speaking:'Speaking Studio',speakingSub:'Quarterly topics · Story bank · Recordings & feedback',reading:'Reading & Writing',readingSub:'Practice tests · Writing · Error review',listening:'Listening',listeningSub:'Focused listening · Test scores',plan:'More learning tools are on the way. Your check-in records stay safe.',profileTitle:'Learning Profile',profileSub:'Every practice session is part of your progress.',data:'Learning Analytics',streak:'Fully completed days',settings:'Data & Settings',restore:'Restore backup',backupNote:'Export a backup regularly to protect your records.',confirm:'Importing a backup will replace the check-in data on this device. Export your current data first. Continue?',badFile:'Could not read this backup file. Please check that it was exported from this app.',wordsAlert:'Vocabulary tools are coming soon. Your daily check-ins are not affected.',speakingAlert:'Speaking Studio is being built: quarterly question banks, story groups, recording history and detailed feedback.',readingAlert:'Reading and writing records are coming soon.',listeningAlert:'Listening practice records are coming soon.',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],weekdays:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],flowers:['Fri','Sat','Sun','Mon','Tue','Wed','Thu'],bloom0:'Start with one small task today.',bloom1:'A little progress — your flower is growing.',bloom2:'You’re making lovely progress. Keep going.',bloom3:'You’re almost there. Keep your rhythm.',bloom4:'All done! Your little garden is in full bloom!',monthFmt:(y,m)=>new Date(y,m-1,1).toLocaleDateString('en',{month:'long',year:'numeric'})},
 zh:{app:'每日打卡与学习档案',tag:'YOUR DAILY RHYTHM',subtitle:'慢慢积累，也是在向前。',home:'首页',calendar:'日历',add:'添加',learn:'学习',me:'我的',legendDone:'全部完成',legendPartial:'部分完成',legendEmpty:'还没开始',garden:'今日小花园',emptyTask:'这一天还没有安排任务。',today:'今天',history:'历史记录',planned:'计划任务',addTask:'＋ 添加任务',export:'导出备份',add:'添加',foot:'打卡数据保存在当前设备 Safari · 请定期导出备份',profileExport:'导出学习备份',week:'每周总结',fullDays:'完整打卡天数',completedTasks:'已完成任务',totalTasks:'本轮任务总数',completion:'任务完成率',studyTitle:'学习空间',studySub:'把每天的积累，变成看得见的进步。',words:'智能单词本',wordsSub:'照片识别 · 重复词追踪 · 滚动复习',speaking:'口语工作室',speakingSub:'季度题库 · 素材库 · 录音与反馈',reading:'阅读与写作',readingSub:'真题记录 · 作文练习 · 错题整理',listening:'听力训练',listeningSub:'精听进度 · 真题成绩',plan:'更多学习工具正在规划中。你的每日打卡记录会继续保留。',profileTitle:'我的学习档案',profileSub:'每一次练习，都是成长的记录。',data:'学习数据分析',streak:'完整打卡天数',settings:'数据与设置',restore:'恢复备份',backupNote:'建议定期导出备份，避免清理浏览器数据时丢失记录。',confirm:'导入备份会替换当前设备上的打卡数据，建议先导出当前数据。确定继续吗？',badFile:'无法读取备份文件，请检查文件是否来自本 App。',wordsAlert:'智能单词本正在规划中，现阶段不会影响你的每日打卡记录。',speakingAlert:'Speaking Studio 正在规划中：季度题库、素材归属、录音历史和逐项评分反馈。',readingAlert:'阅读与写作档案将在后续版本加入。',listeningAlert:'听力训练档案将在后续版本加入。',days:['日','一','二','三','四','五','六'],weekdays:['一','二','三','四','五','六','日'],flowers:['五','六','日','一','二','三','四'],bloom0:'先给这一天安排一点小目标吧。',bloom1:'做得很好，小花正在慢慢长大。',bloom2:'已经完成大半啦，继续保持自己的节奏。',bloom3:'今天的任务全部完成啦，小花开满了！',bloom4:'完成一项任务，让小花长大一点。',monthFmt:(y,m)=>y+'年'+m+'月'}}
 ;
 function applyLanguage(){
- const t=L[lang];document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t.app;
- $('appTitle').textContent=t.app;$('appSubtitle').textContent=t.subtitle;
- $('navHome').querySelector('span').textContent=t.home;$('navCalendar').querySelector('span').textContent=t.calendar;$('navLearn').querySelector('span').textContent=t.learn;$('navMe').querySelector('span').textContent=t.me;$('navAdd').setAttribute('aria-label',t.add);$('navAddLabel').textContent=t.add;
+ $('release14').innerHTML='<b>IELTS Studio · 14.0</b><p>'+tr('ChatGPT Direct Connection · Pending activation. This version keeps records on your device. Paste prepared vocabulary and questions in Study.','ChatGPT 直连待启用。学习记录保存在本机。可在学习模块粘贴整理好的单词和题目。')+'</p>';
+ const t=L[lang];document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title='IELTS Studio 14.0';
+ $('appTitle').textContent='IELTS Studio';$('appSubtitle').textContent=t.subtitle;
+ $('navHome').querySelector('span').textContent=t.home;$('navInsights').querySelector('span').textContent=t.calendar;$('navLearn').querySelector('span').textContent=t.learn;$('navMe').querySelector('span').textContent=t.me;$('navAdd').setAttribute('aria-label',t.add);$('navAddLabel').textContent=t.add;
  $('langSwitch').innerHTML=lang==='en'?'EN <span>·</span> 中文':'EN <span>·</span> 中文';$('langSwitch').classList.toggle('is-zh',lang==='zh');
- document.querySelector('.legend').innerHTML='<span><i style="background:#D98770"></i>'+t.legendDone+'</span><span><i style="background:#E9AD62"></i>'+t.legendPartial+'</span><span><i style="background:#D98A91"></i>'+t.legendEmpty+'</span>';
+ document.querySelector('.legend').innerHTML='<span><i style="background:#61947B"></i>'+t.legendDone+'</span><span><i style="background:#E9AD62"></i>'+t.legendPartial+'</span><span><i style="background:#D98A91"></i>'+t.legendEmpty+'</span>';
  $('bloomLabel').textContent=t.garden;$('toggleAdd').textContent=t.addTask;$('export').textContent=t.export;$('profileExport').textContent=t.profileExport;$('footNote').textContent=t.foot;$('sumTitle').textContent=t.week;
  document.querySelectorAll('[data-stat]').forEach(el=>el.textContent=t[el.dataset.stat]);
  $('learnTitle').textContent=t.studyTitle;$('learnSubtitle').textContent=t.studySub;$('profileTitle').textContent=t.profileTitle;$('profileSubtitle').textContent=t.profileSub;$('profileDataTitle').textContent=t.data;$('profileSettingsTitle').textContent=t.settings;$('profileRestore').textContent=t.restore;$('backupNote').textContent=t.backupNote;$('learningPlan').textContent=t.plan;
  const tiles=[['words','wordsSub'],['speaking','speakingSub'],['reading','readingSub'],['listening','listeningSub']];tiles.forEach((a,i)=>{let el=document.querySelectorAll('.learn-tile')[i];el.querySelector('b').textContent=t[a[0]];el.querySelector('small').textContent=t[a[1]]});
  $('weekdays').innerHTML=t.weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('');
  $('langSwitch').setAttribute('aria-label',lang==='en'?'Switch language':'切换语言');
- cal();day();summary();
+ cal();day();summary();calendarExtras();study();
 }
 
-const TODAY='2026-12-19',KEY='daily-checkin-v1',START='2026-12-18',initial={'2026-12-18':['精听：剑雅11 Test 1 Part 1','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第1页','复习上周单词书和自记错题词汇'],'2026-12-19':['精听：剑雅11 Test 1 Part 2','记录不会的单词','背诵不会的单词','阅读1篇（老师的方法及段意总结）','整理阅读不会的单词','情景英语①（老师提供材料）'],'2026-12-20':['精听：剑雅11 Test 1 Part 3','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第2页','复习自记生词'],'2026-12-21':['精听：剑雅11 Test 1 Part 4','记录不会的单词','背诵不会的单词','阅读1篇（老师的方法及段意总结）','整理阅读不会的单词','情景英语②（老师提供材料）','单词书：第3页'],'2026-12-22':['精听：剑雅8 Test 1 Part 1','记录不会的单词','背诵不会的单词','完成1篇自选小作文','单词书：第4页'],'2026-12-23':['精听：剑雅8 Test 1 Part 2','记录不会的单词','背诵不会的单词','剑雅完整听力真题1套（本轮唯一一套）','情景英语③（老师提供材料）','单词书：第5页','复习上周词汇'],'2026-12-24':['精听：剑雅8 Test 1 Part 3','记录不会的单词','背诵不会的单词','复习本轮阅读和听力生词','本轮总结与下轮计划']};
-let data;try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!data)data={tasks:initial,checked:{},selected:TODAY};let selected=data.selected||TODAY,month=selected.slice(0,7);const $=x=>document.getElementById(x),pad=x=>String(x).padStart(2,'0'),save=()=>{data.selected=selected;localStorage.setItem(KEY,JSON.stringify(data))};
+const bj=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
+const shift=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+86400000*n).toISOString().slice(0,10);
+const week=k=>shift(k,-((new Date(k+'T00:00:00Z').getUTCDay()+2)%7));
+let TODAY=studyDay();
+const KEY='daily-checkin-v1',initial={};
+const validDate=k=>typeof k==='string' && /^\d{4}-\d\d-\d\d$/.test(k) &&
+  Number.isFinite(Date.parse(k)) && new Date(k).toISOString().slice(0,10)===k;
+function validMap(map,type){
+  return map && typeof map==='object' && !Array.isArray(map) &&
+    Object.entries(map).every(([key,list])=>validDate(key) && Array.isArray(list) &&
+      list.every(v=>typeof v===type || (type==='boolean' && v===null)));
+}
+function validBackup(value){
+  return verifyExtra(value) && (value?.study===undefined || (Array.isArray(value.study)&&value.study.every(x=>x&&['Words','Reading','Listening','Speaking','Writing','Journal'].includes(x.module)&&validDate(x.date)&&typeof x.topic==='string'&&typeof x.notes==='string'))) && validMap(value?.tasks,'string') && validMap(value.checked,'boolean') &&
+    (value.selected==null || validDate(value.selected));
+}
+function warnStorage(){
+  if(document.getElementById('storageWarning'))return;
+  const box=document.createElement('div');
+  box.id='storageWarning';
+  box.setAttribute('role','alert');
+  box.textContent='Temporary view. Changes are not saved. Export original data before restoring. 临时视图，修改不会保存。恢复前请导出原数据。';
+  if(raw!==null){
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+    link.download='original-checkin.json';
+    link.textContent=' Export original / 导出原数据';
+    box.append(link);
+  }
+  document.body.prepend(box);
+}
+let data,raw=null,locked=false;
+try {
+  raw=localStorage.getItem(KEY);
+  data=raw===null?{tasks:initial,checked:{},selected:TODAY}:JSON.parse(raw);
+  if(!validBackup(data))throw Error('Invalid saved data');
+} catch {
+  locked=true;
+  data={tasks:validMap(data?.tasks,'string')?data.tasks:{},checked:validMap(data?.checked,'boolean')?data.checked:{},selected:validDate(data?.selected)?data.selected:TODAY};
+  warnStorage();
+}
+let selected=TODAY,month=selected.slice(0,7);
+const $=x=>document.getElementById(x),pad=x=>String(x).padStart(2,'0');
+function save(){
+ if(!ready14)return;
+  data.selected=selected;
+  if(locked)return;
+  try {
+    const current=localStorage.getItem(KEY);
+    if(current!==raw){raw=current;throw Error('Storage changed in another window')}
+    const next=JSON.stringify(data);
+    localStorage.setItem(KEY,next);
+    raw=next;mirror(raw);
+  }
+  catch {locked=true;warnStorage()}
+}
 function status(k){let a=data.tasks[k]||[],c=data.checked[k]||[],n=c.filter(Boolean).length;return !a.length?'none':!n?'empty':n===a.length?'done':'partial'}
-function cal(){let [y,m]=month.split('-').map(Number);$('month').textContent=L[lang].monthFmt(y,m);$('weekdays').innerHTML=L[lang].weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('');let first=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate(),html='';for(let i=0;i<first;i++)html+='<span aria-hidden="true"></span>';for(let d=1;d<=n;d++){let k=y+'-'+pad(m)+'-'+pad(d),st=status(k);html+=`<button class="date ${k===selected?'selected':''} ${k===TODAY?'today':''} ${k>TODAY?'future':''} ${st!=='none'&&k<=TODAY?st:''}" data-k="${k}"><span class="num">${d}</span><i class="dot"></i></button>`}$('days').innerHTML=html;$('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.k;month=selected.slice(0,7);save();render()})}
+function cal(){let [y,m]=month.split('-').map(Number);$('month').textContent=L[lang].monthFmt(y,m);$('weekdays').innerHTML=L[lang].weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('');let first=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate(),html='';for(let i=0;i<first;i++)html+='<span aria-hidden="true"></span>';for(let d=1;d<=n;d++){let k=y+'-'+pad(m)+'-'+pad(d),st=status(k);html+=`<button class="date ${k===selected?'selected':''} ${k===TODAY?'today':''} ${k>TODAY?'future':''} ${st!=='none'&&true?st:''}" data-k="${k}"><span class="num">${d}</span><i class="dot"></i></button>`}$('days').innerHTML=html;$('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.k;month=selected.slice(0,7);save();render()})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function day(){let d=new Date(selected+'T12:00:00'),w=L[lang].days[d.getDay()];$('dayTitle').textContent=lang==='en'?d.toLocaleDateString('en',{month:'short',day:'numeric',weekday:'long'}):(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+w;$('dayMeta').textContent=selected===TODAY?L[lang].today:selected<TODAY?L[lang].history:L[lang].planned;let a=data.tasks[selected]||[],c=data.checked[selected]||[],n=c.filter(Boolean).length,p=a.length?Math.round(n/a.length*100):0;$('pct').textContent=p+'%';$('fill').style.width=p+'%';let bloom=p===100&&a.length?'🌸':p>=60?'🌷':p>=25?'🌼':p>0?'🌱':'🌰';$('bloomEmoji').textContent=bloom;$('bloomText').textContent=!a.length?L[lang].bloom0:p===100?L[lang].bloom3:p>=60?L[lang].bloom2:p>0?L[lang].bloom1:L[lang].bloom4;$('list').innerHTML=a.length?a.map((t,i)=>`<div class="task ${c[i]?'checked':''}"><input type="checkbox" data-i="${i}" ${c[i]?'checked':''}><label>${esc(t)}</label></div>`).join('') :'<div class="empty">'+L[lang].emptyTask+'</div>';$('list').querySelectorAll('input').forEach(x=>x.onchange=()=>{let c=data.checked[selected]||[];c[+x.dataset.i]=x.checked;data.checked[selected]=c;save();render()})}
-function summary(){let keys=[];for(let i=0;i<7;i++){let d=new Date(START+'T12:00:00');d.setDate(d.getDate()+i);keys.push(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()))}let total=0,done=0,dd=0;keys.forEach(k=>{let a=data.tasks[k]||[],c=data.checked[k]||[],n=c.filter(Boolean).length;total+=a.length;done+=n;if(a.length&&n===a.length)dd++});$('range').textContent=lang==='en'?'Dec 18 — Dec 24':'12月18日 — 12月24日';$('daysdone').textContent=dd+'/7';$('tasksdone').textContent=done;$('total').textContent=total;$('rate').textContent=(total?Math.round(done/total*100):0)+'%';$('weekflowers').innerHTML=keys.map((k,i)=>{let a=data.tasks[k]||[],c=data.checked[k]||[],n=c.filter(Boolean).length,icon=a.length&&n===a.length?'✿':n>0?'·':'○';return '<div class="weekflower"><i>'+icon+'</i>'+L[lang].flowers[i]+'</div>'}).join('')}
-function render(){cal();day();summary()}$('prev').onclick=()=>{let[y,m]=month.split('-').map(Number);m--;if(!m){m=12;y--}month=y+'-'+pad(m);cal()};$('next').onclick=()=>{let[y,m]=month.split('-').map(Number);m++;if(m===13){m=1;y++}month=y+'-'+pad(m);cal()};$('toggleAdd').onclick=()=>$('addrow').classList.toggle('hidden');$('add').onclick=()=>{let v=$('newtask').value.trim();if(!v)return;(data.tasks[selected]||(data.tasks[selected]=[])).push(v);$('newtask').value='';save();render()};$('export').onclick=()=>{let a=document.createElement('a'),b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='每日打卡备份.json';a.click();URL.revokeObjectURL(a.href)};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();$('langSwitch').onclick=()=>{lang=lang==='en'?'zh':'en';localStorage.setItem('daily-checkin-language',lang);applyLanguage()};applyLanguage();function setTab(tab,id){document.body.dataset.tab=tab;document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.id===id));if(tab==='me'){let done=0,total=0,full=0,keys=Object.keys(data.tasks||{});keys.forEach(k=>{let a=data.tasks[k]||[],n=(data.checked[k]||[]).filter(Boolean).length;total+=a.length;done+=n;if(a.length&&n===a.length)full++});$('profileDays').textContent=full;$('profileTasks').textContent=done;$('profileRate').textContent=(total?Math.round(done/total*100):0)+'%';$('profileStreak').textContent=full}}
+function day(){renderDay();taskActions()}
+function renderDay(){let d=new Date(selected+'T12:00:00'),w=L[lang].days[d.getDay()];$('dayTitle').textContent=lang==='en'?d.toLocaleDateString('en',{month:'short',day:'numeric',weekday:'long'}):(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+w;$('dayMeta').textContent=selected===TODAY?L[lang].today:selected<TODAY?L[lang].history:L[lang].planned;let a=data.tasks[selected]||[],c=data.checked[selected]||[],n=c.filter(Boolean).length,p=a.length?Math.round(n/a.length*100):0;$('pct').textContent=p+'%';$('fill').style.width=p+'%';let bloom=p===100&&a.length?'🌸':p>=60?'🌷':p>=25?'🌼':p>0?'🌱':'🌰';$('bloomEmoji').textContent=bloom;$('bloomText').textContent=!a.length?L[lang].bloom0:p===100?L[lang].bloom3:p>=60?L[lang].bloom2:p>0?L[lang].bloom1:L[lang].bloom4;$('list').innerHTML=a.length?a.map((t,i)=>`<div class="task ${c[i]?'checked':''}"><input type="checkbox" data-i="${i}" ${c[i]?'checked':''}><label>${esc(t)}</label></div>`).join('') :'<div class="empty">'+L[lang].emptyTask+'</div>';$('list').querySelectorAll('input').forEach(x=>x.onchange=()=>{let c=data.checked[selected]||[];c[+x.dataset.i]=x.checked;data.checked[selected]=c;resequence();save();render()})}
+const rows=()=>(data.study||[]).filter(x=>!x.archived);
+const dates=()=>[...new Set([...Object.keys(data.tasks),...rows().flatMap(r=>[r.date,...(r.practice||[]).map(a=>a.date),...(r.reviews||[]).map(a=>a.date)])])].sort();
+function stats(keys){
+ let total=0,done=0,days=0,full=0;
+ for(const k of keys){
+  const a=data.tasks[k]||[],n=a.filter((_,i)=>data.checked[k]?.[i]).length;
+  done+=n;total+=a.length;
+  if(n||rows().some(x=>x.date===k&&x.module!=='Speaking'||x.date===k&&x.notes||x.practice?.some(a=>a.date===k)))days++;
+  if(n&&n===a.length)full++;
+ }
+ return {total,done,days,full,rate:total?Math.round(done*100/total)+'%':'—'};
+}
+function streak(){
+ let k=TODAY,n=0;
+ if(!stats([k]).days)k=shift(k,-1);
+ while(stats([k]).days){n++;k=shift(k,-1)}
+ return n;
+}
+function summary(){
+ const keys=Array.from({length:7},(_,i)=>shift(week(selected),i)),s=stats(keys);
+ $('range').textContent=keys[0]+' — '+keys[6];
+ $('daysdone').textContent=s.full+'/7';$('tasksdone').textContent=s.done;
+ $('total').textContent=s.total;$('rate').textContent=s.rate;
+ $('weekflowers').innerHTML=keys.map(k=>'<div class="weekflower"><i>'+({done:'✿',partial:'◐',empty:'○',none:'–'})[status(k)]+'</i>'+k.slice(8)+'</div>').join('');
+ const dayStats=stats([selected]);
+ $('pct').style.setProperty('--arc',dayStats.rate==='—'?'0%':dayStats.rate);
+ $('dayMeta').textContent+=' · '+dayStats.done+'/'+dayStats.total;
+ $('appTitle').textContent='IELTS Studio';document.title='IELTS Studio 14.0';
+ $('navInsights').querySelector('span').textContent=tr('Insights','分析');
+ $('add').textContent=tr('Add','添加');$('newtask').placeholder=tr('New task','新增任务');
+}
+function chart(m,list){
+ const a=list.filter(x=>x.module===m&&Number.isFinite(x.correct)&&x.total>0).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!a.length)return '<p>'+tr('No test results yet','暂无真题成绩')+'</p>';
+ const points=a.map((x,i)=>[10+280*i/Math.max(1,a.length-1),86-78*x.correct/x.total]);
+ return '<svg viewBox="0 0 300 95"><path d="M10 86H290" stroke="#eadbd0"/><polyline fill="none" stroke="#cc7052" stroke-width="3" points="'+points.join(' ')+'"/>'+points.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#8c5037"/>').join('')+'</svg>'+a.map(x=>x.date+' · '+x.correct+'/'+x.total).join('<br>');
+}
+function insights(){
+ const all=dates().filter(k=>k<=TODAY),s=stats(all),w=stats(all.filter(k=>week(k)===week(TODAY))),mo=stats(all.filter(k=>k.startsWith(TODAY.slice(0,7))));
+ const list=rows().filter(x=>x.date<=TODAY);
+ const count=(a,m)=>m==='Speaking'?a.filter(x=>x.module===m).reduce((n,x)=>n+(x.practice?.length||Number(!!x.notes)),0):a.filter(x=>x.module===m).length;
+ const history=key=>[...new Set(all.map(key))].reverse().map(k=>{
+ const group=all.filter(d=>key(d)===k),g=stats(group),a=list.filter(x=>group.includes(x.date));
+ return '<details><summary>'+k+' · '+g.days+tr(' days',' 天')+' · '+g.done+'/'+g.total+' · '+g.rate+'</summary>'+['Words','Speaking','Reading','Writing','Listening'].map(m=>m+' '+count(a,m)).join(' · ')+'<p>'+group.map(d=>d+'<br>'+(data.tasks[d]||[]).map((t,i)=>(data.checked[d]?.[i]?'✓ ':'○ ')+esc(t)).join('<br>')).join('<br>')+'</p></details>'
+ }).join('')||'—';
+ $('analytics').innerHTML='<h1>Insights</h1><div class="card tiles">'+[[s.days,tr('Study days','学习天数')],[streak(),tr('Streak','连续学习')],[s.done,tr('Completed','完成任务')],[s.rate,tr('Overall','完成率')],[w.rate,tr('This week','本周')],[mo.rate,tr('This month','本月')]].map(([v,k])=>'<div><strong>'+v+'</strong>'+k+'</div>').join('')+'</div>'+['Listening','Reading'].map(m=>'<div class="card"><b>'+m+' · '+tr('Accuracy','正确率')+'</b>'+chart(m,list)+'</div>').join('')+'<div class="card">'+['Writing','Speaking'].map(m=>'<details><summary>'+m+' · '+count(list,m)+'</summary>'+list.filter(x=>x.module===m&&(x.notes||x.practice?.length)).map(x=>x.date+' · '+esc(x.topic)).join('<br>')+'</details>').join('')+'</div>'+[[week,tr('Weeks · Friday start','周报 · 周五起')],[k=>k.slice(0,7),tr('Months','月报')],[k=>k,tr('Daily history','每日历史')]].map(([f,t])=>'<div class="card"><b>'+t+'</b>'+history(f)+'</div>').join('');
+ moreInsights()
+}
+function refreshDate(){
+ if(!ready14)return;
+ const now=studyDay();if(now===TODAY)return;
+ if(selected===TODAY){selected=now;month=now.slice(0,7)}
+ TODAY=now;planToday();render();if(active===0&&document.body.dataset.tab==='learn'&&!document.querySelector('.reviewDeck')&&!$('previews')?.children.length)study();if(document.body.dataset.tab==='insights')insights()
+}
+addEventListener('pageshow',refreshDate);document.addEventListener('visibilitychange',refreshDate);setInterval(refreshDate,1000);
+function render(){cal();day();summary();calendarExtras()}$('prev').onclick=()=>{let[y,m]=month.split('-').map(Number);m--;if(!m){m=12;y--}month=y+'-'+pad(m);cal()};$('next').onclick=()=>{let[y,m]=month.split('-').map(Number);m++;if(m===13){m=1;y++}month=y+'-'+pad(m);cal()};$('toggleAdd').onclick=()=>$('addrow').classList.toggle('hidden');$('add').onclick=()=>{let v=$('newtask').value.trim();if(!v)return;(data.tasks[selected]||(data.tasks[selected]=[])).push(v);$('newtask').value='';save();render()};$('export').onclick=()=>{let a=document.createElement('a'),b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='每日打卡备份.json';a.click();URL.revokeObjectURL(a.href)};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(e=>{state.textContent+=' · Offline unavailable / 离线不可用';console.error(e)}));$('langSwitch').onclick=()=>{lang=lang==='en'?'zh':'en';try{localStorage.setItem('daily-checkin-language',lang)}catch{};applyLanguage()};function setTab(tab,id){document.body.dataset.tab=tab;scrollTo(0,0);document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.id===id));if(tab==='me'){let done=0,total=0,full=0,keys=Object.keys(data.tasks||{});keys.forEach(k=>{let a=data.tasks[k]||[],n=(data.checked[k]||[]).filter(Boolean).length;total+=a.length;done+=n;if(a.length&&n===a.length)full++});$('profileDays').textContent=full;$('profileTasks').textContent=done;$('profileRate').textContent=(total?Math.round(done/total*100):0)+'%';$('profileStreak').textContent=streak()}}
 $('navHome').onclick=()=>setTab('home','navHome');
-$('navCalendar').onclick=()=>setTab('calendar','navCalendar');
+$('navInsights').onclick=()=>setTab('calendar','navInsights');
 $('navAdd').onclick=()=>{setTab('home','navHome');$('addrow').classList.remove('hidden');$('newtask').focus()};
 $('navLearn').onclick=()=>setTab('learn','navLearn');
 $('navMe').onclick=()=>setTab('me','navMe');
 $('profileExport').onclick=()=>$('export').click();
 $('profileImport').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let imported=JSON.parse(await file.text());if(!imported.tasks||!imported.checked)throw Error('文件格式不正确');if(confirm(L[lang].confirm)){data=imported;selected=data.selected||TODAY;month=selected.slice(0,7);save();render();setTab('home','navHome')}}catch(err){alert(L[lang].badFile)}e.target.value=''};
-$('openWords').onclick=()=>alert(L[lang].wordsAlert);
-$('openSpeaking').onclick=()=>alert(L[lang].speakingAlert);
-$('openReading').onclick=()=>alert(L[lang].readingAlert);
-$('openListening').onclick=()=>alert(L[lang].listeningAlert);
+const tr=(en,zh)=>lang==='zh'?zh:en;
+const modules=['Words','Speaking','Reading','Writing','Listening'],titles=['Vocabulary','Speaking','Reading','Writing','Listening'];
+let active=-1;
+const panel=document.createElement('article');panel.className='card studio';
+document.querySelector('.learn-grid').after(panel);
+const btn=(id,t)=>'<button type="button" class="btn" id="'+id+'">'+t+'</button>';
+function action(el,t,fn){
+ const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=t;b.onclick=fn;el.append(b)
+}
+function addRow(x){(data.study??=[]).unshift({id:crypto.randomUUID(),at:new Date().toISOString(),...x})}
+function study(){
+ const grid=document.querySelector('.learn-grid');
+ grid.hidden=active>=0;panel.hidden=active<0;
+ $('learningPlan').parentElement.hidden=true;
+ modules.forEach((m,i)=>{
+ const el=$('open'+m);el.querySelector('b').textContent=titles[i]+' Studio';
+ el.querySelector('small').textContent=rows().filter(x=>x.module===m).length+tr(' records',' 条记录')
+ });
+ if(active<0)return;
+ const m=modules[active],list=rows().filter(x=>x.module===m&&(m!=='Speaking'||!seasonFilter||x.seasons?.includes(seasonFilter)));
+ const input=(id,label,type='text',attrs='')=>'<label>'+label+'<input id="'+id+'" type="'+type+'" '+attrs+'></label>';
+ const area=(id,label)=>'<label>'+label+'<textarea id="'+id+'"></textarea></label>';
+ const select=(id,labels)=>'<select id="'+id+'">'+labels.map(t=>'<option>'+t+'</option>').join('')+'</select>';
+ const v=id=>$(id)?.value.trim()||'';
+ const result=m==='Reading'||m==='Listening';
+ panel.innerHTML=btn('back','‹ Study')+'<h2>'+titles[active]+' Studio</h2><form id="entry">'+input('date',tr('Date','日期'),'date','required value="'+TODAY+'"')+
+ (m==='Words'?area('topic',tr('Paste words · one word and meaning per line','批量粘贴 · 每行单词和释义'))+input('pos','Part of speech'):
+ m==='Speaking'?input('season',tr('Season','季度'),'text','required')+select('part',['Part 1','Part 2','Part 3'])+area('topic',tr('Questions · one per line','每行一个问题')):
+ m==='Writing'?select('kind',['Task 1','Task 2'])+input('topic',tr('Your topic','自选题目'),'text','required')+area('notes',tr('Original essay','原稿'))+area('revision',tr('Revision','修改稿'))+input('photo','Photo','file','accept="image/*"'):
+ (m==='Listening'?select('kind',['Cambridge','机经','Intensive']):'')+input('topic','Cambridge / Test / '+(m==='Reading'?'Passage':'Part'),'text','required')+input('correct','Correct','number','min="0"')+input('questionTotal','Total','number','min="1" value="40"')+input('band','Band','number','min="0" max="9" step=".5"')+input('minutes','Minutes','number','min="0" step="any"')+select('timed',['Untimed','Strict'])+area('errors',tr('Error log','错因'))+area('words',tr('New words · one per line','生词 · 每行一个'))+area('notes',m==='Reading'?tr('Paragraph summaries & notes','段意总结与笔记'):tr('Listening notes','精听笔记'))) +
+ '<button class="btn">'+tr('Confirm & save','确认保存')+'</button></form><div id="entries"></div>';
+ $('back').onclick=()=>openStudio(-1);
+ if(result){
+ $('topic').removeAttribute('required');
+ $('topic').parentElement.insertAdjacentHTML('beforebegin',input('volume',tr('Book','卷号'))+input('test','Test')+input('section',m==='Reading'?'Passage':'Part','number','min="1" max="'+(m==='Reading'?3:4)+'"')+(m==='Listening'?'<label><input type="checkbox" id="finished"> '+tr('Intensive complete','精听完成')+'</label>':''));
+ }
+ $('entry').onsubmit=async e=>{
+ e.preventDefault();if(locked)return;
+ if(result&&!v('topic'))$('topic').value=['volume','test','section'].map(v).filter(Boolean).join(' / ');
+ if(!v('topic'))return alert('Enter topic · 请填写内容');
+ const date=v('date'),topic=v('topic'),notes=v('notes'),kind=v('kind');
+ const row={module:m,date,topic,notes,kind};
+ const words=text=>text.split(/\n/).filter(x=>x.trim()).forEach(line=>{
+ const [parsed,tag,meaning]=splitLine(line);
+ addOccurrence({module:'Words',date,topic:parsed,notes:meaning,pos:v('pos')||tag})
+ });
+ if(m==='Words')words(topic);
+ if(m==='Speaking'){seasonFilter='';return importQuestions(parseBank(topic,v('part')),v('season'),date)}
+ if(m==='Writing'){
+ if(!notes&&!$('photo').files.length)return alert('Add text or photo');
+ if($('photo').files.length)row.media=await storeFile($('photo').files[0]);
+ row.revision=v('revision');addRow(row)
+ }
+ if(result){
+ Object.assign(row,{volume:v('volume'),test:v('test'),section:v('section'),minutes:v('minutes'),timed:v('timed')});
+ if(kind==='Intensive'){
+ row.finished=$('finished').checked;
+ const seq=nextPart();row.sequence=seq;
+ if(row.section&&+row.section!==seq%4+1)row.sequence=null;
+ }
+ if(kind!=='Intensive'){
+ if(!v('correct')||!v('questionTotal')||+v('correct')>+v('questionTotal'))return alert('Check correct / total');
+ if(kind==='Cambridge'&&list.some(x=>x.kind===kind&&week(x.date)===week(date)))return alert('One Cambridge test per week · 每周一套');
+ Object.assign(row,{correct:+v('correct'),total:+v('questionTotal'),band:v('band'),minutes:v('minutes'),timed:v('timed')})
+ }
+ row.errors=v('errors');row.words=v('words');words(row.words);addRow(row)
+ }
+ if(result||m==='Writing')recordDone(rows()[0]);save();study()
+ };
+ const box=$('entries');
+ if(result||m==='Writing'){
+ box.innerHTML=result?chart(m,list):trend(list);
+ const search=document.createElement('input');search.type='search';search.placeholder=tr('Filter by book, date, Band…','搜索卷号、日期、Band…');box.before(search);
+ search.oninput=()=>{for(const el of box.querySelectorAll(':scope > details'))el.hidden=!el.dataset.search.includes(search.value.toLowerCase())};
+ }
+ if(m==='Speaking')speakingHeader();
+ if(m==='Words'){vocabulary();return}
+ if(m==='Speaking'){
+ action(box,tr('New story','新增素材'),()=>{const name=prompt('Story');if(name?.trim()){(data.stories??=[]).push({id:crypto.randomUUID(),name});save();study()}});
+ }
+ function display(x,parent){
+ const el=document.createElement('details');parent.append(el);el.dataset.search=[x.topic,x.date,x.volume,x.test,x.section,x.band,x.feedback?.band].join(' ').toLowerCase();
+ archiveControl(x,el);if(m!=='Speaking')editRecord(x,el);if(m==='Writing')feedbackUI(x,el,null,study);
+ const summary=document.createElement('summary');
+ summary.textContent=[x.date,x.kind,x.part,x.topic,x.total?x.correct+'/'+x.total:'',''].filter(Boolean).join(' · ');el.prepend(summary);
+ const p=document.createElement('p');p.textContent=[x.volume,x.test,x.section,x.finished&&"✓",x.pos,x.notes,x.revision&&'Revision · '+x.revision,x.errors,x.words,x.band&&'Band '+x.band,x.minutes&&x.minutes+' min',x.timed,x.seasons?.join(' / ')].filter(Boolean).join('\n');el.append(p);
+ if(x.media)showFile(x.media,el);
+ if(m==='Writing')action(el,tr('New revision','新增修改稿'),()=>{const text=prompt('Revision',x.revision||x.notes);if(text){(x.versions??=[]).push({date:TODAY,text});x.revision=text;save();study()}});
+ for(const item of x.versions||[]){const v=document.createElement('p');v.textContent=item.date+' · '+item.text;el.append(v)}
+ if(m==='Speaking'){
+ const pick=document.createElement('select');pick.add(new Option('Unassigned',''));
+ for(const s of data.stories||[])pick.add(new Option(s.name,s.id));
+ pick.value=x.story||'';pick.onchange=()=>{x.story=pick.value;save();study()};el.append(pick);
+ action(el,tr('Log practice','记录练习'),()=>{const answer=prompt('Answer / transcript');if(answer){(x.practice??=[]).push({date:TODAY,answer});recordDone({...x,date:TODAY});save();study()}});
+ speakingDetail(x,el);
+ }
+ }
+ if(m==='Speaking'){
+ for(const story of [...(data.stories||[]),{id:'',name:'Unassigned'}]){
+ const h=document.createElement('h3');h.textContent=story.id?'Story Bank · '+story.name:story.name;box.append(h);
+ if(story.id){
+ action(box,'Edit',()=>{const name=prompt('Story',story.name);if(name){story.name=name;save();study()}});
+ action(box,'Delete',()=>{if(confirm('Move questions to Unassigned?')){speakingEntries().filter(x=>x.story===story.id).forEach(x=>x.story='');data.stories=data.stories.filter(x=>x!==story);save();study()}})
+ }
+ list.filter(x=>(x.story||'')===story.id).forEach(x=>display(x,box))
+ }
+ }else for(const x of list)display(x,box)
+}
+function addOccurrence(row){
+ const key=wordKey(row),existing=rows().find(x=>x.module==='Words'&&wordKey(x)===key);
+ const at=row.at||new Date().toISOString();
+ if(!existing){addRow({...row,at,due:studyDay()});return}
+ const {date,media,confidence,samePhoto,verified,example}=row;
+ const next={...existing,occurrences:[...(existing.occurrences||[]),{date,at,media,confidence,samePhoto,verified,example}],due:studyDay()};
+ data.study[data.study.indexOf(existing)]=next
+}
+function attachmentRows(source){
+ const visit=x=>[x,...(x.occurrences||[]).flatMap(visit),...(x.practice||[]).flatMap(visit),...(x.alternates||[]).flatMap(visit)];
+ return (source.study||[]).flatMap(visit)
+}
+function rateWord(g,i){
+ if(locked)return false;
+ const {x,log,entries}=g,day=studyDay();
+ const streak=log.slice().reverse().findIndex(a=>a.rating==='Again');
+ const growth=Math.min(16,1+(streak===-1?log.length:streak));
+ const interval=i<2?i:Math.max(1,Math.ceil([0,1,3,7][i]*growth/Math.min(4,entries.length)));
+ const due=shift(day,interval);
+ (x.reviews??=[]).push({rating:['Again','Hard','Good','Easy'][i],date:day,at:new Date().toISOString(),due});
+ x.due=due;save();return !locked
+}
+function startReview(){
+ const queue=book().filter(g=>g.due<=studyDay());
+ if(!queue.length||locked)return;
+ const dialog=document.createElement('dialog');
+ dialog.className='reviewDeck';document.body.append(dialog);
+ const total=queue.length;
+ dialog.onclose=()=>{dialog.remove();if(active===0)study()};
+ function draw(){
+ dialog.replaceChildren();
+ const current=queue[0];
+ if(!current){
+ const p=document.createElement('p');p.textContent=tr('Session complete · ','本轮结束 · ')+book().filter(g=>g.due<=studyDay()).length+tr(' still due',' 个待再练');dialog.append(p);
+ action(dialog,tr('Done','完成'),()=>dialog.close());return
+ }
+ const {x,entries}=current;
+ const count=document.createElement('small');count.textContent=(total-queue.length+1)+' / '+total;dialog.append(count);
+ const flip=document.createElement('button');flip.className='flip';flip.id='flipWord';
+ flip.textContent=x.topic;
+ const hint=document.createElement('p');hint.textContent=tr('Tap to reveal','点击翻面');
+ dialog.append(flip,hint);
+ const ratings=document.createElement('div');ratings.className='ratings';ratings.hidden=true;dialog.append(ratings);
+ flip.onclick=()=>{
+ const front=!ratings.hidden;
+ ratings.hidden=front;hint.hidden=!front;
+ const example=x.example||entries.find(e=>e.example)?.example;
+ flip.textContent=front?x.topic:[x.topic,x.pos,x.notes,example].filter(Boolean).join('\n');
+ };
+ for(const [i,label] of ['Again','Hard','Good','Easy'].entries())action(ratings,label,()=>{
+ if(!rateWord(current,i)){dialog.close();return}
+ queue.shift();draw()
+ });
+ action(dialog,tr('Edit example','编辑例句'),()=>{
+ const example=prompt(tr('Example sentence','例句'),x.example||'');
+ if(example!==null&&!locked){x.example=example.trim();save();draw()}
+ });
+ action(dialog,tr('End session','结束本轮'),()=>dialog.close())
+ }
+ draw();dialog.showModal()
+}
+function wordKey(x){
+ return JSON.stringify([x.topic,x.pos||'',x.notes].map(t=>String(t).normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')))
+}
+function book(){
+ const index=new Map();
+ for(const x of rows().filter(x=>x.module==='Words')){
+  const k=wordKey(x);
+  if(!index.has(k))index.set(k,[]);
+  index.get(k).push(x,...(x.occurrences||[]))
+ }
+ const time=x=>x.at||x.date;
+ return [...index.values()].map(entries=>{
+  const x=entries[0],log=entries.flatMap(r=>r.reviews||[]).sort((a,b)=>time(a).localeCompare(time(b)));
+  const last=log.at(-1),due=x.due||TODAY;
+  const priority=entries.length*2+(last?.rating==='Again'?6:last?.rating==='Hard'?3:0);
+  return {x,entries,log,due,priority,mastered:due>TODAY&&last?.rating==='Easy'&&log.filter(a=>['Good','Easy'].includes(a.rating)).length>=2}
+ }).sort((a,b)=>Number(b.due<=TODAY)-Number(a.due<=TODAY)||b.priority-a.priority||a.due.localeCompare(b.due))
+}
+function learningLog(groups){
+ const days=new Map();
+ function at(date){if(!days.has(date))days.set(date,[0,0,0,0]);return days.get(date)}
+ let lapses=0,retests=0;
+ const focus=[];
+ for(const g of groups){
+ const events=g.entries.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ events.forEach((e,i)=>at(e.date)[i?2:0]++);
+ g.log.forEach((e,i)=>{at(e.date)[1]++;if(i){retests++;if(e.rating==='Again'){lapses++;at(e.date)[3]++}}});
+ if(['Again','Hard'].includes(g.log.at(-1)?.rating)||g.entries.length>1&&!g.mastered)focus.push(g.x.topic)
+ }
+ let k=days.has(TODAY)?TODAY:shift(TODAY,-1),run=0;
+ while(days.has(k)){run++;k=shift(k,-1)}
+ const el=document.createElement('details');el.id='wordHistory';
+ const today=days.get(TODAY)||[0,0,0,0];
+ const repeats=groups.reduce((n,g)=>n+g.entries.length-1,0);
+ el.innerHTML='<summary>'+tr('Today','今天')+' · +'+today[0]+' · '+today[1]+tr(' reviews',' 次复习')+' · '+run+tr(' day streak',' 天连续')+'</summary><p>'+tr('Repeated entries','重复出现')+' '+repeats+' · '+tr('Again on repeat reviews','复习遗忘率（不含首次）')+' '+(retests?Math.round(100*lapses/retests)+'%':'—')+'</p><b>'+tr('Needs practice','需要加强')+'</b><p>'+esc(focus.join(' · ')||'—')+'</p><small>'+tr('Date · new / reviews / repeats / lapses','日期 · 新增 / 复习 / 重复 / 遗忘')+'</small>';
+ for(const d of [...days.keys()].sort().reverse()){
+ const line=document.createElement('p');line.textContent=d+' · '+days.get(d).join(' / ');el.append(line)
+ }
+ return el
+}
+function vocabulary(){
+ const groups=book(),due=groups.filter(g=>g.due<=TODAY),logs=groups.flatMap(g=>g.log);
+ const h=panel.querySelector('h2');
+ const top=document.createElement('div');h.after(top);
+ const stats=[[groups.length,tr('Total Words','总词数')],[groups.filter(g=>week(g.entries.map(x=>x.date).sort()[0])===week(TODAY)).length,tr('New Words · Week','本周新增')],[groups.filter(g=>g.entries.length>1).length,tr('Repeated Words','重复词')],[groups.filter(g=>g.mastered).length,tr('Mastered Words','已掌握')],[due.length,tr('Due Today','今日待复习')],[logs.length?Math.round(logs.filter(r=>['Good','Easy'].includes(r.rating)).length*100/logs.length)+'%':'—',tr('Good + Easy','自评正确率')]];
+ top.innerHTML='<div class="tiles vocabStats">'+stats.map(([n,k])=>'<div><strong>'+n+'</strong>'+k+'</div>').join('')+'</div><div id="dailyWords"></div><div id="scanBox"></div>';
+ $('dailyWords').before(learningLog(groups));
+ const manual=document.createElement('details');manual.innerHTML='<summary>'+tr('Type or paste words','手动输入或粘贴')+'</summary>';
+ $('entry').before(manual);manual.append($('entry'));
+ const box=$('entries');
+ $('scanBox').textContent=tr('Paste words and meanings below, one per line. Check before saving.','请将 ChatGPT 整理的单词和释义每行一条粘贴到下方，核对后再保存。');
+ function review(g,el){
+  const {x,entries,log}=g;
+  const reveal=document.createElement('details');
+  reveal.innerHTML='<summary>'+esc(x.topic)+' · '+esc(x.pos||'')+' '+(entries.length>1?'×'+entries.length:'')+'</summary><p>'+esc(x.notes||'—')+'</p>';
+  el.append(reveal);
+  for(const [i,label] of ['Again','Hard','Good','Easy'].entries())action(reveal,label,()=>{
+   if(rateWord(g,i))study()
+  })
+ }
+ const daily=$('dailyWords');daily.innerHTML='<h3>'+tr("Today's Review",'今日复习')+' · '+due.length+'</h3>';
+ action(daily,tr('Start Review','开始复习'),startReview);
+ daily.lastChild.id='startReview';daily.lastChild.disabled=locked||!due.length;
+ const unseen=due.filter(g=>!g.log.length).length;
+ const note=document.createElement('p');note.className='sub';note.textContent=tr('New','新词')+' '+unseen+' · '+tr('Review','复习')+' '+(due.length-unseen);daily.append(note);
+ due.forEach(g=>review(g,daily));
+ box.innerHTML='<h3>'+tr('Word history','词汇档案')+'</h3>';
+ for(const g of groups){
+  const {x,entries,log}=g,el=document.createElement('details');
+  const summary=document.createElement('summary');summary.textContent=x.topic+' · '+(x.pos||'')+' '+x.notes+(entries.length>1?' · Repeated Word ×'+entries.length:'');
+  el.append(summary);box.append(el);
+  const events=entries.slice().sort((a,b)=>a.date.localeCompare(b.date)||String(a.at||'').localeCompare(String(b.at||'')));
+  const p=document.createElement('p');p.textContent=(g.mastered?tr('Mastered','已掌握'):log.length?tr('Learning','学习中'):tr('New','新词'))+' · '+tr('Repeats','重复次数')+' '+(entries.length-1)+'\n'+tr('First','首次')+' '+events[0].date+' · '+tr('Latest','最近')+' '+events.at(-1).date+'\n'+tr('Priority','优先级')+' '+g.priority+' · '+tr('Review','复习')+' '+g.due;el.append(p);
+  const stamp=r=>r.at&&Number.isFinite(Date.parse(r.at))?new Date(r.at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):r.date;
+  for(const r of events){
+   const d=document.createElement('p');d.textContent=stamp(r)+(r.samePhoto?tr(' · same photo',' · 同图重复'):'');el.append(d);
+   if(r.media)action(el,tr('Source photo','来源照片'),async()=>{if(!d.querySelector('img'))await showFile(r.media,d)})
+  }
+  if(x.example){const example=document.createElement('p');example.textContent=x.example;el.append(example)}
+  action(el,tr('Edit card','编辑词卡'),()=>{
+   const next={};
+   for(const k of ['topic','pos','notes','example']){
+    const v=prompt(({topic:'Word · 英文',pos:'POS · 词性',notes:'Meaning · 释义',example:'Example · 例句'})[k],x[k]||'');
+    if(v===null)return;next[k]=v.trim()
+   }
+   if(!next.topic||!next.notes||rows().some(y=>y!==x&&y.module==='Words'&&wordKey(y)===wordKey(next)))return alert('Missing or duplicate word · 内容缺失或已有相同词条');
+   (x.edits??=[]).push({date:studyDay(),topic:x.topic,pos:x.pos,notes:x.notes,example:x.example});Object.assign(x,next);save();study()
+  });
+  archiveControl(x,el);
+  for(const r of log){const d=document.createElement('p');d.textContent=stamp(r)+' · '+r.rating;el.append(d)}
+ }
+}
+function splitLine(s){
+ const cleaned=s.trim().replace(/^[\d.、()\-•\s]+/,'');
+ const pos=cleaned.match(/\s+(adj|adv|vt|vi|prep|pron|conj|n|v)\s*\./i);
+ const split=pos?pos.index:cleaned.search(/[\u3400-\u9fff：:–—\t]/);
+ return [split<0?cleaned:cleaned.slice(0,split).trim().replace(/[-,，]+$/,''),pos?.[1]||'',split<0?'':cleaned.slice(split+(pos?.[0].length||0)).replace(/^[:：\s–—]+/,'').replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1')]
+}
+function openStudio(i){active=i;setTab('learn','navLearn');study();scrollTo(0,0)}
+modules.forEach((m,i)=>$('open'+m).onclick=()=>openStudio(i));
+function taskActions(){
+ document.querySelectorAll('#list .task').forEach((row,i)=>{
+  for(const edit of [true,false]){
+   const btn=document.createElement('button');
+   btn.textContent=edit?'✎':'×';
+   btn.setAttribute('aria-label',edit?tr('Edit','修改'):tr('Delete','删除'));
+   btn.onclick=()=>{
+    if(locked)return;
+    const tasks=data.tasks[selected];
+    if(edit){
+     const value=prompt(tr('Edit task','修改任务'),tasks[i])?.trim();
+     if(!value)return;
+     tasks[i]=value;planMeta(selected)[i].custom=true;
+    }else{
+     if(!confirm(tr('Delete this task?','删除这项任务？')))return;
+     (data.skipped??=[]).push(planMeta(selected).splice(i,1)[0].id);tasks.splice(i,1);data.checked[selected]?.splice(i,1);
+    }
+    save();render();
+   };
+   row.append(btn);
+  }
+ });
+}
+const state=document.createElement('p');
+$('profileImport').parentElement.after(state);
+let db;
+function mirror(value){
+ if(!db||locked||value===null)return;
+ try{
+  const tx=db.transaction('snapshots','readwrite');
+  tx.objectStore('snapshots').put(value,'current');
+  tx.oncomplete=()=>state.textContent='IndexedDB ✓';
+  tx.onabort=()=>state.textContent='IndexedDB unavailable · 请导出备份';
+ }catch{state.textContent='IndexedDB unavailable · 请导出备份'}
+}
+const pointKey='upgrade:14.0';
+let ready14=false;
+document.body.inert=true;
+function bootFailure(){
+ locked=true;
+ document.body.inert=false;
+ warnStorage();
+ state.textContent='Upgrade paused · 无法安全建立恢复点，已保留原始数据。请关闭旧标签页后重试。'
+}
+async function boot14(handle){
+ const original=raw;
+ if(locked)throw Error('Invalid local data');
+ const tx=handle.transaction('snapshots','readwrite'),st=tx.objectStore('snapshots');
+ const old=st.get('current'),point=st.get(pointKey);
+ let candidate=null,divergent=false;
+ await new Promise((ok,fail)=>{
+ tx.oncomplete=ok;tx.onabort=()=>fail(tx.error);
+ point.onsuccess=()=>{
+ try{
+ if(original!==localStorage.getItem(KEY))throw Error('Stale window');
+ const mirrorValue=old.result??null;
+ const now=new Date().toISOString();
+ if(!point.result)st.add({local:original,mirror:mirrorValue,language:localStorage.getItem('daily-checkin-language'),at:now},pointKey);
+ if(original===null&&mirrorValue!==null){
+ candidate=JSON.parse(mirrorValue);
+ if(!validBackup(candidate))throw Error('Invalid mirror')
+ }else if(original!==null&&original!==mirrorValue){
+ if(mirrorValue!==null){
+ divergent=true;
+ st.add(mirrorValue,'before-sync:'+crypto.randomUUID())
+ }
+ st.put(original,'current')
+ }
+ }catch{tx.abort()}
+ }
+ });
+ if(original!==localStorage.getItem(KEY))throw Error('Window changed');
+ if(candidate){
+ const checked=JSON.stringify(candidate);
+ localStorage.setItem(KEY,checked);raw=checked;data=candidate
+ }
+ db=handle;ready14=true;
+ try{
+ planToday();applyLanguage();
+ if(locked)throw Error('Persistence unavailable');
+ state.textContent=divergent?'IndexedDB ✓ · Existing mirror preserved / 已另存原镜像':'IndexedDB ✓ · 14.0'
+ }catch(err){
+ if(raw!==original&&raw===localStorage.getItem(KEY)){
+ if(original!==null){localStorage.setItem(KEY,original);await mediaOp('readwrite',s=>s.put(original,'current'));raw=original}
+ else if(candidate){await mediaOp('readwrite',s=>s.put(old.result,'current'));localStorage.setItem(KEY,old.result);raw=old.result}
+ }
+ throw err
+ }finally{document.body.inert=false}
+}
+try{
+ const req=indexedDB.open(KEY+'-mirror',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('snapshots');
+ req.onerror=bootFailure;
+ req.onblocked=()=>{state.textContent='Close older tabs · 请关闭其他标签页'};
+ req.onsuccess=()=>boot14(req.result).catch(bootFailure)
+}catch{bootFailure()}
+function mediaOp(mode,fn){
+ return new Promise((resolve,reject)=>{
+ if(!db)return reject(Error('IndexedDB unavailable'));
+ const tx=db.transaction('snapshots',mode);
+ const r=fn(tx.objectStore('snapshots'));
+ tx.oncomplete=()=>resolve(r?.result);tx.onabort=()=>reject(tx.error)
+ })
+}
+async function storeFile(file){
+ const id='media:'+crypto.randomUUID();
+ await mediaOp('readwrite',s=>s.put(file,id));return id
+}
+async function showFile(id,parent){
+ const blob=await mediaOp('readonly',s=>s.get(id));
+ if(!blob)return;
+ const img=document.createElement('img');img.src=URL.createObjectURL(blob);img.onload=()=>URL.revokeObjectURL(img.src);parent.append(img)
+}
+$('navLearn').onclick=()=>openStudio(-1);
+$('navInsights').onclick=()=>{setTab('insights','navInsights');insights()};
+$('navAdd').onclick=()=>{
+ const menu=$('quick');menu.replaceChildren();
+ action(menu,tr('New task','新增任务'),()=>{menu.close();$('navHome').click();$('addrow').classList.remove('hidden');$('newtask').focus()});
+ modules.forEach((m,i)=>action(menu,['Add vocabulary','Import speaking questions','Add reading result','Add writing task','Add listening result'][i],()=>{menu.close();openStudio(i)}));
+ action(menu,'Upload study photo',()=>{menu.close();journal()});
+ action(menu,tr('Cancel','取消'),()=>menu.close());menu.showModal()
+};
+function journal(){
+ setTab('journal','navAdd');
+ $('journal').innerHTML='<h2>Study Journal</h2><div class="card studio"><select id="category">'+titles.map(t=>'<option>'+t+'</option>').join('')+'</select><input type="date" id="jdate" value="'+TODAY+'"><input id="images" type="file" multiple accept="image/*"><textarea id="caption" placeholder="Notes"></textarea>'+btn('saveImages','Save')+'<div id="photos"></div></div>';
+ $('saveImages').onclick=async()=>{
+ if(locked||!validDate($('jdate').value))return;
+ for(const file of $('images').files){
+ const media=await storeFile(file);
+ addRow({module:'Journal',topic:$('category').value,date:$('jdate').value,notes:$('caption').value,media})
+ }
+ save();journal()
+ };
+ for(const x of rows().filter(x=>x.module==='Journal')){
+ const p=document.createElement('p');p.textContent=x.date+' · '+x.topic+'\n'+x.notes;$('photos').append(p);showFile(x.media,p);archiveControl(x,p,journal)
+ }
+}
+function verifyExtra(x){
+ const array=(v,test)=>v===undefined||Array.isArray(v)&&v.every(test);
+ if(!x||!array(x.imports,v=>typeof v==='string')||!array(x.applied,v=>typeof v==='string'))return false;
+ const score=f=>!f||((f.band==null||Number.isFinite(f.band)&&f.band>=0&&f.band<=9)&&array(f.notes,v=>typeof v==='string')&&array(f.scores,v=>v==null||typeof v==='number'||typeof v==='string'));
+ if(!array(x.study,r=>r&&score(r.feedback)&&array(r.practice,a=>a&&score(a.feedback))&&array(r.links,v=>typeof v==='string')&&(!r.due||validDate(r.due))))return false;
+ if(!x||x.planMeta&&Object.entries(x.planMeta).some(([k,a])=>!validDate(k)||!Array.isArray(a)||a.some(m=>!m||typeof m.id!=='string')))return false;
+ return array(x.sessions,t=>t&&validDate(t.date)&&Number.isFinite(t.minutes)&&t.minutes>=0)&&array(x.skipped,id=>typeof id==='string')&&array(x?.stories,s=>s&&typeof s.id==='string'&&typeof s.name==='string')&&array(x?.study,r=>r&&
+ (!r.media||/^media:[a-f0-9-]{36}$/.test(r.media))&&array(r.seasons,t=>typeof t==='string')&&
+ array(r.occurrences,t=>t&&validDate(t.date)&&(!t.media||/^media:[a-f0-9-]{36}$/.test(t.media)))&&
+ array(r.versions,t=>t&&validDate(t.date))&&array(r.practice,t=>t&&validDate(t.date)&&(!t.media||/^media:[a-f0-9-]{36}$/.test(t.media))&&array(t.segments,s=>s&&Number.isFinite(s.time)))&&array(r.reviews,t=>t&&validDate(t.date))&&
+ (r.total===undefined||Number.isInteger(r.total)&&Number.isInteger(r.correct)&&r.total>0&&r.correct>=0&&r.correct<=r.total))
+}
+const nameZip='IELTS_Learning_Backup.zip', enc=new TextEncoder();
+function zip(bytes){
+ const file=enc.encode('studio.json'),n=file.length,size=bytes.length;
+ const buf=new Uint8Array(98+2*n+size),view=new DataView(buf.buffer);
+ let p=0,crc=-1;
+ for(const byte of bytes){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ function write(v,l=2){if(l===2)view.setUint16(p,v,true);else view.setUint32(p,v,true);p+=l}
+ function put(x){buf.set(x,p);p+=x.length}
+ const start=30+n+size;
+ for(const central of [false,true]){
+ write(central?0x02014b50:0x04034b50,4);if(central)write(20);
+ write(20);write(0);write(0);write(0);write(33);write(~crc,4);write(size,4);write(size,4);write(n);write(0);
+ if(central)p+=14;
+ put(file);if(!central)put(bytes)
+ }
+ write(0x06054b50,4);write(0,4);write(1);write(1);write(46+n,4);write(start,4);write(0);
+ return buf
+}
+async function digest(str){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(str)))).map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function unpack(bytes,base){
+ if(bytes[0]===123)bytes=zip(bytes);
+ const size=new DataView(bytes.buffer).getUint32(18,true),body=bytes.slice(41,41+size);
+ const check=zip(body);
+ if(check.length!==bytes.length||!bytes.every((x,i)=>check[i]===x))throw Error('ZIP');
+ const {payload,sha}=JSON.parse(new TextDecoder().decode(body));
+ if(await digest(payload)!==sha)throw Error('Checksum');
+ const pack=JSON.parse(payload);
+ if(pack.version!==1||!validBackup(pack.data))throw Error('Version');
+ if(pack.base){
+ if(!base||pack.base!==await digest(JSON.stringify(base)))throw Error('Select matching full backup first · 请先选对应完整备份');
+ pack.files={...base.files,...pack.files}
+ }
+ for(const r of attachmentRows(pack.data))if(r.media&&!/^data:(?:image|audio)\/[a-z0-9.+-]+;base64,/i.test(pack.files[r.media]))throw Error('Attachment');
+ return pack
+}
+function dataURL(blob){return new Promise((ok,fail)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=fail;f.readAsDataURL(blob)})}
+const toolsBox=document.createElement('div');toolsBox.className='card studio';
+$('mePanel').append(toolsBox);
+toolsBox.innerHTML='<h3>Data & Backup</h3>'+btn('backup','Back up to iCloud')+'<p id="backupInfo"></p><div id="deliver"></div><small>Save to Files → iCloud Drive → Replace · 选择同一目录并替换</small><label>Merge ZIP / JSON · 合并备份<input type="file" id="restoreZip" accept=".zip,.json"></label>'+btn('language','EN / 中文');
+action(toolsBox,'Restore archived · 恢复已删除记录',()=>{for(const x of (data.study||[]).filter(x=>x.archived))if(confirm(x.date+' · '+x.topic))delete x.archived;save();study()});
+$('language').onclick=()=>$('langSwitch').click();
+toolsBox.insertAdjacentHTML('beforeend','<label>Base ZIP for changes · 增量备份与恢复请先选原始完整包<input id="baseZip" type="file" accept=".zip,.json"></label>');
+async function backupBase(){
+ const file=$('baseZip').files[0];return file?unpack(new Uint8Array(await file.arrayBuffer())):null
+}
+action(toolsBox,'Full JSON · 完整导出',()=>exportPack('json'));
+action(toolsBox,'Save changes · 导出增量',()=>exportPack('delta'));
+$('backup').onclick=()=>exportPack('zip');
+async function exportPack(mode){
+ const info=$('backupInfo');$('deliver').replaceChildren();
+ try{
+ if(locked||!db)throw Error('Storage unavailable');
+ const current=await mediaOp('readonly',s=>s.get('current'));
+ if(current!==raw&&!(current==null&&raw===null))throw Error('Refresh first');
+ const copy=JSON.parse(current||JSON.stringify(data)),files={};
+ for(const r of attachmentRows(copy))if(r.media&&!files[r.media])files[r.media]=await dataURL(await mediaOp('readonly',s=>s.get(r.media)));
+ const stamp=new Date().toISOString(),pack={version:1,stamp,lang,data:copy,files};
+ const base=mode==='delta'?await backupBase():null;
+ if(mode==='delta'){
+ if(!base)throw Error('Choose a full backup · 请先选择完整备份');
+ pack.base=await digest(JSON.stringify(base));
+ for(const id in files)if(files[id]===base.files[id])delete files[id]
+ }
+ const payload=JSON.stringify(pack),json=enc.encode(JSON.stringify({payload,sha:await digest(payload)}));
+ const bytes=mode==='json'?json:zip(json);await unpack(bytes,base);
+ const name=mode==='json'?'IELTS_Full.json':mode==='delta'?'IELTS_Changes.zip':nameZip;
+ const file=new File([bytes],name,{type:mode==='json'?'application/json':'application/zip'});
+ info.textContent='Pending Save · v1 · '+file.size+' B · '+bj.format(new Date(stamp));
+ const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download=name;link.textContent=name;$('deliver').append(link);
+ if(navigator.canShare?.({files:[file]}))action($('deliver'),'Save to Files',async()=>{try{await navigator.share({files:[file]})}catch(e){info.textContent+=' · '+e.name}})
+ }catch(e){info.textContent='Backup failed · '+e.message}
+};
+const clone=x=>structuredClone(x);
+const norm=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+function distinct(a=[],b=[]){
+ const out=a.slice(),seen=new Map();
+ for(const item of a){const k=JSON.stringify(item);seen.set(k,(seen.get(k)||0)+1)}
+ for(const item of b){const k=JSON.stringify(item);if(seen.get(k))seen.set(k,seen.get(k)-1);else out.push(item)}
+ return out
+}
+function blend(dst,src){
+ const ids=new Map(),stories=dst.stories??=[],study=dst.study??=[];
+ for(const s of src.stories||[]){
+ const match=stories.find(t=>t.id===s.id||norm(t.name)===norm(s.name));
+ if(match){ids.set(s.id,match.id);if(match.name!==s.name)match.aliases=distinct(match.aliases,[s.name])}
+ else stories.push(s)
+ }
+ for(const [day,list] of Object.entries(src.tasks)){
+ const tasks=dst.tasks[day]??=[],checked=dst.checked[day]??=[],used=new Set();
+ const meta=(dst.planMeta??={})[day]??=[];
+ while(meta.length<tasks.length)meta.push({id:crypto.randomUUID()});
+ list.forEach((title,i)=>{
+ let j=tasks.findIndex((v,k)=>!used.has(k)&&norm(v)===norm(title));
+ if(j<0){j=tasks.push(title)-1;meta.push(src.planMeta?.[day]?.[i]||{id:crypto.randomUUID()})}
+ used.add(j);checked[j]=!!(checked[j]||src.checked[day]?.[i])
+ })
+ }
+ const refs=new Map();
+ for(const x of src.study||[]){
+ if(x.story)x.story=ids.get(x.story)||x.story;
+ const same=y=>y.module===x.module&&!!y.archived===!!x.archived;
+ const y=study.find(y=>same(y)&&(
+ x.module==='Words'?wordKey(x)===wordKey(y):
+ x.module==='Speaking'?x.part===y.part&&normTopic(x.topic)===normTopic(y.topic):
+ x.id?x.id===y.id:JSON.stringify(x)===JSON.stringify(y)));
+ if(!y){study.push(x);continue}
+ if(x.id&&y.id)refs.set(x.id,y.id);
+ for(const k of ['reviews','occurrences','seasons','links','versions','feedbackHistory','edits','sources'])if(x[k])y[k]=distinct(y[k],x[k]);
+ for(const p of x.practice||[]){
+ const a=(y.practice??=[]).find(a=>p.id?a.id===p.id:p.at?a.at===p.at&&a.media===p.media:JSON.stringify(a)===JSON.stringify(p));
+ if(!a)y.practice.push(p);
+ else if(JSON.stringify(a)!==JSON.stringify(p))a.alternates=distinct(a.alternates,[p])
+ }
+ if(x.module==='Words'){
+ if((x.id&&x.id!==y.id||x.media&&x.media!==y.media)&&!(y.occurrences||[]).some(o=>x.id?o.id===x.id:o.media===x.media&&o.date===x.date)){
+ const {id,date,at,media,example}=x;(y.occurrences??=[]).push({id,date,at,media,example})
+ }
+ y.reviews?.sort((a,b)=>(a.at||a.date).localeCompare(b.at||b.date));
+ const last=y.reviews?.at(-1);
+ y.due=last?.due||y.due||x.due;
+ if(!y.example)y.example=x.example
+ }
+ if(x.feedback&&JSON.stringify(x.feedback)!==JSON.stringify(y.feedback)){
+ if(!y.feedback)y.feedback=x.feedback;else y.feedbackHistory=distinct(y.feedbackHistory,[x.feedback])
+ }
+ if(!y.story&&x.story)y.story=x.story;
+ if(!y.media&&x.media)y.media=x.media;
+ const delta=Object.fromEntries(Object.entries(x).filter(([k,v])=>!['practice','reviews','occurrences','versions','seasons','links','edits','feedbackHistory','alternates'].includes(k)&&JSON.stringify(v)!==JSON.stringify(y[k])));
+ if(Object.keys(delta).length)y.alternates=distinct(y.alternates,[{...delta,date:x.date}])
+ }
+ for(const x of study)if(x.links)x.links=[...new Set(x.links.map(id=>refs.get(id)||id))];
+ for(const k of ['sessions','skipped','applied','imports'])if(src[k])dst[k]=distinct(dst[k],src[k]);
+ if(dst.autoPlan===undefined&&src.autoPlan!==undefined){dst.autoPlan=src.autoPlan;dst.planned=src.planned}
+ return dst
+}
+async function persistChange(next,files,previous,kind){
+ if(locked||!db||previous!==raw||previous!==localStorage.getItem(KEY)||!validBackup(next))throw Error('Invalid or stale data · 请刷新');
+ const backup=previous||JSON.stringify(data),value=JSON.stringify(next);
+ for(const x of attachmentRows(JSON.parse(backup)))if(x.media&&!await mediaOp('readonly',s=>s.get(x.media)))throw Error('Missing original attachment');
+ const key='safety:'+crypto.randomUUID();
+ await mediaOp('readwrite',s=>{
+ s.add({kind,backup,at:new Date().toISOString()},key);s.put(key,'lastSafety');
+ for(const [id,blob] of files)s.add(blob,id)
+ });
+ if(previous!==raw||previous!==localStorage.getItem(KEY))throw Error('Refresh first');
+ localStorage.setItem(KEY,value);raw=value;data=next;mirror(value);
+ selected=TODAY;month=TODAY.slice(0,7);active=-1;render();study()
+}
+async function migrateFile(file){
+ const previous=raw,bytes=new Uint8Array(await file.arrayBuffer());
+ let pack;
+ if(bytes[0]===80)pack=await unpack(bytes,await backupBase());
+ else{
+ const obj=JSON.parse(await file.text());
+ if(obj.payload)pack=await unpack(enc.encode(JSON.stringify(obj)),await backupBase());
+ else pack={data:obj,files:{}}
+ }
+ if(!validBackup(pack.data))throw Error('Invalid legacy file');
+ const key=await digest(JSON.stringify(pack.data));
+ if(data.imports?.includes(key))return alert('Already merged · 此备份已合并');
+ const next=clone(data),files=[],map=new Map();
+ for(const x of attachmentRows(pack.data)){
+ if(!x.media)continue;
+ const id=x.media;
+ if(!map.has(id)){
+ const url=pack.files?.[id];if(!/^data:(image|audio)\/[\w.+-]+;base64,/i.test(url))throw Error('Missing media · 请导入完整 ZIP');
+ const blob=await (await fetch(url)).blob();if(!blob.size)throw Error('Invalid media');
+ const current=await mediaOp('readonly',s=>s.get(id));
+ if(current&&await dataURL(current)===url)map.set(id,id);
+ else{const fresh=current?'media:'+crypto.randomUUID():id;files.push([fresh,blob]);map.set(id,fresh)}
+ }
+ x.media=map.get(id)
+ }
+ blend(next,pack.data);(next.imports??=[]).push(key);
+ if(!confirm('Merge · 合并前自动建立本机恢复点\n'+(data.study||[]).length+' → '+next.study.length+' records · '+files.length+' new files · '+Object.keys(next.tasks).length+' days\n保留现有记录，不替换当前档案。'))return;
+ await persistChange(next,files,previous,'migration');
+ alert('Merged · 合并完成。已关联设备可确认更新文字快照。');
+ window.offerShare?.()
+}
+for(const id of ['restoreZip','importFile']){
+ $(id).accept='.zip,.json';$(id).onchange=async e=>{try{if(e.target.files[0])await migrateFile(e.target.files[0])}catch(err){alert('Import failed · '+err.message)}finally{e.target.value=''}}
+}
+action(toolsBox,'Rollback last merge or approval · 回滚上次合并或审批',async()=>{
+ try{
+ const previous=raw,id=await mediaOp('readonly',s=>s.get('lastSafety'));if(!id)return alert('No restore point');
+ const b=await mediaOp('readonly',s=>s.get(id));
+ if(!confirm(b.kind+' · '+b.at+'\n恢复此时间点？之后新增的数据将暂存于新的恢复点。'))return;
+ if(!confirm('Confirm rollback · 再次确认回滚'))return;
+ const state=JSON.parse(b.backup);state.applied=distinct(state.applied,data.applied||[]);
+ await persistChange(state,[],previous,'rollback');window.offerShare?.()
+ }catch(e){alert(e.message)}
+});
+action(toolsBox,'Restore pre-upgrade data · 恢复升级前记录',async()=>{
+ try{
+ const previous=raw;
+ const p=await mediaOp('readonly',s=>s.get(pointKey));
+ if(!p||!(p.local||p.mirror))return alert('No earlier records · 升级前无记录');
+ const source=p.local&&p.mirror&&p.local!==p.mirror&&confirm('Use the original IndexedDB copy? Cancel to select localStorage. · 使用升级前数据库镜像？取消则选本地记录。')?p.mirror:p.local||p.mirror;
+ const prior=JSON.parse(source);
+ if(!validBackup(prior))throw Error('Invalid copy');
+ if(!confirm(p.at+' · '+Object.keys(prior.tasks).length+' days · '+(prior.study||[]).length+' entries. Restore? · 恢复此版本？'))return;
+ if(!confirm('A checkpoint of current records will be saved. Confirm restore? · 保留当前恢复点并切换到原版本？'))return;
+ for(const r of attachmentRows(prior))if(r.media&&!await mediaOp('readonly',s=>s.get(r.media)))throw Error('Attachment missing');
+ await persistChange(prior,[],previous,'upgrade recovery')
+ }catch(e){alert(e.message)}
+});
+applyLanguage();
 </script></body></html>

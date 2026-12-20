@@ -1,0 +1,1 @@
+CREATE TABLE proposals (id TEXT PRIMARY KEY, owner TEXT NOT NULL, device TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, synced INTEGER NOT NULL, expires INTEGER NOT NULL, decision TEXT NOT NULL DEFAULT 'pending');
